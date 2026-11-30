@@ -231,6 +231,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .myroom.on{display:flex}
 .mrTop{display:flex;align-items:center;gap:10px;padding:10px 14px}
 .mrTop b{font:700 38px/1 var(--fd);color:var(--head)}.mrTop .tro{flex:1;color:var(--ink2);font-size:15px}
+.tool.share{background:linear-gradient(135deg,#ffe0e6,#ffeec9);border-color:#fff}
 .mrView{position:relative;flex:1;min-height:0;overflow:hidden}
 #mrStage{position:absolute;left:0;top:0;width:900px;height:640px;transform-origin:0 0;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px #b9a5e640;touch-action:none}
 .mri{position:absolute;cursor:grab;touch-action:none;filter:drop-shadow(0 4px 4px #6b4a8a22);transition:filter .2s}
@@ -279,7 +280,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <div id="stage"></div>
   <div class="npc" id="npc"><div class="pf" id="npcPf"></div><div class="bub" id="npcT"></div></div>
   <div class="ov" id="ov"><div class="card"><div class="who" id="ovWho"></div><h2 id="ovT">정리 완료!</h2><div class="trw" id="ovTro"></div><p id="ovP"></p><div class="btns"><button id="ovH" class="sec">레벨 선택</button><button id="ovB">다음 정리</button></div></div></div>
-  <div class="myroom" id="myroom"><div class="mrTop"><b>내 방</b><span class="num tro" id="mrInfo"></span><button class="tool" id="mrClose">정리하러 가기</button></div>
+  <div class="myroom" id="myroom"><div class="mrTop"><b>내 방</b><span class="num tro" id="mrInfo"></span><button class="tool share" id="mrShare">📸 자랑하기</button><button class="tool" id="mrClose">정리하러 가기</button></div>
     <div class="mrView" id="mrView"><div id="mrStage"></div><div class="mrMom" id="mrMom"><div class="pf" id="mrMomPf"></div><div class="bub" id="mrBub"></div></div>
     <div class="mrTools" id="mrTools"><button data-a="flip">↔ 뒤집기</button><button data-a="front">앞으로</button><button data-a="back">뒤로</button><button data-a="del">넣어두기</button></div></div>
     <div class="mrShelf" id="mrShelf"></div></div>
@@ -915,6 +916,42 @@ function updRoomBtn(){const n=decoStars(),D=deco(),nw=DECO.some(d=>d[2]>0&&d[2]<
   $('roomB').innerHTML=`🏠 내 방 꾸미기 <small>★${n}</small>${nw?'<span class="tag">NEW</span>':''}`}
 $('roomB').addEventListener('click',()=>{openRoom()});
 $('mrClose').addEventListener('click',()=>{$('myroom').classList.remove('on');updRoomBtn()});
+/* ---------- 자랑하기: 방을 엽서 이미지로 만들어 공유 ---------- */
+const SHARE_URL='https://goosprava-ui.github.io/tidy-game/';
+function roomSVG(){const n=decoStars(),D=deco();
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${RW} ${RH}" width="${RW*2}" height="${RH*2}">${roomBg(n)}${D.placed.map(p=>{const d=DK[p.id],x=p.x-d[3]/2,y=p.y-d[4]/2;
+    const inner=`<svg x="${x}" y="${y}" width="${d[3]}" height="${d[4]}" viewBox="0 0 ${d[3]} ${d[4]}">${F[p.id](d[3],d[4])}</svg>`;
+    return p.f?`<g transform="translate(${2*p.x} 0) scale(-1 1)">${inner}</g>`:inner}).join('')}</svg>`}
+const rrect=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+async function postcard(){
+  const img=new Image(),url=URL.createObjectURL(new Blob([roomSVG()],{type:'image/svg+xml'}));
+  await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src=url});
+  const W=1080,H=1080,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#fde6e3');g.addColorStop(.55,'#efe6fb');g.addColorStop(1,'#dcf3ee');c.fillStyle=g;c.fillRect(0,0,W,H);
+  const fd="'Dongle','Gowun Dodum',sans-serif",nm={kid:'꼬마',cat:'냥이',dog:'멍이'}[who]||'꼬마',n=decoStars(),cnt=deco().placed.length;
+  c.textAlign='center';c.fillStyle='#e2788f';c.font=`700 110px ${fd}`;c.fillText(`${nm}의 방`,W/2,140);
+  c.fillStyle='#a08cad';c.font=`400 46px ${fd}`;c.fillText(`★ ${n}  ·  소품 ${cnt}개`,W/2,200);
+  const rw=960,rh=Math.round(960*RH/RW),rx=60,ry=240;
+  c.save();c.shadowColor='#b9a5e655';c.shadowBlur=30;c.shadowOffsetY=10;rrect(c,rx,ry,rw,rh,34);c.fillStyle='#fff';c.fill();c.restore();
+  c.save();rrect(c,rx,ry,rw,rh,34);c.clip();c.drawImage(img,rx,ry,rw,rh);c.restore();URL.revokeObjectURL(url);
+  c.fillStyle='#7a6189';c.font=`700 58px ${fd}`;c.fillText('정리의 맛 · 정리하고 내 방 꾸미기',W/2,ry+rh+92);
+  c.fillStyle='#a08cad';c.font=`400 34px 'Gowun Dodum',sans-serif`;c.fillText(SHARE_URL.replace('https://',''),W/2,ry+rh+142);
+  return cv}
+async function shareRoom(){
+  const b=$('mrShare');b.disabled=true;
+  try{const cv=await postcard(),text=`내가 꾸민 방 구경해 봐! 정리의 맛에서 같이 하자 → ${SHARE_URL}`,data=cv.toDataURL('image/png'),fn=`my-room-${Date.now()}.png`;
+    const P=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins;
+    if(P&&P.Filesystem&&P.Share){ /* 안드로이드 앱: 캐시에 저장 후 공유창 */
+      const r=await P.Filesystem.writeFile({path:fn,data:data.split(',')[1],directory:'CACHE'});
+      await P.Share.share({title:'내 방 자랑',text,files:[r.uri],dialogTitle:'내 방 자랑하기'})}
+    else{const blob=await new Promise(ok=>cv.toBlob(ok,'image/png')),file=new File([blob],fn,{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],text,title:'내 방 자랑'});
+      else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();mrSay('사진으로 저장했어~ 친구한테 보내 봐!')}}
+    kal(784,.1);kal(988,.08,.12)}
+  catch(e){if(!(e&&e.name==='AbortError'))mrSay('앗, 지금은 공유가 안 됐어. 다시 한 번 눌러 볼래?')}
+  finally{b.disabled=false}}
+window.__postcard=postcard;
+$('mrShare').addEventListener('click',()=>{if(!deco().placed.length){mrSay('먼저 소품을 하나 놓아 볼까?');return}mrSel=null;renderRoom();mrSay('우와 예쁘다~ 자랑해 봐!');shareRoom()});
 $('mrShelf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=DK[b.dataset.id];if(!d[3])return;
   const D=deco(),ex=D.placed.find(p=>p.id===d[0]);
   if(ex){mrSel=d[0];renderRoom();return}

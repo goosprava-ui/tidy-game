@@ -23,7 +23,7 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           mkdir app && cd app
           npm init -y > /dev/null
-          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/share@6 @capacitor/filesystem@6
           mkdir www
           cp ../index.html ../manifest.webmanifest ../sw.js ../icon-*.png www/
           npx cap init "정리의 맛" com.tidygame.app --web-dir www
