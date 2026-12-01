@@ -251,6 +251,23 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .mrc .nm{font:400 12px/1.2 var(--fb);text-align:center}.mrc .cs{font:400 11px var(--fb);color:var(--acc)}
 .mrc.on{border-color:#a9d8c8}.mrc.on .cs{color:#5aa88f}
 .mrc.lock{opacity:.5;cursor:default}.mrc.lock .th{filter:grayscale(1) brightness(1.2) opacity(.5)}.mrc.lock .cs{color:var(--ink2)}
+.item.under{filter:brightness(.7) saturate(.55);pointer-events:none}
+@media (max-width:520px){header h1{display:none}}
+.item{transition:filter .25s}
+#meSeg,#chB,#roomB{display:none!important}
+.hmomo{width:110px;height:120px;margin:0 auto -6px}.hmomo svg{width:100%;height:100%}
+.home .hstory{margin:4px 0 6px;font-size:14px}
+.tool.lite2{font-size:16px;min-height:32px;margin-bottom:6px}
+.rn .ch{font:400 18px var(--fb);color:var(--acc);margin-right:8px;vertical-align:middle}
+.room.rlock{opacity:.55}.tag.lk{background:#cfc4d8}
+.story{position:absolute;inset:0;z-index:3300;display:none;place-items:center;background:linear-gradient(160deg,#fde6e3,#efe6fb 55%,#dcf3ee);padding:16px}
+.story.on{display:grid}
+.story .sc{width:min(560px,100%);text-align:center}
+.story .sv{border-radius:24px;overflow:hidden;box-shadow:0 10px 30px #b9a5e640;background:#fff}.story .sv svg{display:block;width:100%;height:auto}
+.story p{font:700 clamp(30px,7vw,40px)/1.05 var(--fd);color:var(--ink);margin:18px 6px 16px;min-height:2.1em}
+.story .btns button{font:700 28px/1 var(--fd);padding:10px 22px;border-radius:16px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.story .btns button.sec{background:#f1e8f6;color:var(--ink)}
+.npc .pf{background:#fbe7e9}
 </style>
 </head>
 <body>
@@ -284,7 +301,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <div class="mrView" id="mrView"><div id="mrStage"></div><div class="mrMom" id="mrMom"><div class="pf" id="mrMomPf"></div><div class="bub" id="mrBub"></div></div>
     <div class="mrTools" id="mrTools"><button data-a="flip">↔ 뒤집기</button><button data-a="front">앞으로</button><button data-a="back">뒤로</button><button data-a="del">넣어두기</button></div></div>
     <div class="mrShelf" id="mrShelf"></div></div>
-  <div class="home" id="home"><div class="hin"><h2>어디부터 치워볼까?</h2><div class="me" id="meSeg" role="group" aria-label="내 캐릭터"></div><div class="seg" id="modeSeg" role="group" aria-label="난이도"><button data-m="easy" aria-pressed="true">쉬운 모드<small>제자리 꼼지락 · 시간 넉넉</small></button><button data-m="hard" aria-pressed="false">어려운 모드<small>퉁퉁 튕김 · 시간 빠듯</small></button></div><p id="homeSub"></p><button class="roomB" id="roomB">🏠 내 방 꾸미기</button><div class="rooms" id="homeGrid"></div><button class="tool lite" id="resetB">기록 지우기</button></div></div>
+  <div class="story" id="story"><div class="sc"><div class="sv" id="storyArt"></div><p id="storyT"></p><div class="btns"><button id="storySkip" class="sec">건너뛰기</button><button id="storyNext">다음</button></div></div></div>
+  <div class="home" id="home"><div class="hin"><div class="hmomo" id="hMomo"></div><h2>모모의 집 정리</h2><p class="hstory">집사가 여행 간 사이 어질러 놓은 집, 집사 오기 전에 몰래 치우자!</p><button class="tool lite2" id="storyB">이야기 다시 보기</button><div class="me" id="meSeg" role="group" aria-label="내 캐릭터"></div><div class="seg" id="modeSeg" role="group" aria-label="난이도"><button data-m="easy" aria-pressed="true">쉬운 모드<small>제자리 꼼지락 · 시간 넉넉</small></button><button data-m="hard" aria-pressed="false">어려운 모드<small>퉁퉁 튕김 · 시간 빠듯</small></button></div><p id="homeSub"></p><button class="roomB" id="roomB">🏠 내 방 꾸미기</button><div class="rooms" id="homeGrid"></div><button class="tool lite" id="resetB">기록 지우기</button></div></div>
 </div>
 </div>
 <script>
@@ -292,6 +310,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 const stage=document.getElementById('stage'),box=document.getElementById('box');
 /* ---------- 스프라이트 ---------- */
 const S={
+remote:(w,h,c)=>`<rect x="1" y="1" width="${w-2}" height="${h-2}" rx="${w*.4}" fill="${c}"/><circle cx="${w/2}" cy="${h*.18}" r="${w*.2}" fill="#ff9fb5"/>${[.4,.55,.7].map(y=>`<rect x="${w*.25}" y="${h*y}" width="${w*.5}" height="${h*.07}" rx="2" fill="#fff" fill-opacity=".7"/>`).join('')}`,
 carton:(w,h,c)=>`<rect x="2" y="${h*.28}" width="${w-4}" height="${h*.72-2}" rx="3" fill="#fbfbf8"/><polygon points="2,${h*.28} ${w/2},${h*.08} ${w-2},${h*.28}" fill="#e3e8ec"/><rect x="${w/2-5}" y="0" width="10" height="${h*.1}" fill="#e3e8ec"/><rect x="2" y="${h*.5}" width="${w-4}" height="${h*.2}" fill="${c}"/>`,
 bottle:(w,h,c)=>`<rect x="${w*.33}" y="0" width="${w*.34}" height="${h*.24}" rx="2" fill="${c}"/><rect x="${w*.28}" y="0" width="${w*.44}" height="${h*.06}" fill="#f2f2f2"/><rect x="1" y="${h*.2}" width="${w-2}" height="${h*.8-1}" rx="${w*.4}" fill="${c}"/><rect x="1" y="${h*.55}" width="${w-2}" height="${h*.16}" fill="#fff" fill-opacity=".7"/>`,
 can:(w,h,c)=>`<rect x="1" y="1" width="${w-2}" height="${h-2}" rx="6" fill="${c}"/><rect x="2" y="3" width="${w-4}" height="4" rx="2" fill="#fff" fill-opacity=".6"/><rect x="${w*.2}" y="${h*.35}" width="${w*.6}" height="${h*.3}" rx="3" fill="#fff" fill-opacity=".85"/>`,
@@ -472,15 +491,36 @@ ROOM.office.zones=[Z(516,40,'서류철 (무지개 순) · 영수증'),Z(516,364,
 ROOM.office.ruleSay='서류철은 무지개 순서로! 나머지는 제자리 찾아 줘~';
 ROOM.catroom.zones=[Z(538,40,'털실·물고기'),Z(538,196,'쥐돌이·낚싯대'),Z(538,346,'간식·방울·스크래쳐')];
 ROOM.dogroom.zones=[Z(520,40,'공·원반'),Z(520,196,'뼈다귀·로프'),Z(520,460,'방석 위 장난감')];
-const ROOMS=[['catroom',[8,12,15]],['dogroom',[8,11,14]],['fridge',[8,13,18]],['drawer',[10,15,20]],['shelf',[10,15,20]],['closet',[10,14,19]],['office',[10,14,19]],['luggage',[6,7,7]]];
+/* 1장 거실: 물건이 겹겹이 쌓인 더미 — 위에 있는 것부터 치워야 밑에 깔린 게 나옴 */
+ROOM.living={name:'거실',pile:true,tint:true,
+ bg:'radial-gradient(circle at 18% 24%,#ffffff80 0 6%,transparent 7%),radial-gradient(circle at 80% 76%,#ffffff70 0 5%,transparent 6%),linear-gradient(#fdeaf0,#f6dde8)',
+ tray:'background:linear-gradient(#fff3ea,#f8e3d3);border-radius:28px;box-shadow:inset 0 3px 0 #fff,inset 0 -8px 16px #e8a99018',
+ org:d(492,22,446,566,'background:linear-gradient(#fffaf6,#fdeef0);border-radius:24px;box-shadow:0 14px 30px #d0708033')
+ +d(492,430,446,158,'background:repeating-linear-gradient(90deg,#f1dcc8 0 54px,#ead0b8 54px 56px);border-radius:0 0 24px 24px')
+ +[118,250].map(y=>d(506,y,418,12,'background:#e2bc9b;border-radius:6px;box-shadow:0 4px 0 #0000000f')).join('')
+ +d(540,300,390,80,'background:#d6c6f4;border-radius:34px 34px 10px 10px')+d(526,372,412,46,'background:#c4b0ee;border-radius:16px')
+ +d(520,336,30,82,'background:#c4b0ee;border-radius:14px')+d(910,336,28,82,'background:#c4b0ee;border-radius:14px')
+ +d(520,536,404,46,'background:#f8d3da;border-radius:50%')
+ +d(560,470,324,12,'background:#d9a372;border-radius:6px')+d(580,482,10,46,'background:#c98f5f')+d(854,482,10,46,'background:#c98f5f'),
+ slots:n=>pick([...row('book',10,522,30,118,24,80,['#f28b82','#f7a26b','#fbbc6b','#f6d86b','#a8dba8','#7fcdb8','#8ec5ff','#8fa8f0','#b39ddb','#e3a3d9']),
+  ...row('plant',1,880,0,118,56,90,'#8fd17a'),
+  ...row('mug',3,540,58,250,44,46,['#ff9fb5','#9fd3ff','#ffd27a']),...row('yarn',3,736,50,250,40,40,['#ff9fb5','#b9a5e6','#8fd3c0']),
+  ...row('pk_pillow',3,606,118,372,82,62,['#ffd1dc','#fff0b8','#cdeafb']),
+  ...row('remote',2,590,28,470,18,54,'#8a829e'),...row('note',3,684,56,470,46,46,['#ffe066','#ffb3c1','#a5e3b6']),...row('churu',4,800,22,470,16,58,['#ff9a8a','#ffd27a','#9fd3a8','#b9a5e6']),
+  ...row('mousetoy',3,536,56,584,48,28,['#c9c2cf','#ffc2cc','#c8e6ff']),...row('bellball',3,706,36,584,28,28,['#ffb3c6','#b9e0ff','#ffe27a']),...row('fishtoy',1,862,0,584,72,32,'#8fd3c0')],n)};
+ROOM.living.zones=[Z(510,26,'책 (무지개 순) · 화분'),Z(510,160,'컵 · 털실'),Z(560,304,'쿠션'),Z(600,428,'탁자 위'),Z(510,488,'장난감')];
+ROOM.living.ruleSay='이번엔 그림자가 없다옹! 이름표 보고, 책은 무지개 순서로~';
+/* 이야기 순서(장): 거실 → 모모 놀이방 → 부엌 → 서재 → 집사 책상 → 옷장 → 작업 책상 → 여행 가방 */
+ROOM.catroom.name='모모 놀이방';ROOM.catroom.only=null;ROOM.fridge.name='부엌 냉장고';ROOM.shelf.name='서재 책장';ROOM.drawer.name='집사 책상 서랍';ROOM.closet.name='집사 옷장';ROOM.office.name='집사 작업 책상';ROOM.luggage.name='집사 여행 가방';
+const ROOMS=[['living',[28,32,36]],['catroom',[8,12,15]],['fridge',[8,13,18]],['shelf',[10,15,20]],['drawer',[10,15,20]],['closet',[10,14,19]],['office',[10,14,19]],['luggage',[6,7,7]]];
 /* 단계마다 규칙이 바뀜: 1단계 그림자 → 2단계 규칙(이름표·순서) → 3단계 방마다 특별 장치 */
-const MECH={closet:['ghost','rule','pair'],drawer:['ghost','rule','nest'],luggage:['pack','pack','pack']};
+const MECH={living:['ghost','rule','ghost'],closet:['ghost','rule','pair'],drawer:['ghost','rule','nest'],luggage:['pack','pack','pack']};
 const MECH_LABEL={ghost:'그림자',rule:'규칙',pair:'짝 맞추기',nest:'넣고 넣기',pack:'짐 싸기'};
 const LV=ROOMS.flatMap(([k,ns])=>ns.map((n,st)=>({...ROOM[k],room:k,stage:st,n,mech:(MECH[k]||['ghost','rule','rule'])[st],slots:ROOM[k].slots(n)})));
 const MODES={easy:{label:'쉬운 모드',mv:'꼼지락'},hard:{label:'어려운 모드',mv:'퉁퉁'}};
 const HARD_SPEED=[45,62,80];
 let mode='easy';
-const curMove=()=>mode==='hard'?{type:'bounce',speed:HARD_SPEED[LV[L].stage]}:{type:'bob',speed:0};
+const curMove=()=>LV[L]&&LV[L].pile?{type:'none',speed:0}:mode==='hard'?{type:'bounce',speed:HARD_SPEED[LV[L].stage]}:{type:'bob',speed:0};
 const idxOf=(room,st)=>LV.findIndex(l=>l.room===room&&l.stage===st);
 
 /* ---------- 사운드: 잔잔한 칼림바 톤 ---------- */
@@ -499,7 +539,19 @@ const thud=()=>tone(210,.12,'triangle',.07,160);
 const lift=()=>tone(330,.1,'sine',.035,400);
 const fanfare=()=>{[392,494,587,784,988].forEach((f,i)=>kal(f,.15,i*.13));kal(1175,.1,.75);kal(587,.08,.75)};
 
-/* ---------- 캐릭터: 말하는 사람은 늘 엄마(주인), 플레이어는 아이·고양이·강아지 중 선택 ---------- */
+/* ---------- 모모: 연분홍 이마 무늬, 짝눈, 입 없음 (준호 님 스케치 기반) ---------- */
+const MK='#2e2630',MP='#e9d6da';
+const MOMO_EX={
+base:`<g stroke="${MK}" stroke-width="7" stroke-linecap="round"><path d="M76 132 L92 130"/><path d="M150 121 L162 121"/></g><circle cx="85" cy="146" r="7" fill="${MK}"/><circle cx="157" cy="144" r="10" fill="${MK}"/>`,
+happy:`<g fill="none" stroke="${MK}" stroke-width="7" stroke-linecap="round"><path d="M74 128 L92 124"/><path d="M148 116 L164 114"/><path d="M76 150 Q85 138 94 150"/><path d="M148 148 Q158 134 168 148"/></g><path d="M222 40 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z" fill="#ffd36b"/>`,
+panic:`<g fill="none" stroke="${MK}" stroke-width="7" stroke-linecap="round"><path d="M74 128 L92 134"/><path d="M146 124 L164 116"/></g><circle cx="85" cy="146" r="11" fill="#fff" stroke="${MK}" stroke-width="5"/><circle cx="85" cy="147" r="4" fill="${MK}"/><circle cx="157" cy="144" r="13" fill="#fff" stroke="${MK}" stroke-width="5"/><circle cx="157" cy="145" r="5" fill="${MK}"/><path d="M226 92 C218 106 216 116 226 118 C236 116 234 106 226 92Z" fill="#9fd0ef"/>`,
+proud:`<ellipse cx="70" cy="158" rx="13" ry="7" fill="#f4a6b6"/><ellipse cx="176" cy="154" rx="13" ry="7" fill="#f4a6b6"/><g fill="none" stroke="${MK}" stroke-width="7" stroke-linecap="round"><path d="M76 128 L92 127"/><path d="M150 120 L162 120"/><path d="M76 144 Q85 153 94 144"/><path d="M148 142 Q158 152 168 142"/></g><path d="M222 40 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z" fill="#ffd36b"/>`};
+const momoHead=ex=>`<path d="M44 118 C40 90 36 60 40 45 C44 28 62 20 76 28 C88 34 98 44 108 52 L150 50 C160 44 180 38 196 40 C212 44 214 70 212 118 C210 140 182 156 152 162 L90 162 C62 156 40 140 44 118 Z" fill="#fffaf8"/><path d="M44 118 C40 90 36 60 40 45 C44 28 62 20 76 28 C88 34 98 44 108 52 L150 50 C160 44 180 38 196 40 C212 44 214 70 212 118 C180 110 150 98 118 82 C100 94 72 110 44 118 Z" fill="${MP}"/><g fill="none" stroke="${MK}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M40 72 C36 44 50 22 72 26 C86 30 98 42 108 52 L148 49"/><path d="M160 58 C172 46 190 38 202 42 C214 48 214 72 212 96"/><path d="M42 104 C36 122 44 140 64 152 C72 157 80 159 88 160"/><path d="M100 164 L130 163"/><path d="M152 160 C178 152 204 140 212 118"/><path d="M48 120 L62 115"/><path d="M72 111 C90 103 104 93 118 82 C140 96 170 110 210 118"/></g>${MOMO_EX[ex]||MOMO_EX.base}`;
+const MOMO_PF=ex=>`<svg viewBox="24 12 220 186"><rect x="0" y="0" width="260" height="220" fill="#fbe7e9"/>${momoHead(ex)}</svg>`;
+/* 전신: 몸통 + 꼬리 + 머리 (viewBox 0 0 250 330) */
+const momoBodyG=ex=>`<path d="M188 292 C238 288 246 236 220 214" fill="none" stroke="${MK}" stroke-width="9" stroke-linecap="round"/><path d="M66 150 C52 200 50 280 74 312 L176 312 C200 280 198 200 184 150 Z" fill="#fffaf8"/><ellipse cx="156" cy="236" rx="22" ry="15" fill="${MP}"/><g fill="none" stroke="${MK}" stroke-width="9" stroke-linecap="round"><path d="M64 168 C54 214 52 272 70 304"/><path d="M184 168 C196 214 198 270 186 300"/><path d="M84 314 L116 314"/><path d="M136 314 L166 314"/><path d="M108 290 L108 310"/><path d="M142 290 L142 310"/></g><g transform="translate(5 0)">${momoHead(ex)}</g>`;
+const MOMO_BODY=ex=>`<svg viewBox="0 0 250 330">${momoBodyG(ex)}</svg>`;
+/* ---------- 캐릭터: 주인공은 모모(고양이). 말하는 사람도 모모 ---------- */
 const PF_MOM=`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffe6ea"/><circle cx="50" cy="16" r="12" fill="#5a3a2e"/><circle cx="50" cy="47" r="30" fill="#5a3a2e"/><path d="M16 100Q50 70 84 100Z" fill="#ffb3c1"/><rect x="44" y="70" width="12" height="10" fill="#f8d6c4"/><ellipse cx="50" cy="52" rx="22" ry="25" fill="#f9dccb"/><path d="M28 46Q34 24 52 26Q68 26 72 46Q62 34 46 34Q36 36 28 46Z" fill="#5a3a2e"/><ellipse cx="41" cy="53" rx="2.6" ry="3.2" fill="#3a2a24"/><ellipse cx="59" cy="53" rx="2.6" ry="3.2" fill="#3a2a24"/><circle cx="35" cy="61" r="4.5" fill="#ff9aa8" opacity=".5"/><circle cx="65" cy="61" r="4.5" fill="#ff9aa8" opacity=".5"/><path d="M43 64Q50 70 57 64" stroke="#c0606a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
 const PF_MOM_ANGRY=`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffd9de"/><circle cx="50" cy="16" r="12" fill="#5a3a2e"/><circle cx="50" cy="47" r="30" fill="#5a3a2e"/><path d="M16 100Q50 70 84 100Z" fill="#ff9fb0"/><rect x="44" y="70" width="12" height="10" fill="#f6c9b0"/><ellipse cx="50" cy="52" rx="22" ry="25" fill="#f8c6b2"/><path d="M28 46Q34 24 52 26Q68 26 72 46Q62 34 46 34Q36 36 28 46Z" fill="#5a3a2e"/><path d="M34 45L46 50M66 45L54 50" stroke="#3a2a24" stroke-width="3" stroke-linecap="round"/><ellipse cx="41" cy="55" rx="2.6" ry="2.4" fill="#3a2a24"/><ellipse cx="59" cy="55" rx="2.6" ry="2.4" fill="#3a2a24"/><circle cx="34" cy="62" r="5.5" fill="#ff6f7f" opacity=".6"/><circle cx="66" cy="62" r="5.5" fill="#ff6f7f" opacity=".6"/><path d="M43 69Q50 63 57 69" stroke="#a0453a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M62 34l6-2M65 30l2 6M68 37l-2-6M71 33l-6 1" stroke="#e8455d" stroke-width="2.4" stroke-linecap="round"/><g fill="#fff" opacity=".9"><circle cx="14" cy="22" r="5"/><circle cx="20" cy="15" r="6"/><circle cx="86" cy="22" r="5"/><circle cx="80" cy="15" r="6"/></g></svg>`;
 const AV={
@@ -516,15 +568,15 @@ const CH={
 kid:{label:'아이',clock:'엄마 도착',start:'엄마 장 보고 올게~ 천천히 정리해 줘!',hints:['정리하고 있니? 천천히 해~','우와, 거의 다 했네!','엄마 곧 도착해~ 서두르지 않아도 돼'],
  arrive:'엄마 왔다~ 괜찮아, 같이 마저 하자',late:'천천히 해도 괜찮아. 엄마가 기다릴게',praise:['정리 참 잘했네!','어쩜 이렇게 깔끔하니!','우리 집 정리왕이네!'],slow:'조금 늦어도 괜찮아. 끝까지 해줘서 고마워',
  praiseFx:'pat',praiseWord:'토닥토닥'},
-cat:{label:'고양이',clock:'엄마 도착',start:'냥이야~ 엄마 장 보고 올게. 천천히 정리해 줘~',hints:['냥이 정리하고 있어?','우리 냥이 잘하고 있네~','엄마 곧 와~ 서두르지 않아도 돼'],
- arrive:'엄마 왔다~ 냥이 고생 많았지?',late:'괜찮아 냥이, 천천히 해~',praise:['우리 냥이 잘했어~','냥이 최고! 츄르 줄게','어머 냥이가 정리를 다 했네!'],slow:'느려도 괜찮아, 우리 냥이 최고야',
+cat:{label:'모모',clock:'집사 도착',start:'집사 오기 전에 싹 치우자옹!',hints:['아직 시간 있다옹~','서두르자옹!','현관에서 소리 났다옹!!'],
+ arrive:'집사 왔다옹… 그래도 마저 치우자',late:'괜찮다옹, 집사가 기다려 준대',praise:['완벽하다옹!','모모 정리 천재다옹','반짝반짝하다옹~'],slow:'늦었지만 끝까지 해냈다옹!',
  praiseFx:'pat',praiseWord:'톡톡'},
 dog:{label:'강아지',clock:'엄마 도착',start:'멍멍아~ 엄마 장 보고 올게. 천천히 치워 줘~',hints:['멍멍이 정리하고 있니?','우와, 잘하고 있네!','엄마 곧 와~ 천천히 해도 돼'],
  arrive:'엄마 왔다~ 멍멍이 수고했어!',late:'괜찮아 멍멍아, 천천히 하자',praise:['우리 댕댕이 잘했어!','멍멍이 최고! 간식 줄게','어머 똑똑해라~'],slow:'끝까지 해줘서 고마워, 착하다~',
  praiseFx:'pat',praiseWord:'톡톡'}};
-const CATPAW=`<svg viewBox="0 0 120 140"><ellipse cx="60" cy="92" rx="40" ry="36" fill="#f5b35e" stroke="#e3964a" stroke-width="3"/><ellipse cx="60" cy="98" rx="20" ry="16" fill="#ffb3c1"/><g fill="#f5b35e" stroke="#e3964a" stroke-width="3"><ellipse cx="26" cy="52" rx="14" ry="17"/><ellipse cx="48" cy="34" rx="14" ry="17"/><ellipse cx="72" cy="34" rx="14" ry="17"/><ellipse cx="94" cy="52" rx="14" ry="17"/></g><g fill="#ffb3c1"><ellipse cx="26" cy="54" rx="7" ry="8"/><ellipse cx="48" cy="36" rx="7" ry="8"/><ellipse cx="72" cy="36" rx="7" ry="8"/><ellipse cx="94" cy="54" rx="7" ry="8"/></g></svg>`;
+const CATPAW=`<svg viewBox="0 0 120 140"><ellipse cx="60" cy="92" rx="40" ry="36" fill="#fffaf8" stroke="#2e2630" stroke-width="3"/><ellipse cx="60" cy="98" rx="20" ry="16" fill="#ffb3c1"/><g fill="#fffaf8" stroke="#2e2630" stroke-width="3"><ellipse cx="26" cy="52" rx="14" ry="17"/><ellipse cx="48" cy="34" rx="14" ry="17"/><ellipse cx="72" cy="34" rx="14" ry="17"/><ellipse cx="94" cy="52" rx="14" ry="17"/></g><g fill="#ffb3c1"><ellipse cx="26" cy="54" rx="7" ry="8"/><ellipse cx="48" cy="36" rx="7" ry="8"/><ellipse cx="72" cy="36" rx="7" ry="8"/><ellipse cx="94" cy="54" rx="7" ry="8"/></g></svg>`;
 const DOGPAW=`<svg viewBox="0 0 120 140"><ellipse cx="60" cy="92" rx="40" ry="36" fill="#f0dcc0" stroke="#d8b98f" stroke-width="3"/><ellipse cx="60" cy="98" rx="21" ry="17" fill="#8a6a58"/><g fill="#f0dcc0" stroke="#d8b98f" stroke-width="3"><ellipse cx="26" cy="54" rx="14" ry="16"/><ellipse cx="48" cy="36" rx="14" ry="16"/><ellipse cx="72" cy="36" rx="14" ry="16"/><ellipse cx="94" cy="54" rx="14" ry="16"/></g><g fill="#8a6a58"><ellipse cx="26" cy="56" rx="7" ry="8"/><ellipse cx="48" cy="38" rx="7" ry="8"/><ellipse cx="72" cy="38" rx="7" ry="8"/><ellipse cx="94" cy="56" rx="7" ry="8"/></g></svg>`;
-let who='kid';
+let who='cat';
 const meow=(n)=>{const a=sound&&actx();if(!a)return;for(let k=0;k<n;k++){const t=a.currentTime+k*.42,o=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();
   o.type='sawtooth';o.frequency.setValueAtTime(520,t);o.frequency.linearRampToValueAtTime(860,t+.16);o.frequency.linearRampToValueAtTime(470,t+.38);
   f.type='bandpass';f.frequency.value=1300;f.Q.value=3;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.05,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+.4);
@@ -550,7 +602,7 @@ function fx(kind,word){
   setTimeout(()=>f.remove(),2300)}
 const cue=(lvl)=>{kal(659,.07,0);if(lvl>1)kal(784,.06,.18)};
 let npcT=null;
-function say(text,lvl,urgent,angry){const n=$('npc');$('npcPf').innerHTML=PF_MOM;angry=false;$('npcT').textContent=text;
+function say(text,lvl,urgent,ex){const n=$('npc');$('npcPf').innerHTML=MOMO_PF(ex||(lvl>=2||urgent?'panic':'base'));const angry=false;$('npcT').textContent=text;
   n.classList.add('on');n.classList.toggle('urgent',!!urgent);n.classList.toggle('angry',!!angry);if(lvl)cue(lvl);clearTimeout(npcT);npcT=setTimeout(()=>n.classList.remove('on'),2800)}
 const TRO=(gold,id)=>{const c=gold?['#f7d774','#fff3b0','#d9a520']:['#c9d1d8','#ffffff','#8e9aa5'];
   return`<svg viewBox="0 0 70 80"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".5" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient></defs><path d="M15 12H6a10 10 0 0 0 12 17M55 12h9a10 10 0 0 1-12 17" fill="none" stroke="${c[2]}" stroke-width="4"/><path d="M15 6h40v18a20 20 0 0 1-40 0z" fill="url(#${id})"/><rect x="31" y="43" width="8" height="15" fill="${c[2]}"/><rect x="19" y="57" width="32" height="8" rx="2" fill="url(#${id})"/><rect x="14" y="65" width="42" height="11" rx="3" fill="#8a5a3b"/><path d="M35 14l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#fff" opacity=".7"/></svg>`};
@@ -560,7 +612,7 @@ const fresh=()=>({v:2,mode:'easy',who,best:{},open:{}});
 let save=fresh();
 try{const v=JSON.parse(localStorage.getItem('tidy-save')||'null');if(v&&v.v===2)save={...save,...v}}catch(e){}
 const persist=()=>{try{localStorage.setItem('tidy-save',JSON.stringify(save))}catch(e){}};
-who=['kid','cat','dog'].includes(save.who)?save.who:'kid';mode=save.mode==='hard'?'hard':'easy';
+who='cat';mode=save.mode==='hard'?'hard':'easy';
 const bkey=(i,md)=>`${LV[i].room}-${LV[i].stage}-${md||mode}`;
 /* 별 3개: ★ 완료 / ★ 실수 없이 / ★ 엄마 오기 전에 (예전 트로피 기록은 금=3, 은=1로 환산) */
 const starsOf=v=>v==='gold'?3:v==='silver'?1:(+v||0);
@@ -600,6 +652,7 @@ function applyGeo(){
     else{const[a,b,c,e]=old.area,[A,B,C,E]=G.area,u=Math.min(1,Math.max(0,(o.x-a)/c)),v=Math.min(1,Math.max(0,(o.y-b)/e));
       o.x=Math.min(A+C-o.w/2,Math.max(A+o.w/2,A+u*C));o.y=Math.min(B+E-o.h/2,Math.max(B+o.h/2,B+v*E))}
     o.el.classList.remove('snap');place(o)}
+  if(old)updBlock();
 }
 const ro=new ResizeObserver(applyGeo);ro.observe(box);
 
@@ -607,15 +660,16 @@ const ro=new ResizeObserver(applyGeo);ro.observe(box);
 /* ---------- 레벨 선택 화면 ---------- */
 function renderHome(){
   [...document.querySelectorAll('#modeSeg button')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
-  $('homeGrid').innerHTML=ROOMS.filter(([k])=>!ROOM[k].only||ROOM[k].only===who).map(([k])=>{const r=ROOM[k],op=save.open[k]||0;
-    const st=[0,1,2].map(s=>{const i=idxOf(k,s),open=s<=op,b=save.best[bkey(i)];
+  const cleared=k=>Object.keys(save.best).some(b=>b.startsWith(k+'-0-'));
+  $('homeGrid').innerHTML=ROOMS.map(([k],ci)=>{const r=ROOM[k],op=save.open[k]||0,locked=ci>0&&!cleared(ROOMS[ci-1][0]);
+    const st=[0,1,2].map(s=>{const i=idxOf(k,s),open=!locked&&s<=op,b=save.best[bkey(i)];
       const badge=b?`<span class="sr">${starRow(starsOf(b))}</span>`:(open?'<span class="new">도전</span>':'<span class="lock">잠김</span>');
-      return`<button class="stg${open?'':' locked'}${i===L?' cur':''}" data-i="${i}" ${open?'':'disabled'}><b>${s+1}단계</b><span class="sub">${LV[i].n}개 · ${MECH_LABEL[LV[i].mech]}</span><span class="bd">${badge}</span></button>`}).join('');
-    return`<div class="room${r.only?' mine':''}"><div class="rn">${r.name}${r.only?'<span class="tag">전용</span>':''}${r.pack?'<span class="tag new2">NEW</span>':''}</div><div class="stgs">${st}</div></div>`}).join('');
-  updRoomBtn();const vis=LV.filter(l=>!l.only||l.only===who).length;$('homeSub').textContent=`${MODES[mode].label} · 별 ${starTotal()} / ${vis*3}`;
+      return`<button class="stg${open?'':' locked'}${i===L?' cur':''}" data-i="${i}" ${open?'':'disabled'}><b>${s+1}단계</b><span class="sub">${LV[i].n}개 · ${LV[i].pile?'더미 ':''}${MECH_LABEL[LV[i].mech]}</span><span class="bd">${badge}</span></button>`}).join('');
+    return`<div class="room${locked?' rlock':''}"><div class="rn"><span class="ch">${ci+1}장</span>${r.name}${r.pile?'<span class="tag new2">NEW</span>':''}${locked?'<span class="tag lk">잠김</span>':''}</div><div class="stgs">${st}</div></div>`}).join('');
+  updRoomBtn();const vis=LV.length;$('homeSub').textContent=`${MODES[mode].label} · 별 ${starTotal()} / ${vis*3}`;
 }
 $('modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;save.mode=mode;persist();showTro();renderHome()});
-const openHome=()=>{renderHome();$('home').classList.add('on');$('ov').classList.remove('on')};
+const openHome=()=>{$('hMomo').innerHTML=MOMO_BODY('happy');renderHome();$('home').classList.add('on');$('ov').classList.remove('on')};
 $('homeGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){$('home').classList.remove('on');load(+b.dataset.i)}});
 $('homeB').addEventListener('click',openHome);
 $('ovH').addEventListener('click',openHome);
@@ -666,14 +720,15 @@ function load(i){
       if(lv.mech==='pair'&&s.t==='shoe'){const pkey=keyOf(s);for(let k=0;k<2;k++)items.push(mkItem({t:'shoe1',w:30,h:38,c:s.c},{half:true,pairKey:pkey,src:s}))}
       else items.push(mkItem(s))});
     TOTAL=slots.length+(nestC?nestC.cap:0);
+    if(lv.pile)pileUp();
   }
   done=0;combo=0;moves=0;hud();
   clearInterval(tick);t0=0;
   limit=lv.pack?(mode==='hard'?30+TOTAL*9:45+TOTAL*12):(mode==='hard'?20+TOTAL*6:30+TOTAL*8)+(lv.mech==='rule'||lv.mech==='pair'||lv.mech==='nest'?TOTAL*2:0);
   late=false;hintStep=0;
   $('time').textContent=`${CH[who].clock} ${fmt(limit)}`;showTro();
-  const intro=lv.pack?'짐을 가방에 빈틈없이 넣어 줘~ 톡 누르면 빙글 돌아가!':lv.mech==='rule'?(lv.ruleSay||'이번엔 그림자가 없어! 이름표 보고 넣어 줘~'):lv.mech==='pair'?'신발이 한 짝씩 흩어졌네~ 짝꿍끼리 먼저 붙여 줘!':lv.mech==='nest'?'연필은 필통에 먼저 담고, 필통을 서랍에 넣어 줘~':CH[who].start;
-  setTimeout(()=>say(intro,0),400);
+  const intro=lv.pile&&lv.mech==='ghost'?(lv.stage===0?'와르르 쌓였다옹! 맨 위에 있는 것부터 치우자':'더 많이 쌓였다옹… 위에서부터 하나씩!'):lv.pack?'짐을 가방에 빈틈없이 넣어 줘~ 톡 누르면 빙글 돌아가!':lv.mech==='rule'?(lv.ruleSay||'이번엔 그림자가 없어! 이름표 보고 넣어 줘~'):lv.mech==='pair'?'신발이 한 짝씩 흩어졌네~ 짝꿍끼리 먼저 붙여 줘!':lv.mech==='nest'?'연필은 필통에 먼저 담고, 필통을 서랍에 넣어 줘~':CH[who].start;
+  setTimeout(()=>say(intro,0,false,'happy'),400);
 }
 /* 남은 시간이 줄수록 캐릭터 알림이 잦아지고 커짐 (50% → 75% → 10초 전 → 도착) */
 const startClock=()=>{if(t0)return;t0=Date.now();tick=setInterval(()=>{
@@ -692,6 +747,17 @@ $('meSeg').innerHTML=['kid','cat','dog'].map(w=>`<button data-w="${w}" aria-pres
 $('meSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setWho(b.dataset.w);if(b.dataset.w==='cat')meow(1);else if(b.dataset.w==='dog')bark(2);else tone(660,.12,'sine',.08)});
 $('chB').addEventListener('click',()=>{const o=['kid','cat','dog'];setWho(o[(o.indexOf(who)+1)%3]);say(CH[who].start,0)});
 setWho(who);
+/* 더미: 가운데로 갈수록 높이 쌓이게 배치, 위에 다른 물건이 덮고 있으면 못 집음 */
+function pileUp(){const[A,B,C,E]=G.area;
+  items.forEach(o=>{const u=(Math.random()+Math.random())/2,v=(Math.random()+Math.random())/2;
+    o.x=Math.min(A+C-o.w/2,Math.max(A+o.w/2,A+C*(.02+.96*u)));o.y=Math.min(B+E-o.h/2,Math.max(B+o.h/2,B+E*(.06+.9*v)));
+    o.r=Math.round(Math.random()*70-35);o.vx=o.vy=0;place(o)});updBlock()}
+function updBlock(){if(!LV[L]||!LV[L].pile)return;const fr=items.filter(o=>!o.placed&&!o.attached&&!o.gone),R=o=>{const w=o.w*.36,h=o.h*.36;return[o.x-w,o.y-h,o.x+w,o.y+h]};
+  for(const o of fr){if(o.drag){o.el.classList.remove('under');continue}const zo=+o.el.style.zIndex,a=R(o);let b=false;
+    for(const p of fr){if(p===o||+p.el.style.zIndex<=zo)continue;const q=R(p),ix=Math.min(a[2],q[2])-Math.max(a[0],q[0]),iy=Math.min(a[3],q[3])-Math.max(a[1],q[1]);
+      if(ix>0&&iy>0&&ix*iy>.18*(a[2]-a[0])*(a[3]-a[1])){b=true;break}}
+    o.el.classList.toggle('under',b)}}
+document.addEventListener('pointerup',()=>setTimeout(updBlock,40));
 function pt(e){const r=stage.getBoundingClientRect(),k=r.width/G.W;return[(e.clientX-r.left)/k,(e.clientY-r.top)/k]}
 function nearest(o){if(o.half||o.pack||(o.container&&!o.full))return null;let best=null,bd=96;for(const s of slots){if(s.filled||s.key!==o.key)continue;const dd=Math.hypot(s.x-o.x,s.y-o.y);if(dd<bd){bd=dd;best=s}}return best}
 const inOrg=o=>o.x>492+G.dx&&o.x<938+G.dx&&o.y>22+G.dy&&o.y<588+G.dy;
@@ -790,16 +856,16 @@ function floatTxt(x,y,t){const s=document.createElement('div');s.className='comb
 function finish(){
   clearInterval(tick);const sec=Math.floor((Date.now()-t0)/1000),c0=CH[who],pr=c0.praise[Math.floor(Math.random()*c0.praise.length)];
   const stars=1+(mist===0?1:0)+(late?0:1);
-  setTimeout(()=>{say(stars===3?pr:late?c0.slow:pr,0);fx(late?'comfort':'pat',late?'수고했어':c0.praiseWord)},350);
+  setTimeout(()=>{say(stars===3?pr:late?c0.slow:pr,0,false,'proud');fx(late?'comfort':'pat',late?'수고했어':c0.praiseWord)},350);
   setTimeout(()=>{fanfare();const pts=(slots.length?slots:items);for(let i=0;i<9;i++)setTimeout(()=>{const s=pts[Math.floor(Math.random()*pts.length)];burst(s.x,s.y,30+Math.random()*40)},i*160);
     const room=LV[L].room,last=LV[L].stage===2,bk=bkey(L),prev=starsOf(save.best[bk]),ds0=decoStars();
     save.best[bk]=Math.max(prev,stars);const gift=DECO.filter(d=>d[2]>ds0&&d[2]<=decoStars());save.open[room]=Math.max(save.open[room]||0,Math.min(LV[L].stage+1,2));persist();showTro();
-    $('ovWho').innerHTML=PF_MOM;
+    $('ovWho').innerHTML=MOMO_PF('proud');
     $('ovTro').innerHTML=`<div class="bigstars">${[0,1,2].map(i=>`<i class="${i<stars?'on':''}" style="animation-delay:${.25+i*.28}s">★</i>`).join('')}</div>
-      <div class="conds"><span class="on">✓ 정리 완료</span><span class="${mist===0?'on':''}">${mist===0?'✓':'·'} 실수 없이</span><span class="${late?'':'on'}">${late?'·':'✓'} 엄마 오기 전에</span></div>`;
+      <div class="conds"><span class="on">✓ 정리 완료</span><span class="${mist===0?'on':''}">${mist===0?'✓':'·'} 실수 없이</span><span class="${late?'':'on'}">${late?'·':'✓'} 집사 오기 전에</span></div>`;
     [0,1,2].forEach(i=>{if(i<stars)setTimeout(()=>kal([659,784,988][i],.12),250+i*280)});
     $('ovT').textContent=stars===3?pr:late?CH[who].slow:pr;
-    $('ovP').textContent=`${TOTAL}개 · ${fmt(sec)} · 실수 ${mist}번${last?` · ${LV[L].name} 끝!`:''}${prev>stars?` · 최고 기록 별 ${prev}개`:''}${gift.length?` · 🎁 새 소품: ${gift.map(d=>d[1]).join(', ')} (내 방에서 꾸며 봐요)`:''}`;
+    $('ovP').textContent=`${TOTAL}개 · ${fmt(sec)} · 실수 ${mist}번${last?` · ${LV[L].name} 끝!`:''}${prev>stars?` · 최고 기록 별 ${prev}개`:''}${last?` · 다음 장이 열렸다옹`:''}`;
     $('ovB').textContent=last?'다른 방 고르기':'다음 단계';
     $('ov').classList.add('on')},2300);
 }
@@ -815,7 +881,7 @@ function bonk(o,axis){o.el.classList.remove('bonkx','bonky');void o.el.offsetWid
 const rad=o=>Math.min(o.w,o.h)/2+(Math.max(o.w,o.h)-Math.min(o.w,o.h))/5;
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
-  const m=LV[L].pack?{type:'none',speed:0}:curMove(),[ax,ay,aw,ah]=G.area;
+  const m=LV[L].pack||LV[L].pile?{type:'none',speed:0}:curMove(),[ax,ay,aw,ah]=G.area;
   if(moving&&m.type!=='none'&&!$('ov').classList.contains('on')){
     const free=items.filter(o=>!o.placed&&!o.drag);
     for(const o of free){
@@ -907,7 +973,7 @@ function mrSay(t){$('mrBub').textContent=t;$('mrMom').classList.add('on');clearT
 const MR_LINES=['방이 점점 예뻐지네~','우리 {n} 방 너무 포근하다','여기 앉아서 쉬어도 되겠다~','센스 있게 잘 놓았네!'];
 function openRoom(){
   const n=decoStars(),D=deco(),nw=unlocked(n).filter(d=>d[2]>D.seen&&d[2]>0);
-  mrSel=null;$('myroom').classList.add('on');$('mrMomPf').innerHTML=PF_MOM;renderRoom();
+  mrSel=null;$('myroom').classList.add('on');$('mrMomPf').innerHTML=MOMO_PF('happy');renderRoom();
   const nm=who==='kid'?'우리 아기':who==='cat'?'냥이':'멍이';
   setTimeout(()=>mrSay(nw.length?`새 소품 생겼네! ${nw.slice(-2).map(d=>d[1]).join(', ')}${nw.length>2?` 외 ${nw.length-2}개`:''}`:D.placed.length?MR_LINES[Math.floor(Math.random()*MR_LINES.length)].replace('{n}',nm):'아직 텅 비었지? 아래에서 하나씩 놓아 봐~'),300);
   if(nw.length)[523,659,784].forEach((f,i)=>kal(f,.12,i*.12));
@@ -975,7 +1041,23 @@ $('mrStage').addEventListener('pointerdown',e=>{
   el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up,{once:true});el.addEventListener('pointercancel',up,{once:true})});
 updRoomBtn();
 
-load(Math.max(0,idxOf(who==='kid'?'fridge':who+'room',0)));openHome();requestAnimationFrame(frame);
+
+/* ---------- 이야기: 집사가 여행 간 사이 어질러진 집 ---------- */
+const SP=(t,x,y,w,h,c,r)=>`<g transform="translate(${x} ${y}) rotate(${r||0} ${w/2} ${h/2})">${S[t](w,h,c)}</g>`;
+const STORY=[
+ {t:'집사가 여행을 떠났다.',art:`<rect width="400" height="250" fill="#fdeef0"/><rect y="200" width="400" height="50" fill="#f1dcc8"/><rect x="286" y="40" width="92" height="160" rx="6" fill="#e6c9ae"/><rect x="296" y="50" width="72" height="150" fill="#fff7ee"/><circle cx="356" cy="128" r="5" fill="#c98f5f"/><rect x="306" y="120" width="16" height="70" rx="6" fill="#8fa8f0"/><rect x="326" y="120" width="16" height="70" rx="6" fill="#8fa8f0"/><rect x="300" y="186" width="24" height="12" rx="5" fill="#6f6684"/><rect x="326" y="186" width="24" height="12" rx="5" fill="#6f6684"/><rect x="236" y="130" width="54" height="66" rx="10" fill="#ffb3c6"/><rect x="254" y="118" width="18" height="14" rx="6" fill="none" stroke="#e48aa0" stroke-width="5"/><circle cx="246" cy="198" r="5" fill="#6f6684"/><circle cx="282" cy="198" r="5" fill="#6f6684"/><g transform="translate(40 66) scale(.42)">${momoBodyG('base')}</g><text x="170" y="96" font-size="22" fill="#a08cad" font-family="Dongle,sans-serif">잘 다녀와옹~</text>`},
+ {t:'신난 모모는 온 거실을 뒤집어 놓았다!',art:`<rect width="400" height="250" fill="#fdeaf0"/><rect y="206" width="400" height="44" fill="#f1dcc8"/>${SP('yarn',40,40,40,40,'#ff9fb5',-20)}${SP('book',300,30,26,80,'#8ec5ff',35)}${SP('mug',60,150,44,46,'#ffd27a',-30)}${SP('pk_pillow',290,150,82,62,'#fff0b8',18)}${SP('mousetoy',120,20,48,28,'#ffc2cc',25)}${SP('note',250,100,46,46,'#a5e3b6',-15)}${SP('churu',330,110,16,58,'#ff9a8a',50)}${SP('bellball',100,110,28,28,'#b9e0ff')}<g transform="translate(140 38) scale(.56)">${momoBodyG('happy')}</g>`},
+ {t:'띠링♪ 집사에게서 메시지가 왔다.',art:`<rect width="400" height="250" fill="#efe6fb"/><rect x="120" y="20" width="160" height="214" rx="24" fill="#6f6684"/><rect x="132" y="40" width="136" height="176" rx="12" fill="#fffaf6"/><rect x="144" y="62" width="112" height="56" rx="14" fill="#ffe3e2"/><text x="154" y="86" font-size="20" fill="#7a6189" font-family="Dongle,sans-serif">모모야~ 오늘 저녁</text><text x="154" y="108" font-size="20" fill="#7a6189" font-family="Dongle,sans-serif">집에 도착해!</text>${SP('fishtoy',170,134,60,28,'#8fd3c0')}<g transform="translate(20 140) scale(.3)">${momoBodyG('base')}</g>`},
+ {t:'큰일이다옹! 집사 오기 전에 다 치워야 해!',art:`<rect width="400" height="250" fill="#fdeef0"/><g transform="translate(90 6) scale(1.06)">${momoHead('panic')}</g>`}];
+let storyI=0,storyDone=null;
+function showStory(i){storyI=i;const p=STORY[i];$('storyArt').innerHTML=`<svg viewBox="0 0 400 250">${p.art}</svg>`;$('storyT').textContent=p.t;
+  $('storyNext').textContent=i===STORY.length-1?'정리 시작!':'다음';kal([523,587,659,784][i]||659,.1);if(i===3)meow(2)}
+function playStory(cb){storyDone=cb;$('story').classList.add('on');showStory(0)}
+function endStory(){$('story').classList.remove('on');save.story=1;persist();if(storyDone)storyDone()}
+$('storyNext').addEventListener('click',()=>{if(storyI<STORY.length-1)showStory(storyI+1);else endStory()});
+$('storySkip').addEventListener('click',endStory);
+$('storyB').addEventListener('click',()=>{$('home').classList.remove('on');playStory(()=>openHome())});
+load(idxOf('living',0));if(save.story)openHome();else playStory(()=>{});requestAnimationFrame(frame);
 }
 </script>
 <script>try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}</script>
