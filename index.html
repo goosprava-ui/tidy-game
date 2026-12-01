@@ -268,6 +268,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .story .btns button{font:700 28px/1 var(--fd);padding:10px 22px;border-radius:16px;border:0;background:var(--acc);color:#fff;cursor:pointer}
 .story .btns button.sec{background:#f1e8f6;color:var(--ink)}
 .npc .pf{background:#fbe7e9}
+.item.fall .spr{animation:fall .7s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d)}
+@keyframes fall{0%{transform:translateY(-240px);opacity:0}60%{opacity:1}100%{transform:none}}
 </style>
 </head>
 <body>
@@ -751,7 +753,7 @@ setWho(who);
 function pileUp(){const[A,B,C,E]=G.area;
   items.forEach(o=>{const u=(Math.random()+Math.random())/2,v=(Math.random()+Math.random())/2;
     o.x=Math.min(A+C-o.w/2,Math.max(A+o.w/2,A+C*(.02+.96*u)));o.y=Math.min(B+E-o.h/2,Math.max(B+o.h/2,B+E*(.06+.9*v)));
-    o.r=Math.round(Math.random()*70-35);o.vx=o.vy=0;place(o)});updBlock()}
+    o.r=Math.round(Math.random()*70-35);o.vx=o.vy=0;place(o);o.el.style.setProperty('--d',(Math.random()*.7).toFixed(2)+'s');o.el.classList.add('fall')});updBlock();[.25,.5,.8].forEach(t=>tone(150,.1,'triangle',.08,110,t))}
 function updBlock(){if(!LV[L]||!LV[L].pile)return;const fr=items.filter(o=>!o.placed&&!o.attached&&!o.gone),R=o=>{const w=o.w*.36,h=o.h*.36;return[o.x-w,o.y-h,o.x+w,o.y+h]};
   for(const o of fr){if(o.drag){o.el.classList.remove('under');continue}const zo=+o.el.style.zIndex,a=R(o);let b=false;
     for(const p of fr){if(p===o||+p.el.style.zIndex<=zo)continue;const q=R(p),ix=Math.min(a[2],q[2])-Math.max(a[0],q[0]),iy=Math.min(a[3],q[3])-Math.max(a[1],q[1]);
@@ -882,6 +884,15 @@ const rad=o=>Math.min(o.w,o.h)/2+(Math.max(o.w,o.h)-Math.min(o.w,o.h))/5;
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
   const m=LV[L].pack||LV[L].pile?{type:'none',speed:0}:curMove(),[ax,ay,aw,ah]=G.area;
+  /* 더미 방: 더미는 그대로 두고, 위에 드러난 물건만 제자리에서 통통 (어려움은 더 높고 빠르게) */
+  if(LV[L].pile&&moving&&!$('ov').classList.contains('on')){const hard=mode==='hard',sp=hard?HARD_SPEED[LV[L].stage]/45:0;
+    for(const o of items){if(o.placed||o.drag)continue;
+      if(o.el.classList.contains('under')){if(o.oy||o.or){o.oy=o.or=0;place(o)}continue}
+      o.ph+=dt;
+      if(hard){const k=o.ph*2.4*sp,q=k%Math.PI,pq=o.pq||0;o.pq=q;o.oy=-Math.sin(q)*16*Math.min(1.4,sp);o.or=Math.sin(o.ph*1.4)*7;
+        if(q<pq&&Math.random()<.12)tung(o)}
+      else{o.oy=-Math.abs(Math.sin(o.ph*2.2))*6;o.or=Math.sin(o.ph*1.6)*5}
+      place(o)}}
   if(moving&&m.type!=='none'&&!$('ov').classList.contains('on')){
     const free=items.filter(o=>!o.placed&&!o.drag);
     for(const o of free){
