@@ -303,25 +303,25 @@ body{background:radial-gradient(circle at 12% 18%,#ffffffa0 0 70px,transparent 7
 .story p .l1,.story p .l2{display:block;opacity:0;animation:capin .8s ease-out forwards}
 .story p .l1{animation-delay:.5s}.story p .l2{animation-delay:2.2s}
 @keyframes capin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.story :is(.rain,.gray,.shiv,.umb,.breathe,.zz,.walkin,.dim,.drop,.fly,.jump,.ring,.waves,.perk,.hop,.twinkle,.puddle){transform-box:fill-box;transform-origin:center}
-.story .rain{animation:rainf .55s linear infinite}.story .rain.r2{animation-duration:.8s;opacity:.6}
+.story :is(.mv-rain,.mv-gray,.mv-shiv,.mv-umb,.mv-breathe,.mv-zz,.mv-walkin,.mv-dim,.mv-drop,.mv-fly,.mv-jump,.mv-ring,.mv-waves,.mv-perk,.mv-hop,.mv-twinkle,.mv-puddle){transform-box:fill-box;transform-origin:center}
+.story .mv-rain{animation:rainf .55s linear infinite}.story .mv-rain.mv-r2{animation-duration:.8s;opacity:.6}
 @keyframes rainf{from{transform:translate(4px,-36px)}to{transform:translate(-8px,36px)}}
-.story .gray{filter:grayscale(1) brightness(1.05);animation:warm 2.4s 4.4s ease-out forwards}
+.story .mv-gray{filter:grayscale(1) brightness(1.05);animation:warm 2.4s 4.4s ease-out forwards}
 @keyframes warm{to{filter:grayscale(.15) brightness(1)}}
-.story .shiv{animation:shiv .18s steps(2) infinite}@keyframes shiv{50%{transform:translateX(1.6px)}}
-.story .umb{animation:umb 2.6s 1.6s cubic-bezier(.3,1.25,.5,1) both}@keyframes umb{from{transform:translate(-230px,-70px) rotate(-24deg);opacity:0}30%{opacity:1}to{transform:none}}
-.story .breathe{animation:br 2.6s ease-in-out infinite}@keyframes br{50%{transform:scale(1.05)}}
-.story .zz{animation:zz 2.4s ease-out infinite}.story .zz.z2{animation-delay:1.2s}@keyframes zz{0%{opacity:0;transform:translate(0,8px)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-16px)}}
-.story .walkin{animation:walkin 2.4s ease-out both}@keyframes walkin{from{transform:translateX(70px);opacity:0}}
-.story .dim{opacity:0;animation:dim 4s 1.5s ease-in forwards}@keyframes dim{to{opacity:.16}}
-.story .drop{animation:drop .9s .3s cubic-bezier(.5,0,1,.6) both}@keyframes drop{from{transform:translate(-40px,-70px) rotate(-40deg)}}
-.story .fly{animation:fly .9s cubic-bezier(.2,.9,.3,1) both}@keyframes fly{from{transform:translate(var(--fx),var(--fy)) scale(.3);opacity:0}}
-.story .jump{animation:jump .6s 1.1s ease-out both}@keyframes jump{40%{transform:translateY(-14px)}}
-.story .ring{animation:ring .14s linear infinite}@keyframes ring{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
-.story .waves{animation:waves .7s ease-in-out infinite alternate}@keyframes waves{from{opacity:.2}}
-.story .perk{animation:perk .5s 1.2s ease-out both}@keyframes perk{40%{transform:translateY(-10px) rotate(-4deg)}}
-.story .hop{animation:hop 1.1s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-8px)}}
-.story .twinkle{animation:tw 1.2s ease-in-out infinite alternate}@keyframes tw{from{opacity:.3;transform:scale(.8)}}
+.story .mv-shiv{animation:shiv .18s steps(2) infinite}@keyframes shiv{50%{transform:translateX(1.6px)}}
+.story .mv-umb{animation:umb 2.6s 1.6s cubic-bezier(.3,1.25,.5,1) both}@keyframes umb{from{transform:translate(-230px,-70px) rotate(-24deg);opacity:0}30%{opacity:1}to{transform:none}}
+.story .mv-breathe{animation:br 2.6s ease-in-out infinite}@keyframes br{50%{transform:scale(1.05)}}
+.story .mv-zz{animation:zz 2.4s ease-out infinite}.story .mv-zz.mv-z2{animation-delay:1.2s}@keyframes zz{0%{opacity:0;transform:translate(0,8px)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-16px)}}
+.story .mv-walkin{animation:walkin 2.4s ease-out both}@keyframes walkin{from{transform:translateX(70px);opacity:0}}
+.story .mv-dim{opacity:0;animation:dim 4s 1.5s ease-in forwards}@keyframes dim{to{opacity:.16}}
+.story .mv-drop{animation:drop .9s .3s cubic-bezier(.5,0,1,.6) both}@keyframes drop{from{transform:translate(-40px,-70px) rotate(-40deg)}}
+.story .mv-fly{animation:fly .9s cubic-bezier(.2,.9,.3,1) both}@keyframes fly{from{transform:translate(var(--fx),var(--fy)) scale(.3);opacity:0}}
+.story .mv-jump{animation:jump .6s 1.1s ease-out both}@keyframes jump{40%{transform:translateY(-14px)}}
+.story .mv-ring{animation:ring .14s linear infinite}@keyframes ring{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.story .mv-waves{animation:waves .7s ease-in-out infinite alternate}@keyframes waves{from{opacity:.2}}
+.story .mv-perk{animation:perk .5s 1.2s ease-out both}@keyframes perk{40%{transform:translateY(-10px) rotate(-4deg)}}
+.story .mv-hop{animation:hop 1.1s ease-in-out infinite}@keyframes hop{50%{transform:translateY(-8px)}}
+.story .mv-twinkle{animation:tw 1.2s ease-in-out infinite alternate}@keyframes tw{from{opacity:.3;transform:scale(.8)}}
 .story #storyNext.pulse{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.06)}}
 </style>
 </head>
@@ -1141,18 +1141,18 @@ const photoSVG=room=>`<svg viewBox="0 0 300 220">${MEM[room].a}</svg>`;
 
 /* 오프닝: 컷이 아니라 이어지는 애니메이션. 장면마다 dur(초) 뒤 자동으로 넘어가고, 화면을 누르면 바로 다음 */
 const A=(cls,inner,st)=>`<g class="${cls}"${st?` style="${st}"`:''}>${inner}</g>`;
-const RAINF=n=>A('rain',Array.from({length:n},(_,i)=>`<path d="M${(i*41)%320-6} ${(i*53)%260-30} l-7 18" stroke="#eef0f4" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>`).join(''));
+const RAINF=n=>A('mv-rain',Array.from({length:n},(_,i)=>`<path d="M${(i*41)%320-6} ${(i*53)%260-30} l-7 18" stroke="#eef0f4" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>`).join(''));
 const STORY=[
  {dur:7.5,t:'비 오던 그날,',t2:'할머니가 나를 데려왔다.',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#b9bcc6"/><rect y="180" width="300" height="40" fill="#9fa3ad"/>
-  ${A('puddle',`<ellipse cx="80" cy="198" rx="30" ry="5" fill="#c9ccd4"/><ellipse cx="236" cy="204" rx="22" ry="4" fill="#c9ccd4"/>`)}
-  ${A('gray',`<rect x="98" y="138" width="104" height="58" rx="4" fill="#d9b48a"/><path d="M98 138 l-16 -14 h36 z M202 138 l16 -14 h-36 z" fill="#c99e70"/>${A('shiv',MH(106,84,.46,'panic'))}`)}
-  ${RAINF(34)}${A('rain r2',RAINF(20))}
-  ${A('umb',`<path d="M40 76 Q150 -14 260 76 Z" fill="#f4a6b6"/><path d="M40 76 Q68 62 95 76 Q122 62 150 76 Q178 62 205 76 Q232 62 260 76" fill="#f4a6b6"/><path d="M150 76 L150 118 q0 12 -10 12" fill="none" stroke="#8a6f7a" stroke-width="5" stroke-linecap="round"/>`)}</svg>`},
- {dur:6,t:'그 뒤로 할머니 무릎은',t2:'늘 내 자리였다.',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#efe6fb"/><rect x="60" y="120" width="180" height="90" rx="30" fill="#d6c6f4"/>${GRAN(90,26,1)}<rect x="98" y="118" width="54" height="40" rx="3" fill="#8ec5ff" transform="rotate(-12 125 138)"/>${A('breathe',MH(112,124,.42,'proud'))}${A('zz',`<text x="222" y="120" font-size="26" fill="#a08cad" font-family="Dongle,sans-serif">Zz</text>`)}${A('zz z2',`<text x="240" y="96" font-size="20" fill="#a08cad" font-family="Dongle,sans-serif">z</text>`)}</svg>`},
- {dur:6,t:'어느 날 할머니가 병원에 가셨다.',t2:'집이 너무 조용하다.',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#ece6ee"/><rect y="170" width="300" height="50" fill="#ddd0c6"/><rect x="110" y="70" width="90" height="110" rx="18" fill="#d6c6f4" opacity=".7"/><rect x="100" y="130" width="110" height="30" rx="12" fill="#c4b0ee" opacity=".7"/><ellipse cx="130" cy="196" rx="18" ry="7" fill="#f3c7c0"/><ellipse cx="170" cy="198" rx="18" ry="7" fill="#f3c7c0"/>${A('walkin',MB(214,96,.3,'base'))}${A('dim',`<rect width="300" height="220" fill="#3a3050"/>`)}</svg>`},
- {dur:6,t:'할머니 냄새를 찾다가…',t2:'사진첩을 떨어뜨렸다.',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fdeef0"/><rect x="20" y="40" width="120" height="10" rx="4" fill="#d9a372"/><rect x="30" y="20" width="16" height="22" fill="#8ec5ff"/><rect x="50" y="16" width="14" height="26" fill="#ffd27a"/>${A('drop',`<rect x="90" y="70" width="60" height="44" rx="4" fill="#c98f5f" transform="rotate(28 120 92)"/>`)}${[[170,40,-20],[220,90,15],[150,140,40],[240,30,-35],[200,160,-10],[110,170,25]].map(([x,y,r],i)=>A('fly',`<g transform="translate(${x} ${y}) rotate(${r})"><rect width="34" height="28" fill="#fffaf6"/><rect x="4" y="4" width="26" height="18" fill="#f6c9d0"/></g>`,`--fx:${120-x}px;--fy:${92-y}px;animation-delay:${1+i*.08}s`)).join('')}${A('jump',MH(24,96,.62,'panic'))}</svg>`},
- {dur:5.5,t:'따르릉 —',t2:'"할머니, 다음 주에 퇴원하셔!"',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#efe6fb"/>${A('ring',`<rect x="40" y="110" width="110" height="70" rx="18" fill="#f4a6b6"/><rect x="58" y="92" width="74" height="26" rx="13" fill="#e2788f"/><circle cx="95" cy="146" r="18" fill="#fffaf6"/>`)}${A('waves',`<path d="M34 96 l-14 -10 M30 120 h-18 M156 96 l14 -10 M160 120 h18" stroke="#e2788f" stroke-width="4" stroke-linecap="round"/>`)}${A('perk',MH(160,40,.62,'happy'))}</svg>`},
- {dur:0,t:'할머니가 오시기 전에,',t2:'집을 치우고 사진을 다시 붙이자!',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fdeef0"/>${A('hop',MB(84,8,.62,'proud'))}${A('twinkle',`<path d="M232 50 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z" fill="#ffd36b"/><path d="M60 120 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffd36b"/>`)}</svg>`}];
+  ${A('mv-puddle',`<ellipse cx="80" cy="198" rx="30" ry="5" fill="#c9ccd4"/><ellipse cx="236" cy="204" rx="22" ry="4" fill="#c9ccd4"/>`)}
+  ${A('mv-gray',`<rect x="98" y="138" width="104" height="58" rx="4" fill="#d9b48a"/><path d="M98 138 l-16 -14 h36 z M202 138 l16 -14 h-36 z" fill="#c99e70"/>${A('mv-shiv',MH(106,84,.46,'panic'))}`)}
+  ${RAINF(34)}${A('mv-rain mv-r2',RAINF(20))}
+  ${A('mv-umb',`<path d="M40 76 Q150 -14 260 76 Z" fill="#f4a6b6"/><path d="M40 76 Q68 62 95 76 Q122 62 150 76 Q178 62 205 76 Q232 62 260 76" fill="#f4a6b6"/><path d="M150 76 L150 118 q0 12 -10 12" fill="none" stroke="#8a6f7a" stroke-width="5" stroke-linecap="round"/>`)}</svg>`},
+ {dur:6,t:'그 뒤로 할머니 무릎은',t2:'늘 내 자리였다.',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#efe6fb"/><rect x="60" y="120" width="180" height="90" rx="30" fill="#d6c6f4"/>${GRAN(90,26,1)}<rect x="98" y="118" width="54" height="40" rx="3" fill="#8ec5ff" transform="rotate(-12 125 138)"/>${A('mv-breathe',MH(112,124,.42,'proud'))}${A('mv-zz',`<text x="222" y="120" font-size="26" fill="#a08cad" font-family="Dongle,sans-serif">Zz</text>`)}${A('mv-zz mv-z2',`<text x="240" y="96" font-size="20" fill="#a08cad" font-family="Dongle,sans-serif">z</text>`)}</svg>`},
+ {dur:6,t:'어느 날 할머니가 병원에 가셨다.',t2:'집이 너무 조용하다.',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#ece6ee"/><rect y="170" width="300" height="50" fill="#ddd0c6"/><rect x="110" y="70" width="90" height="110" rx="18" fill="#d6c6f4" opacity=".7"/><rect x="100" y="130" width="110" height="30" rx="12" fill="#c4b0ee" opacity=".7"/><ellipse cx="130" cy="196" rx="18" ry="7" fill="#f3c7c0"/><ellipse cx="170" cy="198" rx="18" ry="7" fill="#f3c7c0"/>${A('mv-walkin',MB(214,96,.3,'base'))}${A('mv-dim',`<rect width="300" height="220" fill="#3a3050"/>`)}</svg>`},
+ {dur:6,t:'할머니 냄새를 찾다가…',t2:'사진첩을 떨어뜨렸다.',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fdeef0"/><rect x="20" y="40" width="120" height="10" rx="4" fill="#d9a372"/><rect x="30" y="20" width="16" height="22" fill="#8ec5ff"/><rect x="50" y="16" width="14" height="26" fill="#ffd27a"/>${A('mv-drop',`<rect x="90" y="70" width="60" height="44" rx="4" fill="#c98f5f" transform="rotate(28 120 92)"/>`)}${[[170,40,-20],[220,90,15],[150,140,40],[240,30,-35],[200,160,-10],[110,170,25]].map(([x,y,r],i)=>A('mv-fly',`<g transform="translate(${x} ${y}) rotate(${r})"><rect width="34" height="28" fill="#fffaf6"/><rect x="4" y="4" width="26" height="18" fill="#f6c9d0"/></g>`,`--fx:${120-x}px;--fy:${92-y}px;animation-delay:${1+i*.08}s`)).join('')}${A('mv-jump',MH(24,96,.62,'panic'))}</svg>`},
+ {dur:5.5,t:'따르릉 —',t2:'"할머니, 다음 주에 퇴원하셔!"',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#efe6fb"/>${A('mv-ring',`<rect x="40" y="110" width="110" height="70" rx="18" fill="#f4a6b6"/><rect x="58" y="92" width="74" height="26" rx="13" fill="#e2788f"/><circle cx="95" cy="146" r="18" fill="#fffaf6"/>`)}${A('mv-waves',`<path d="M34 96 l-14 -10 M30 120 h-18 M156 96 l14 -10 M160 120 h18" stroke="#e2788f" stroke-width="4" stroke-linecap="round"/>`)}${A('mv-perk',MH(160,40,.62,'happy'))}</svg>`},
+ {dur:0,t:'할머니가 오시기 전에,',t2:'집을 치우고 사진을 다시 붙이자!',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fdeef0"/>${A('mv-hop',MB(84,8,.62,'proud'))}${A('mv-twinkle',`<path d="M232 50 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z" fill="#ffd36b"/><path d="M60 120 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffd36b"/>`)}</svg>`}];
 const ENDING=[
  {dur:5,t:'할머니가 돌아오셨다.',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fdeef0"/><rect y="186" width="300" height="34" fill="#f1dcc8"/><rect x="20" y="24" width="100" height="164" rx="6" fill="#fff3b8"/>${GRAN(40,30,.9)}${GRAN(150,20,.95,{coat:'#b8d8f2',hair:'#8a6a5a',young:1})}${MB(240,110,.26,'happy')}</svg>`},
  {dur:6,t:'다시 붙인 사진첩을',t2:'한 장 한 장 넘기시던 할머니가…',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fff4e0"/>${GRAN(90,20,1)}<rect x="70" y="120" width="160" height="80" rx="6" fill="#c98f5f"/><rect x="78" y="126" width="70" height="68" fill="#fffaf6"/><rect x="152" y="126" width="70" height="68" fill="#fffaf6"/><g transform="translate(84 134) scale(.19)">${MEM.living.a}</g><g transform="translate(158 134) scale(.19)">${MEM.luggage.a}</g></svg>`},
@@ -1217,6 +1217,6 @@ $('albumB').addEventListener('click',()=>{$('home').classList.remove('on');openA
 load(idxOf('living',0));if(save.story2)openHome();else playStory(()=>{});requestAnimationFrame(frame);
 }
 </script>
-<script>try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}</script>
+<script>try{if("serviceWorker" in navigator){if(window.Capacitor){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)))}else if(location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{})}}catch(e){}</script>
 </body>
 </html>
