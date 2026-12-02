@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>정리의 맛</title>
+<title>모모의 사진첩</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#fde6e3">
 <link rel="icon" href="icon-192.png">
@@ -253,7 +253,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .mrc.lock{opacity:.5;cursor:default}.mrc.lock .th{filter:grayscale(1) brightness(1.2) opacity(.5)}.mrc.lock .cs{color:var(--ink2)}
 .item.under{filter:brightness(.7) saturate(.55);pointer-events:none}
 @media (max-width:520px){header h1{display:none}}
-.item{transition:filter .25s}
+.item{transition:transform .16s ease-out,filter .25s}
 #meSeg,#chB,#roomB{display:none!important}
 .hmomo{width:110px;height:120px;margin:0 auto -6px}.hmomo svg{width:100%;height:100%}
 .home .hstory{margin:4px 0 6px;font-size:14px}
@@ -290,14 +290,20 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .pol svg{width:100%;height:auto;display:block}.pol:nth-child(odd){transform:rotate(-2deg)}.pol:nth-child(even){transform:rotate(2deg)}
 .pol.empty{cursor:default}.pol .q{aspect-ratio:300/220;display:grid;place-items:center;background:#efe8f2;color:var(--ink2);font:700 30px var(--fd)}
 .pol .cap{font:400 12px var(--fb)}
+/* 몽글몽글: 모서리를 둥글게 녹이고, 그림자는 분홍빛으로 부드럽게 */
+.item svg,.slot svg,.scrap svg,.ppc svg{filter:url(#mong)}
+.item{filter:drop-shadow(0 7px 8px #d98fa833) drop-shadow(0 1px 2px #b98fc233)}
+.box{border-radius:34px}
+.stg,.room,.mrc,.tool{border-radius:22px}
+body{background:radial-gradient(circle at 12% 18%,#ffffffa0 0 70px,transparent 71px),radial-gradient(circle at 88% 30%,#ffe3ec 0 110px,transparent 111px),radial-gradient(circle at 20% 88%,#e6dcfb 0 130px,transparent 131px),radial-gradient(circle at 92% 86%,#dff3ee 0 90px,transparent 91px),linear-gradient(160deg,#fde6e3,#efe6fb 55%,#e2f4ef)}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="shd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#6b4a8a" stop-opacity=".2"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="mong" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 16 -6" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter><linearGradient id="shd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#6b4a8a" stop-opacity=".2"/></linearGradient></defs></svg>
 <div class="app">
 <header>
   <div class="top">
-    <h1>정리의 맛</h1>
+    <h1>모모의 사진첩</h1>
     <button class="tool" id="homeB">레벨 선택</button>
     <span class="num" id="lvName"></span>
   </div>
@@ -325,7 +331,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <div class="mrShelf" id="mrShelf"></div></div>
   <div class="photo" id="photo"><div class="pc"><h3 id="phT"></h3><div class="pfrm" id="pFrm"></div><p id="phCap"></p><button id="phB">사진첩에 붙이기</button></div></div>
   <div class="story" id="story"><div class="sc"><div class="sv" id="storyArt"></div><p id="storyT"></p><div class="btns"><button id="storySkip" class="sec">건너뛰기</button><button id="storyNext">다음</button></div></div></div>
-  <div class="home" id="home"><div class="hin"><div class="hmomo" id="hMomo"></div><h2>모모의 집 정리</h2><p class="hstory">할머니가 병원에 계신 동안, 집을 치우며 찢어진 사진을 찾아 다시 붙이자.</p><div class="hbtns"><button class="tool lite2" id="albumB">📷 할머니 사진첩</button><button class="tool lite2" id="storyB">이야기 다시 보기</button></div><div class="me" id="meSeg" role="group" aria-label="내 캐릭터"></div><div class="seg" id="modeSeg" role="group" aria-label="난이도"><button data-m="easy" aria-pressed="true">쉬운 모드<small>제자리 꼼지락 · 시간 넉넉</small></button><button data-m="hard" aria-pressed="false">어려운 모드<small>퉁퉁 튕김 · 시간 빠듯</small></button></div><p id="homeSub"></p><button class="roomB" id="roomB">🏠 내 방 꾸미기</button><div class="rooms" id="homeGrid"></div><button class="tool lite" id="resetB">기록 지우기</button></div></div>
+  <div class="home" id="home"><div class="hin"><div class="hmomo" id="hMomo"></div><h2>모모의 사진첩</h2><p class="hstory">할머니가 병원에 계신 동안, 집을 치우며 찢어진 사진을 찾아 다시 붙이자.</p><div class="hbtns"><button class="tool lite2" id="albumB">📷 할머니 사진첩</button><button class="tool lite2" id="storyB">이야기 다시 보기</button></div><div class="me" id="meSeg" role="group" aria-label="내 캐릭터"></div><div class="seg" id="modeSeg" role="group" aria-label="난이도"><button data-m="easy" aria-pressed="true">쉬운 모드<small>제자리 꼼지락 · 시간 넉넉</small></button><button data-m="hard" aria-pressed="false">어려운 모드<small>퉁퉁 튕김 · 시간 빠듯</small></button></div><p id="homeSub"></p><button class="roomB" id="roomB">🏠 내 방 꾸미기</button><div class="rooms" id="homeGrid"></div><button class="tool lite" id="resetB">기록 지우기</button></div></div>
 </div>
 </div>
 <script>
@@ -563,16 +569,16 @@ const lift=()=>tone(330,.1,'sine',.035,400);
 const fanfare=()=>{[392,494,587,784,988].forEach((f,i)=>kal(f,.15,i*.13));kal(1175,.1,.75);kal(587,.08,.75)};
 
 /* ---------- 모모: 연분홍 이마 무늬, 짝눈, 입 없음 (준호 님 스케치 기반) ---------- */
-const MK='#2e2630',MP='#e9d6da';
+const MK='#5b4652',MP='#f2dbe2';
 const MOMO_EX={
-base:`<g stroke="${MK}" stroke-width="7" stroke-linecap="round"><path d="M76 132 L92 130"/><path d="M150 121 L162 121"/></g><circle cx="85" cy="146" r="7" fill="${MK}"/><circle cx="157" cy="144" r="10" fill="${MK}"/>`,
-happy:`<g fill="none" stroke="${MK}" stroke-width="7" stroke-linecap="round"><path d="M74 128 L92 124"/><path d="M148 116 L164 114"/><path d="M76 150 Q85 138 94 150"/><path d="M148 148 Q158 134 168 148"/></g><path d="M222 40 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z" fill="#ffd36b"/>`,
+base:`<g stroke="${MK}" stroke-width="7" stroke-linecap="round"><path d="M76 132 L92 130"/><path d="M150 121 L162 121"/></g><circle cx="85" cy="146" r="7.5" fill="${MK}"/><circle cx="157" cy="144" r="10.5" fill="${MK}"/><circle cx="83" cy="143" r="2.4" fill="#fff"/><circle cx="154" cy="140" r="3.4" fill="#fff"/><ellipse cx="68" cy="160" rx="12" ry="6" fill="#f7b7c6" opacity=".55"/><ellipse cx="178" cy="156" rx="12" ry="6" fill="#f7b7c6" opacity=".55"/>`,
+happy:`<g fill="none" stroke="${MK}" stroke-width="7" stroke-linecap="round"><path d="M74 128 L92 124"/><path d="M148 116 L164 114"/><path d="M76 150 Q85 138 94 150"/><path d="M148 148 Q158 134 168 148"/></g><ellipse cx="68" cy="162" rx="12" ry="6" fill="#f7b7c6" opacity=".7"/><ellipse cx="178" cy="158" rx="12" ry="6" fill="#f7b7c6" opacity=".7"/><path d="M222 40 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z" fill="#ffd36b"/>`,
 panic:`<g fill="none" stroke="${MK}" stroke-width="7" stroke-linecap="round"><path d="M74 128 L92 134"/><path d="M146 124 L164 116"/></g><circle cx="85" cy="146" r="11" fill="#fff" stroke="${MK}" stroke-width="5"/><circle cx="85" cy="147" r="4" fill="${MK}"/><circle cx="157" cy="144" r="13" fill="#fff" stroke="${MK}" stroke-width="5"/><circle cx="157" cy="145" r="5" fill="${MK}"/><path d="M226 92 C218 106 216 116 226 118 C236 116 234 106 226 92Z" fill="#9fd0ef"/>`,
 proud:`<ellipse cx="70" cy="158" rx="13" ry="7" fill="#f4a6b6"/><ellipse cx="176" cy="154" rx="13" ry="7" fill="#f4a6b6"/><g fill="none" stroke="${MK}" stroke-width="7" stroke-linecap="round"><path d="M76 128 L92 127"/><path d="M150 120 L162 120"/><path d="M76 144 Q85 153 94 144"/><path d="M148 142 Q158 152 168 142"/></g><path d="M222 40 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z" fill="#ffd36b"/>`};
-const momoHead=ex=>`<path d="M44 118 C40 90 36 60 40 45 C44 28 62 20 76 28 C88 34 98 44 108 52 L150 50 C160 44 180 38 196 40 C212 44 214 70 212 118 C210 140 182 156 152 162 L90 162 C62 156 40 140 44 118 Z" fill="#fffaf8"/><path d="M44 118 C40 90 36 60 40 45 C44 28 62 20 76 28 C88 34 98 44 108 52 L150 50 C160 44 180 38 196 40 C212 44 214 70 212 118 C180 110 150 98 118 82 C100 94 72 110 44 118 Z" fill="${MP}"/><g fill="none" stroke="${MK}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M40 72 C36 44 50 22 72 26 C86 30 98 42 108 52 L148 49"/><path d="M160 58 C172 46 190 38 202 42 C214 48 214 72 212 96"/><path d="M42 104 C36 122 44 140 64 152 C72 157 80 159 88 160"/><path d="M100 164 L130 163"/><path d="M152 160 C178 152 204 140 212 118"/><path d="M48 120 L62 115"/><path d="M72 111 C90 103 104 93 118 82 C140 96 170 110 210 118"/></g>${MOMO_EX[ex]||MOMO_EX.base}`;
+const momoHead=ex=>`<path d="M44 118 C40 90 36 60 40 45 C44 28 62 20 76 28 C88 34 98 44 108 52 L150 50 C160 44 180 38 196 40 C212 44 214 70 212 118 C210 140 182 156 152 162 L90 162 C62 156 40 140 44 118 Z" fill="#fffaf8"/><path d="M44 118 C40 90 36 60 40 45 C44 28 62 20 76 28 C88 34 98 44 108 52 L150 50 C160 44 180 38 196 40 C212 44 214 70 212 118 C180 110 150 98 118 82 C100 94 72 110 44 118 Z" fill="${MP}"/><g fill="none" stroke="${MK}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M40 72 C36 44 50 22 72 26 C86 30 98 42 108 52 L148 49"/><path d="M160 58 C172 46 190 38 202 42 C214 48 214 72 212 96"/><path d="M42 104 C36 122 44 140 64 152 C72 157 80 159 88 160"/><path d="M100 164 L130 163"/><path d="M152 160 C178 152 204 140 212 118"/><path d="M48 120 L62 115"/><path d="M72 111 C90 103 104 93 118 82 C140 96 170 110 210 118"/></g>${MOMO_EX[ex]||MOMO_EX.base}`;
 const MOMO_PF=ex=>`<svg viewBox="24 12 220 186"><rect x="0" y="0" width="260" height="220" fill="#fbe7e9"/>${momoHead(ex)}</svg>`;
 /* 전신: 몸통 + 꼬리 + 머리 (viewBox 0 0 250 330) */
-const momoBodyG=ex=>`<path d="M188 292 C238 288 246 236 220 214" fill="none" stroke="${MK}" stroke-width="9" stroke-linecap="round"/><path d="M66 150 C52 200 50 280 74 312 L176 312 C200 280 198 200 184 150 Z" fill="#fffaf8"/><ellipse cx="156" cy="236" rx="22" ry="15" fill="${MP}"/><g fill="none" stroke="${MK}" stroke-width="9" stroke-linecap="round"><path d="M64 168 C54 214 52 272 70 304"/><path d="M184 168 C196 214 198 270 186 300"/><path d="M84 314 L116 314"/><path d="M136 314 L166 314"/><path d="M108 290 L108 310"/><path d="M142 290 L142 310"/></g><g transform="translate(5 0)">${momoHead(ex)}</g>`;
+const momoBodyG=ex=>`<path d="M196 292 C244 290 250 236 224 214" fill="none" stroke="${MK}" stroke-width="10" stroke-linecap="round"/><path d="M60 150 C30 210 34 292 72 314 L178 314 C216 292 220 210 190 150 Z" fill="#fffaf8"/><ellipse cx="160" cy="240" rx="26" ry="18" fill="${MP}"/><g fill="none" stroke="${MK}" stroke-width="10" stroke-linecap="round"><path d="M58 168 C38 216 40 276 66 304"/><path d="M192 168 C212 216 210 276 186 304"/><path d="M84 316 L116 316"/><path d="M136 316 L166 316"/><path d="M108 292 L108 310"/><path d="M142 292 L142 310"/></g><g transform="translate(5 0)">${momoHead(ex)}</g>`;
 const MOMO_BODY=ex=>`<svg viewBox="0 0 250 330">${momoBodyG(ex)}</svg>`;
 /* ---------- 캐릭터: 주인공은 모모(고양이). 말하는 사람도 모모 ---------- */
 const PF_MOM=`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffe6ea"/><circle cx="50" cy="16" r="12" fill="#5a3a2e"/><circle cx="50" cy="47" r="30" fill="#5a3a2e"/><path d="M16 100Q50 70 84 100Z" fill="#ffb3c1"/><rect x="44" y="70" width="12" height="10" fill="#f8d6c4"/><ellipse cx="50" cy="52" rx="22" ry="25" fill="#f9dccb"/><path d="M28 46Q34 24 52 26Q68 26 72 46Q62 34 46 34Q36 36 28 46Z" fill="#5a3a2e"/><ellipse cx="41" cy="53" rx="2.6" ry="3.2" fill="#3a2a24"/><ellipse cx="59" cy="53" rx="2.6" ry="3.2" fill="#3a2a24"/><circle cx="35" cy="61" r="4.5" fill="#ff9aa8" opacity=".5"/><circle cx="65" cy="61" r="4.5" fill="#ff9aa8" opacity=".5"/><path d="M43 64Q50 70 57 64" stroke="#c0606a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
@@ -1035,12 +1041,12 @@ async function postcard(){
   const rw=960,rh=Math.round(960*RH/RW),rx=60,ry=240;
   c.save();c.shadowColor='#b9a5e655';c.shadowBlur=30;c.shadowOffsetY=10;rrect(c,rx,ry,rw,rh,34);c.fillStyle='#fff';c.fill();c.restore();
   c.save();rrect(c,rx,ry,rw,rh,34);c.clip();c.drawImage(img,rx,ry,rw,rh);c.restore();URL.revokeObjectURL(url);
-  c.fillStyle='#7a6189';c.font=`700 58px ${fd}`;c.fillText('정리의 맛 · 정리하고 내 방 꾸미기',W/2,ry+rh+92);
+  c.fillStyle='#7a6189';c.font=`700 58px ${fd}`;c.fillText('모모의 사진첩',W/2,ry+rh+92);
   c.fillStyle='#a08cad';c.font=`400 34px 'Gowun Dodum',sans-serif`;c.fillText(SHARE_URL.replace('https://',''),W/2,ry+rh+142);
   return cv}
 async function shareRoom(){
   const b=$('mrShare');b.disabled=true;
-  try{const cv=await postcard(),text=`내가 꾸민 방 구경해 봐! 정리의 맛에서 같이 하자 → ${SHARE_URL}`,data=cv.toDataURL('image/png'),fn=`my-room-${Date.now()}.png`;
+  try{const cv=await postcard(),text=`내가 꾸민 방 구경해 봐! 모모의 사진첩에서 같이 하자 → ${SHARE_URL}`,data=cv.toDataURL('image/png'),fn=`my-room-${Date.now()}.png`;
     const P=window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.Plugins;
     if(P&&P.Filesystem&&P.Share){ /* 안드로이드 앱: 캐시에 저장 후 공유창 */
       const r=await P.Filesystem.writeFile({path:fn,data:data.split(',')[1],directory:'CACHE'});
