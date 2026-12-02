@@ -270,6 +270,26 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .npc .pf{background:#fbe7e9}
 .item.fall .spr{animation:fall .7s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d)}
 @keyframes fall{0%{transform:translateY(-240px);opacity:0}60%{opacity:1}100%{transform:none}}
+.hbtns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.scrap{position:absolute;width:90px;height:66px;z-index:0;padding:3px;background:#fffaf6;box-shadow:0 3px 8px #6b4a8a33;pointer-events:none}.scrap svg{width:100%;height:100%;display:block}
+.fp{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:8px;color:var(--head);font:700 24px/1 var(--fd)}.fp svg{width:84px;height:62px;background:#fffaf6;padding:2px;box-shadow:0 3px 8px #6b4a8a33;transform:rotate(-6deg);animation:mrpop .6s}
+.photo{position:absolute;inset:0;z-index:3250;display:none;place-items:start center;overflow:auto;background:linear-gradient(160deg,#fdeee6,#efe6fb 60%,#e6f2fb);padding:16px 12px}
+.photo.on{display:grid}.photo .pc{width:min(440px,100%);text-align:center}
+.photo h3{font:700 34px/1.05 var(--fd);color:var(--head);margin:4px 0 12px}
+.pfrm{background:#fffaf6;padding:12px 12px 34px;border-radius:6px;box-shadow:0 10px 26px #b9a5e655;margin:0 auto}
+.photo.album .pfrm{background:none;box-shadow:none;padding:0}
+.pin{position:relative;width:100%;aspect-ratio:300/220;background:repeating-linear-gradient(45deg,#f3ece6 0 8px,#efe6de 8px 16px);margin-bottom:0}
+.photo:not(.album) .pfrm{margin-bottom:min(70vw,300px)}
+.pin.big{background:none}.pin svg{display:block;width:100%;height:100%}
+.ppc{position:absolute;inset:0;pointer-events:none;transition:transform .12s;filter:drop-shadow(0 6px 8px #6b4a8a44)}.ppc.drag{transition:none}.ppc svg{pointer-events:none}
+.ppc.ok{filter:none}.photo.done .pin{animation:mrpop .6s}.photo.done .ppc polygon{opacity:.35}
+.photo p{font:400 16px/1.5 var(--fb);color:var(--ink);margin:14px 8px}
+.photo #phB{font:700 28px/1 var(--fd);padding:10px 24px;border-radius:16px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.agrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pol{background:#fffaf6;border:0;padding:8px 8px 6px;border-radius:4px;box-shadow:0 6px 14px #b9a5e644;cursor:pointer;display:grid;gap:4px;font:inherit;color:var(--ink)}
+.pol svg{width:100%;height:auto;display:block}.pol:nth-child(odd){transform:rotate(-2deg)}.pol:nth-child(even){transform:rotate(2deg)}
+.pol.empty{cursor:default}.pol .q{aspect-ratio:300/220;display:grid;place-items:center;background:#efe8f2;color:var(--ink2);font:700 30px var(--fd)}
+.pol .cap{font:400 12px var(--fb)}
 </style>
 </head>
 <body>
@@ -303,8 +323,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <div class="mrView" id="mrView"><div id="mrStage"></div><div class="mrMom" id="mrMom"><div class="pf" id="mrMomPf"></div><div class="bub" id="mrBub"></div></div>
     <div class="mrTools" id="mrTools"><button data-a="flip">↔ 뒤집기</button><button data-a="front">앞으로</button><button data-a="back">뒤로</button><button data-a="del">넣어두기</button></div></div>
     <div class="mrShelf" id="mrShelf"></div></div>
+  <div class="photo" id="photo"><div class="pc"><h3 id="phT"></h3><div class="pfrm" id="pFrm"></div><p id="phCap"></p><button id="phB">사진첩에 붙이기</button></div></div>
   <div class="story" id="story"><div class="sc"><div class="sv" id="storyArt"></div><p id="storyT"></p><div class="btns"><button id="storySkip" class="sec">건너뛰기</button><button id="storyNext">다음</button></div></div></div>
-  <div class="home" id="home"><div class="hin"><div class="hmomo" id="hMomo"></div><h2>모모의 집 정리</h2><p class="hstory">집사가 여행 간 사이 어질러 놓은 집, 집사 오기 전에 몰래 치우자!</p><button class="tool lite2" id="storyB">이야기 다시 보기</button><div class="me" id="meSeg" role="group" aria-label="내 캐릭터"></div><div class="seg" id="modeSeg" role="group" aria-label="난이도"><button data-m="easy" aria-pressed="true">쉬운 모드<small>제자리 꼼지락 · 시간 넉넉</small></button><button data-m="hard" aria-pressed="false">어려운 모드<small>퉁퉁 튕김 · 시간 빠듯</small></button></div><p id="homeSub"></p><button class="roomB" id="roomB">🏠 내 방 꾸미기</button><div class="rooms" id="homeGrid"></div><button class="tool lite" id="resetB">기록 지우기</button></div></div>
+  <div class="home" id="home"><div class="hin"><div class="hmomo" id="hMomo"></div><h2>모모의 집 정리</h2><p class="hstory">할머니가 병원에 계신 동안, 집을 치우며 찢어진 사진을 찾아 다시 붙이자.</p><div class="hbtns"><button class="tool lite2" id="albumB">📷 할머니 사진첩</button><button class="tool lite2" id="storyB">이야기 다시 보기</button></div><div class="me" id="meSeg" role="group" aria-label="내 캐릭터"></div><div class="seg" id="modeSeg" role="group" aria-label="난이도"><button data-m="easy" aria-pressed="true">쉬운 모드<small>제자리 꼼지락 · 시간 넉넉</small></button><button data-m="hard" aria-pressed="false">어려운 모드<small>퉁퉁 튕김 · 시간 빠듯</small></button></div><p id="homeSub"></p><button class="roomB" id="roomB">🏠 내 방 꾸미기</button><div class="rooms" id="homeGrid"></div><button class="tool lite" id="resetB">기록 지우기</button></div></div>
 </div>
 </div>
 <script>
@@ -513,7 +534,7 @@ ROOM.living={name:'거실',pile:true,tint:true,
 ROOM.living.zones=[Z(510,26,'책 (무지개 순) · 화분'),Z(510,160,'컵 · 털실'),Z(560,304,'쿠션'),Z(600,428,'탁자 위'),Z(510,488,'장난감')];
 ROOM.living.ruleSay='이번엔 그림자가 없다옹! 이름표 보고, 책은 무지개 순서로~';
 /* 이야기 순서(장): 거실 → 모모 놀이방 → 부엌 → 서재 → 집사 책상 → 옷장 → 작업 책상 → 여행 가방 */
-ROOM.catroom.name='모모 놀이방';ROOM.catroom.only=null;ROOM.fridge.name='부엌 냉장고';ROOM.shelf.name='서재 책장';ROOM.drawer.name='집사 책상 서랍';ROOM.closet.name='집사 옷장';ROOM.office.name='집사 작업 책상';ROOM.luggage.name='집사 여행 가방';
+ROOM.catroom.name='모모 놀이방';ROOM.catroom.only=null;ROOM.fridge.name='부엌 냉장고';ROOM.shelf.name='할머니 책장';ROOM.drawer.name='할머니 서랍';ROOM.closet.name='할머니 옷장';ROOM.office.name='손녀 방 책상';ROOM.luggage.name='할머니 가방';
 const ROOMS=[['living',[28,32,36]],['catroom',[8,12,15]],['fridge',[8,13,18]],['shelf',[10,15,20]],['drawer',[10,15,20]],['closet',[10,14,19]],['office',[10,14,19]],['luggage',[6,7,7]]];
 /* 단계마다 규칙이 바뀜: 1단계 그림자 → 2단계 규칙(이름표·순서) → 3단계 방마다 특별 장치 */
 const MECH={living:['ghost','rule','ghost'],closet:['ghost','rule','pair'],drawer:['ghost','rule','nest'],luggage:['pack','pack','pack']};
@@ -570,8 +591,8 @@ const CH={
 kid:{label:'아이',clock:'엄마 도착',start:'엄마 장 보고 올게~ 천천히 정리해 줘!',hints:['정리하고 있니? 천천히 해~','우와, 거의 다 했네!','엄마 곧 도착해~ 서두르지 않아도 돼'],
  arrive:'엄마 왔다~ 괜찮아, 같이 마저 하자',late:'천천히 해도 괜찮아. 엄마가 기다릴게',praise:['정리 참 잘했네!','어쩜 이렇게 깔끔하니!','우리 집 정리왕이네!'],slow:'조금 늦어도 괜찮아. 끝까지 해줘서 고마워',
  praiseFx:'pat',praiseWord:'토닥토닥'},
-cat:{label:'모모',clock:'집사 도착',start:'집사 오기 전에 싹 치우자옹!',hints:['아직 시간 있다옹~','서두르자옹!','현관에서 소리 났다옹!!'],
- arrive:'집사 왔다옹… 그래도 마저 치우자',late:'괜찮다옹, 집사가 기다려 준대',praise:['완벽하다옹!','모모 정리 천재다옹','반짝반짝하다옹~'],slow:'늦었지만 끝까지 해냈다옹!',
+cat:{label:'모모',clock:'할머니 도착',start:'할머니 오시기 전에 치우자옹!',hints:['어딘가 사진 조각이 있을 거다옹','서두르자옹!','대문 소리 났다옹!!'],
+ arrive:'할머니 오셨다옹… 그래도 마저 치우자',late:'괜찮다옹, 할머니는 기다려 주실 거야',praise:['완벽하다옹!','모모 정리 천재다옹','반짝반짝하다옹~'],slow:'늦었지만 끝까지 해냈다옹!',
  praiseFx:'pat',praiseWord:'톡톡'},
 dog:{label:'강아지',clock:'엄마 도착',start:'멍멍아~ 엄마 장 보고 올게. 천천히 치워 줘~',hints:['멍멍이 정리하고 있니?','우와, 잘하고 있네!','엄마 곧 와~ 천천히 해도 돼'],
  arrive:'엄마 왔다~ 멍멍이 수고했어!',late:'괜찮아 멍멍아, 천천히 하자',praise:['우리 댕댕이 잘했어!','멍멍이 최고! 간식 줄게','어머 똑똑해라~'],slow:'끝까지 해줘서 고마워, 착하다~',
@@ -646,6 +667,7 @@ function applyGeo(){
   const org=stage.querySelector('.org'),tray=stage.querySelector('.tray');
   if(org)org.style.transform=`translate(${G.dx}px,${G.dy}px)`;
   if(tray){const[a,b,c,e]=G.area;Object.assign(tray.style,{left:(a-10)+'px',top:(b-10)+'px',width:(c+20)+'px',height:(e+20)+'px'})}
+  try{posScrap()}catch(e){}
   for(const s of slots){s.x=s.bx+G.dx;s.y=s.by+G.dy;s.el.style.left=(s.x-s.w/2)+'px';s.el.style.top=(s.y-s.h/2)+'px'}
   if(old)for(const o of items){
     if(o.attached)continue;
@@ -682,7 +704,7 @@ $('mvB').addEventListener('click',e=>{moving=!moving;e.currentTarget.textContent
   if(!moving)items.forEach(o=>{if(!o.placed&&!o.drag){o.ox=o.oy=o.or=0;place(o)}})});
 $('silB').addEventListener('click',e=>{const on=box.classList.toggle('pat');e.currentTarget.textContent=on?'자리: 무늬':'자리: 실루엣'});
 $('monoB').addEventListener('click',e=>{const on=box.classList.toggle('mono');e.currentTarget.textContent=on?'물건: 회색→색':'물건: 컬러'});
-$('ovB').addEventListener('click',()=>{$('ov').classList.remove('on');const nx=idxOf(LV[L].room,LV[L].stage+1);if(nx>=0)load(nx);else openHome()});
+$('ovB').addEventListener('click',()=>{$('ov').classList.remove('on');if(pendingPhoto){openPuzzle(pendingPhoto);return}const nx=idxOf(LV[L].room,LV[L].stage+1);if(nx>=0)load(nx);else openHome()});
 
 function mkItem(s,ex){
   const [ax,ay,aw,ah]=G.area,sp=curMove().speed,el=document.createElement('div');el.className='item';
@@ -723,6 +745,7 @@ function load(i){
       else items.push(mkItem(s))});
     TOTAL=slots.length+(nestC?nestC.cap:0);
     if(lv.pile)pileUp();
+    addScrap();
   }
   done=0;combo=0;moves=0;hud();
   clearInterval(tick);t0=0;
@@ -860,15 +883,16 @@ function finish(){
   const stars=1+(mist===0?1:0)+(late?0:1);
   setTimeout(()=>{say(stars===3?pr:late?c0.slow:pr,0,false,'proud');fx(late?'comfort':'pat',late?'수고했어':c0.praiseWord)},350);
   setTimeout(()=>{fanfare();const pts=(slots.length?slots:items);for(let i=0;i<9;i++)setTimeout(()=>{const s=pts[Math.floor(Math.random()*pts.length)];burst(s.x,s.y,30+Math.random()*40)},i*160);
-    const room=LV[L].room,last=LV[L].stage===2,bk=bkey(L),prev=starsOf(save.best[bk]),ds0=decoStars();
+    const room=LV[L].room,last=LV[L].stage===2,bk=bkey(L),prev=starsOf(save.best[bk]),ds0=decoStars(),pc0=pieceCount(room);
     save.best[bk]=Math.max(prev,stars);const gift=DECO.filter(d=>d[2]>ds0&&d[2]<=decoStars());save.open[room]=Math.max(save.open[room]||0,Math.min(LV[L].stage+1,2));persist();showTro();
+    const pc1=pieceCount(room),found=pc1>pc0;if(pc1===3&&!photos()[room]&&MEM[room])pendingPhoto=room;
     $('ovWho').innerHTML=MOMO_PF('proud');
     $('ovTro').innerHTML=`<div class="bigstars">${[0,1,2].map(i=>`<i class="${i<stars?'on':''}" style="animation-delay:${.25+i*.28}s">★</i>`).join('')}</div>
-      <div class="conds"><span class="on">✓ 정리 완료</span><span class="${mist===0?'on':''}">${mist===0?'✓':'·'} 실수 없이</span><span class="${late?'':'on'}">${late?'·':'✓'} 집사 오기 전에</span></div>`;
+      <div class="conds"><span class="on">✓ 정리 완료</span><span class="${mist===0?'on':''}">${mist===0?'✓':'·'} 실수 없이</span><span class="${late?'':'on'}">${late?'·':'✓'} 할머니 오시기 전에</span></div>${found&&MEM[room]?`<div class="fp">${pieceSVG(room,LV[L].stage)}<b>사진 조각 발견! ${pc1}/3</b></div>`:''}`;
     [0,1,2].forEach(i=>{if(i<stars)setTimeout(()=>kal([659,784,988][i],.12),250+i*280)});
     $('ovT').textContent=stars===3?pr:late?CH[who].slow:pr;
-    $('ovP').textContent=`${TOTAL}개 · ${fmt(sec)} · 실수 ${mist}번${last?` · ${LV[L].name} 끝!`:''}${prev>stars?` · 최고 기록 별 ${prev}개`:''}${last?` · 다음 장이 열렸다옹`:''}`;
-    $('ovB').textContent=last?'다른 방 고르기':'다음 단계';
+    $('ovP').textContent=`${TOTAL}개 · ${fmt(sec)} · 실수 ${mist}번${last?` · ${LV[L].name} 끝!`:''}${prev>stars?` · 최고 기록 별 ${prev}개`:''}${last?` · 다음 장이 열렸다옹`:''}`;if(pendingPhoto===room)$('ovT').textContent='조각 세 개가 다 모였다옹!';
+    $('ovB').textContent=pendingPhoto===room?'사진 맞추기':last?'다른 방 고르기':'다음 단계';
     $('ov').classList.add('on')},2300);
 }
 
@@ -1053,22 +1077,98 @@ $('mrStage').addEventListener('pointerdown',e=>{
 updRoomBtn();
 
 
-/* ---------- 이야기: 집사가 여행 간 사이 어질러진 집 ---------- */
+
+/* ---------- 이야기 A: 찢어진 사진첩 — 할머니가 입원한 사이, 모모가 집을 치우며 추억 사진을 다시 맞춘다 ---------- */
 const SP=(t,x,y,w,h,c,r)=>`<g transform="translate(${x} ${y}) rotate(${r||0} ${w/2} ${h/2})">${S[t](w,h,c)}</g>`;
+const MH=(x,y,s,ex)=>`<g transform="translate(${x} ${y}) scale(${s})">${momoHead(ex)}</g>`;
+const MB=(x,y,s,ex)=>`<g transform="translate(${x} ${y}) scale(${s})">${momoBodyG(ex)}</g>`;
+/* 할머니: 회색 쪽머리, 분홍 가디건, 늘 웃는 눈 (120×170) */
+const GRAN=(x,y,s,o={})=>`<g transform="translate(${x} ${y}) scale(${s||1})"><path d="M8 170 C8 112 30 94 60 94 C90 94 112 112 112 170 Z" fill="${o.coat||'#f3c7c0'}"/><path d="M48 96 L60 116 L72 96 Z" fill="#fffaf6"/><circle cx="60" cy="130" r="3" fill="#e6a9a0"/><circle cx="60" cy="148" r="3" fill="#e6a9a0"/>
+ <circle cx="60" cy="58" r="32" fill="#f8dccb"/><path d="M28 58 C24 24 96 24 92 58 C86 40 34 40 28 58 Z" fill="${o.hair||'#dcd6e2'}"/>${o.young?`<path d="M90 40 C110 50 108 80 96 92" fill="none" stroke="${o.hair}" stroke-width="10" stroke-linecap="round"/>`:`<circle cx="60" cy="24" r="13" fill="#dcd6e2"/>`}
+ <g fill="none" stroke="#6b5560" stroke-width="3" stroke-linecap="round"><path d="M45 62 Q51 56 57 62"/><path d="M63 62 Q69 56 75 62"/><path d="M55 75 Q60 79 65 75"/></g><ellipse cx="42" cy="72" rx="6" ry="4" fill="#f4a6b6" opacity=".7"/><ellipse cx="78" cy="72" rx="6" ry="4" fill="#f4a6b6" opacity=".7"/>${o.hat?`<ellipse cx="60" cy="34" rx="46" ry="9" fill="#ffe7a3"/><path d="M34 34 Q60 0 86 34Z" fill="#ffe7a3"/><rect x="36" y="27" width="48" height="6" fill="#f4a6b6"/>`:''}</g>`;
+const RAIN=(n,c)=>Array.from({length:n},(_,i)=>`<path d="M${(i*53)%300+8} ${(i*37)%200+6} l-6 14" stroke="${c||'#9fb6d9'}" stroke-width="3" stroke-linecap="round"/>`).join('');
+const SNOW=(n)=>Array.from({length:n},(_,i)=>`<circle cx="${(i*47)%280+10}" cy="${(i*29)%150+12}" r="${2+i%3}" fill="#fff"/>`).join('');
+/* 장마다 하나씩, 찢어진 사진 속 추억 (300×220) */
+const MEM={
+ living:{t:'첫 만남',c:'비 오던 날, 할머니 우산 아래에서 처음 만났다.',a:`<rect width="300" height="220" fill="#dfe6f2"/>${RAIN(26)}<rect y="186" width="300" height="34" fill="#c9cfdb"/><path d="M40 84 Q150 -6 260 84 Z" fill="#f4a6b6"/><path d="M40 84 Q68 70 95 84 Q122 70 150 84 Q178 70 205 84 Q232 70 260 84" fill="#f4a6b6"/><path d="M150 84 L150 150 q0 14 -12 14" fill="none" stroke="#8a6f7a" stroke-width="5" stroke-linecap="round"/><rect x="98" y="150" width="104" height="56" rx="4" fill="#d9b48a"/><path d="M98 150 l-16 -14 h36 z M202 150 l16 -14 h-36 z" fill="#c99e70"/>${MH(106,96,.46,'panic')}`},
+ catroom:{t:'첫 장난감',c:'할머니가 떠 준 털실 공. 아직도 제일 좋아.',a:`<rect width="300" height="220" fill="#fdeee6"/><rect y="180" width="300" height="40" fill="#f1dcc8"/>${GRAN(24,30,1)}<path d="M70 150 L104 120 M86 156 L112 128" stroke="#b49a86" stroke-width="4" stroke-linecap="round"/>${SP('yarn',150,150,40,40,'#ff9fb5')}<path d="M104 124 C130 140 150 150 170 160" fill="none" stroke="#ff9fb5" stroke-width="3"/>${MB(190,72,.36,'happy')}`},
+ fridge:{t:'생선 반찬',c:'할머니는 생선 가시를 꼭 발라 주셨다.',a:`<rect width="300" height="220" fill="#fff4e0"/>${GRAN(20,40,1)}<rect y="168" width="300" height="52" fill="#e2bc9b"/><ellipse cx="200" cy="168" rx="56" ry="12" fill="#fff"/>${SP('fishtoy',164,150,72,30,'#9fd3e8')}${MH(150,40,.5,'happy')}`},
+ shelf:{t:'무릎 위 낮잠',c:'할머니가 책을 읽으면, 나는 무릎에서 잤다.',a:`<rect width="300" height="220" fill="#efe6fb"/><rect x="60" y="120" width="180" height="90" rx="30" fill="#d6c6f4"/>${GRAN(90,26,1)}<rect x="98" y="118" width="54" height="40" rx="3" fill="#8ec5ff" transform="rotate(-12 125 138)"/>${MH(112,124,.42,'proud')}<text x="222" y="120" font-size="26" fill="#a08cad" font-family="Dongle,sans-serif">Zz</text>`},
+ drawer:{t:'매주 쓰던 편지',c:'할머니는 손녀에게 매주 편지를 썼다. 나는 옆에서 지켜봤다.',a:`<rect width="300" height="220" fill="#eaf6ef"/>${GRAN(16,40,1)}<rect y="170" width="300" height="50" fill="#e2bc9b"/><rect x="120" y="128" width="84" height="56" rx="3" fill="#fffaf6" transform="rotate(-6 162 156)"/>${[0,1,2].map(i=>`<path d="M${130} ${142+i*10} h60" stroke="#c9b6f0" stroke-width="3" transform="rotate(-6 162 156)"/>`).join('')}<path d="M214 150 c0 -10 14 -10 14 0 c0 -10 14 -10 14 0 c0 12 -14 18 -14 22 c0 -4 -14 -10 -14 -22z" fill="#f4a6b6"/>${MH(196,56,.42,'base')}`},
+ closet:{t:'목도리 이불',c:'추운 날엔 할머니 목도리가 내 이불이었다.',a:`<rect width="300" height="220" fill="#e8f1fb"/><rect x="196" y="20" width="84" height="100" rx="6" fill="#cdeafb" stroke="#fff" stroke-width="8"/>${SNOW(9).replace(/cx="(\d+)"/g,(m,v)=>`cx="${200+(+v%76)}"`).replace(/cy="(\d+)"/g,(m,v)=>`cy="${24+(+v%92)}"`)}${MB(60,40,.5,'proud')}<path d="M80 150 C110 166 150 166 186 150 L186 172 C150 188 110 188 80 172 Z" fill="#f4a6b6"/><path d="M96 158 v20 M116 162 v20 M136 164 v20 M156 162 v20 M176 156 v20" stroke="#fffaf6" stroke-width="5"/><rect x="168" y="168" width="20" height="44" rx="4" fill="#f4a6b6"/>`},
+ office:{t:'첫눈 오던 밤',c:'첫눈 오던 밤, 할머니랑 창밖을 오래 봤다.',a:`<rect width="300" height="220" fill="#c9cfe8"/><rect x="20" y="16" width="260" height="140" rx="8" fill="#6f78a8" stroke="#fffaf6" stroke-width="10"/><rect x="146" y="16" width="8" height="140" fill="#fffaf6"/>${SNOW(16).replace(/cy="(\d+)"/g,(m,v)=>`cy="${24+(+v%124)}"`)}<rect y="160" width="300" height="60" fill="#e2bc9b"/>${GRAN(40,70,.9)}${MH(170,110,.46,'happy')}`},
+ luggage:{t:'바다',c:'딱 한 번 함께 간 바다. 할머니가 제일 많이 웃던 날.',a:`<rect width="300" height="220" fill="#cdeafb"/><circle cx="246" cy="44" r="24" fill="#fff3b8"/><rect y="110" width="300" height="50" fill="#9fd3e8"/><path d="M0 116 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#fff" stroke-width="4"/><rect y="156" width="300" height="64" fill="#f6e3b8"/>${GRAN(30,52,.92,{hat:1})}<path d="M170 196 h80 l-8 20 h-64z" fill="#d9a372"/>${MH(176,118,.44,'happy')}`}};
+const MEM_ORDER=['living','catroom','fridge','shelf','drawer','closet','office','luggage'];
+/* 찢어진 조각: 지그재그로 세 조각 */
+const ZZ=(x0,up)=>{const p=[];for(let y=0;y<=220;y+=22)p.push(`${x0+((y/22)%2?8:-8)},${y}`);return up?p.reverse():p};
+const PIECE_CLIP=[`0,0 ${ZZ(100).join(' ')} 0,220`,`${ZZ(100).join(' ')} ${ZZ(200,1).join(' ')}`,`${ZZ(200).join(' ')} 300,220 300,0`];
+let clipN=0;
+const pieceSVG=(room,k)=>{const id='pc'+(clipN++);return`<svg viewBox="0 0 300 220"><defs><clipPath id="${id}"><polygon points="${PIECE_CLIP[k]}"/></clipPath></defs><g clip-path="url(#${id})" style="pointer-events:visiblePainted">${MEM[room].a}<rect width="300" height="220" fill="#fff8e8" opacity=".12"/></g><polygon points="${PIECE_CLIP[k]}" fill="none" stroke="#fffaf6" stroke-width="4" style="pointer-events:none"/></svg>`};
+const photoSVG=room=>`<svg viewBox="0 0 300 220">${MEM[room].a}</svg>`;
+
 const STORY=[
- {t:'집사가 여행을 떠났다.',art:`<rect width="400" height="250" fill="#fdeef0"/><rect y="200" width="400" height="50" fill="#f1dcc8"/><rect x="286" y="40" width="92" height="160" rx="6" fill="#e6c9ae"/><rect x="296" y="50" width="72" height="150" fill="#fff7ee"/><circle cx="356" cy="128" r="5" fill="#c98f5f"/><rect x="306" y="120" width="16" height="70" rx="6" fill="#8fa8f0"/><rect x="326" y="120" width="16" height="70" rx="6" fill="#8fa8f0"/><rect x="300" y="186" width="24" height="12" rx="5" fill="#6f6684"/><rect x="326" y="186" width="24" height="12" rx="5" fill="#6f6684"/><rect x="236" y="130" width="54" height="66" rx="10" fill="#ffb3c6"/><rect x="254" y="118" width="18" height="14" rx="6" fill="none" stroke="#e48aa0" stroke-width="5"/><circle cx="246" cy="198" r="5" fill="#6f6684"/><circle cx="282" cy="198" r="5" fill="#6f6684"/><g transform="translate(40 66) scale(.42)">${momoBodyG('base')}</g><text x="170" y="96" font-size="22" fill="#a08cad" font-family="Dongle,sans-serif">잘 다녀와옹~</text>`},
- {t:'신난 모모는 온 거실을 뒤집어 놓았다!',art:`<rect width="400" height="250" fill="#fdeaf0"/><rect y="206" width="400" height="44" fill="#f1dcc8"/>${SP('yarn',40,40,40,40,'#ff9fb5',-20)}${SP('book',300,30,26,80,'#8ec5ff',35)}${SP('mug',60,150,44,46,'#ffd27a',-30)}${SP('pk_pillow',290,150,82,62,'#fff0b8',18)}${SP('mousetoy',120,20,48,28,'#ffc2cc',25)}${SP('note',250,100,46,46,'#a5e3b6',-15)}${SP('churu',330,110,16,58,'#ff9a8a',50)}${SP('bellball',100,110,28,28,'#b9e0ff')}<g transform="translate(140 38) scale(.56)">${momoBodyG('happy')}</g>`},
- {t:'띠링♪ 집사에게서 메시지가 왔다.',art:`<rect width="400" height="250" fill="#efe6fb"/><rect x="120" y="20" width="160" height="214" rx="24" fill="#6f6684"/><rect x="132" y="40" width="136" height="176" rx="12" fill="#fffaf6"/><rect x="144" y="62" width="112" height="56" rx="14" fill="#ffe3e2"/><text x="154" y="86" font-size="20" fill="#7a6189" font-family="Dongle,sans-serif">모모야~ 오늘 저녁</text><text x="154" y="108" font-size="20" fill="#7a6189" font-family="Dongle,sans-serif">집에 도착해!</text>${SP('fishtoy',170,134,60,28,'#8fd3c0')}<g transform="translate(20 140) scale(.3)">${momoBodyG('base')}</g>`},
- {t:'큰일이다옹! 집사 오기 전에 다 치워야 해!',art:`<rect width="400" height="250" fill="#fdeef0"/><g transform="translate(90 6) scale(1.06)">${momoHead('panic')}</g>`}];
-let storyI=0,storyDone=null;
-function showStory(i){storyI=i;const p=STORY[i];$('storyArt').innerHTML=`<svg viewBox="0 0 400 250">${p.art}</svg>`;$('storyT').textContent=p.t;
-  $('storyNext').textContent=i===STORY.length-1?'정리 시작!':'다음';kal([523,587,659,784][i]||659,.1);if(i===3)meow(2)}
-function playStory(cb){storyDone=cb;$('story').classList.add('on');showStory(0)}
-function endStory(){$('story').classList.remove('on');save.story=1;persist();if(storyDone)storyDone()}
-$('storyNext').addEventListener('click',()=>{if(storyI<STORY.length-1)showStory(storyI+1);else endStory()});
+ {t:'비 오던 그날, 할머니가 나를 데려왔다.',art:`<svg viewBox="0 0 300 220">${MEM.living.a}</svg>`},
+ {t:'그 뒤로 할머니 무릎은 늘 내 자리였다.',art:`<svg viewBox="0 0 300 220">${MEM.shelf.a}</svg>`},
+ {t:'어느 날 할머니가 병원에 가셨다. 집이 너무 조용하다.',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#ece6ee"/><rect y="170" width="300" height="50" fill="#ddd0c6"/><rect x="110" y="70" width="90" height="110" rx="18" fill="#d6c6f4" opacity=".7"/><rect x="100" y="130" width="110" height="30" rx="12" fill="#c4b0ee" opacity=".7"/><ellipse cx="130" cy="196" rx="18" ry="7" fill="#f3c7c0"/><ellipse cx="170" cy="198" rx="18" ry="7" fill="#f3c7c0"/>${MB(214,96,.3,'base')}</svg>`},
+ {t:'할머니 냄새를 찾다가… 사진첩을 떨어뜨렸다.',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fdeef0"/><rect x="20" y="40" width="120" height="10" rx="4" fill="#d9a372"/><rect x="30" y="20" width="16" height="22" fill="#8ec5ff"/><rect x="50" y="16" width="14" height="26" fill="#ffd27a"/><rect x="90" y="70" width="60" height="44" rx="4" fill="#c98f5f" transform="rotate(28 120 92)"/>${[[170,40,-20],[220,90,15],[150,140,40],[240,30,-35],[200,160,-10],[110,170,25]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect width="34" height="28" fill="#fffaf6"/><rect x="4" y="4" width="26" height="18" fill="#f6c9d0"/></g>`).join('')}${MH(24,96,.62,'panic')}</svg>`},
+ {t:'따르릉 — "할머니, 다음 주에 퇴원하셔!"',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#efe6fb"/><rect x="40" y="110" width="110" height="70" rx="18" fill="#f4a6b6"/><rect x="58" y="92" width="74" height="26" rx="13" fill="#e2788f"/><circle cx="95" cy="146" r="18" fill="#fffaf6"/><path d="M34 96 l-14 -10 M30 120 h-18 M156 96 l14 -10 M160 120 h18" stroke="#e2788f" stroke-width="4" stroke-linecap="round"/>${MH(160,40,.62,'happy')}</svg>`},
+ {t:'할머니가 오시기 전에, 집을 치우고 사진을 다시 붙이자!',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fdeef0"/>${MB(84,8,.62,'proud')}</svg>`}];
+const ENDING=[
+ {t:'할머니가 돌아오셨다.',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fdeef0"/><rect y="186" width="300" height="34" fill="#f1dcc8"/><rect x="20" y="24" width="100" height="164" rx="6" fill="#fff3b8"/>${GRAN(40,30,.9)}${GRAN(150,20,.95,{coat:'#b8d8f2',hair:'#8a6a5a',young:1})}${MB(240,110,.26,'happy')}</svg>`},
+ {t:'다시 붙인 사진첩을 한 장 한 장 넘기시던 할머니가…',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fff4e0"/>${GRAN(90,20,1)}<rect x="70" y="120" width="160" height="80" rx="6" fill="#c98f5f"/><rect x="78" y="126" width="70" height="68" fill="#fffaf6"/><rect x="152" y="126" width="70" height="68" fill="#fffaf6"/><g transform="translate(84 134) scale(.19)">${MEM.living.a}</g><g transform="translate(158 134) scale(.19)">${MEM.luggage.a}</g></svg>`},
+ {t:'"우리 모모, 혼자서 집 지켰구나."',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fdeaf0"/>${GRAN(70,30,1.1)}${MH(112,112,.5,'proud')}${[[60,40],[230,60],[250,140],[40,150]].map(([x,y])=>`<path d="M${x} ${y} c0 -9 12 -9 12 0 c0 -9 12 -9 12 0 c0 10 -12 15 -12 19 c0 -4 -12 -9 -12 -19z" fill="#f4a6b6"/>`).join('')}</svg>`},
+ {t:'다시, 할머니 무릎은 내 자리.',art:`<svg viewBox="0 0 300 220">${MEM.shelf.a}<text x="150" y="30" text-anchor="middle" font-size="30" fill="#e2788f" font-family="Dongle,sans-serif">끝 · 고마워요</text></svg>`}];
+let storyI=0,storyDone=null,storyList=STORY;
+function showStory(i){storyI=i;const p=storyList[i];$('storyArt').innerHTML=p.art;$('storyT').textContent=p.t;
+  $('storyNext').textContent=i===storyList.length-1?(storyList===STORY?'정리 시작!':'처음으로'):'다음';
+  kal([523,587,659,698,784,880][i]||659,.1);if(storyList===STORY&&i===3)meow(1)}
+function playStory(cb,list){storyList=list||STORY;storyDone=cb;$('story').classList.add('on');showStory(0)}
+function endStory(){$('story').classList.remove('on');if(storyList===STORY)save.story2=1;else save.ended=1;persist();if(storyDone)storyDone()}
+$('storyNext').addEventListener('click',()=>{if(storyI<storyList.length-1)showStory(storyI+1);else endStory()});
 $('storySkip').addEventListener('click',endStory);
 $('storyB').addEventListener('click',()=>{$('home').classList.remove('on');playStory(()=>openHome())});
-load(idxOf('living',0));if(save.story)openHome();else playStory(()=>{});requestAnimationFrame(frame);
+
+/* ---------- 사진 조각: 단계를 깰 때마다 한 조각, 3조각이면 맞추기 ---------- */
+const pieceCount=room=>[0,1,2].filter(s=>Object.keys(save.best).some(b=>b.startsWith(room+'-'+s+'-'))).length;
+const photos=()=>save.photos||(save.photos={});
+const photoN=()=>MEM_ORDER.filter(r=>photos()[r]).length;
+let pendingPhoto=null;
+/* 더미 맨 밑에 숨어 있는 사진 조각 (장식) */
+let scrapEl=null,scrapF=[.5,.6];
+function addScrap(){if(scrapEl)scrapEl.remove();scrapEl=null;const lv=LV[L];if(!MEM[lv.room]||lv.pack)return;
+  scrapF=[.25+Math.random()*.5,.3+Math.random()*.45];scrapEl=document.createElement('div');scrapEl.className='scrap';scrapEl.innerHTML=pieceSVG(lv.room,lv.stage);
+  scrapEl.style.transform=`rotate(${Math.round(Math.random()*30-15)}deg)`;stage.appendChild(scrapEl);posScrap()}
+function posScrap(){if(!scrapEl)return;const[a,b,c,e]=G.area;scrapEl.style.left=(a+c*scrapF[0]-45)+'px';scrapEl.style.top=(b+e*scrapF[1]-33)+'px'}
+/* 맞추기 화면 */
+let pzRoom=null,pzDone=0;
+function openPuzzle(room){pzRoom=room;pzDone=0;const o=$('photo');o.classList.add('on');o.classList.remove('album','done');
+  $('phT').textContent=`사진 조각 맞추기 · ${MEM[room].t}`;$('phCap').textContent='찢어진 조각을 제자리에 맞춰 줘';$('phB').style.visibility='hidden';
+  const f=$('pFrm');f.innerHTML='<div class="pin" id="pIn"></div>';const pin=$('pIn'),W=pin.clientWidth;
+  [2,0,1].forEach((k,j)=>{const d=document.createElement('div');d.className='ppc';d.innerHTML=pieceSVG(room,k);
+    const p={k,dx:(j-1)*W*.3+(Math.random()-.5)*16,dy:W*.8+j*14,r:Math.round(Math.random()*30-15),ok:false,el:d};
+    const put=()=>{d.style.transform=`translate(${p.dx}px,${p.dy}px) rotate(${p.r}deg)`};put();pin.appendChild(d);
+    const g=d.querySelector('g');
+    g.addEventListener('pointerdown',e=>{if(p.ok)return;e.preventDefault();const sx=e.clientX,sy=e.clientY,x0=p.dx,y0=p.dy;d.classList.add('drag');d.style.zIndex=++pzZ;lift&&lift();
+      const mv=ev=>{p.dx=x0+ev.clientX-sx;p.dy=y0+ev.clientY-sy;p.r=p.r*.9;put()};
+      const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);d.classList.remove('drag');
+        if(Math.hypot(p.dx,p.dy)<W*.1){p.dx=p.dy=p.r=0;p.ok=true;put();d.classList.add('ok');popS(2);kal([523,659,784][pzDone]||784,.1);if(++pzDone===3)photoDone()}};
+      addEventListener('pointermove',mv);addEventListener('pointerup',up)})})}
+let pzZ=5;
+function photoDone(){const o=$('photo');setTimeout(()=>{o.classList.add('done');$('phT').textContent=MEM[pzRoom].t;$('phCap').textContent=MEM[pzRoom].c;
+  $('phB').textContent='사진첩에 붙이기';$('phB').style.visibility='visible';fanfare();meow(1)},350)}
+$('phB').addEventListener('click',()=>{const o=$('photo');
+  if(o.classList.contains('album')){o.classList.remove('on');openHome();return}
+  photos()[pzRoom]=1;persist();o.classList.remove('on');pendingPhoto=null;
+  if(photoN()===MEM_ORDER.length&&!save.ended){$('home').classList.remove('on');playStory(()=>openHome(),ENDING)}else openHome()});
+/* 사진첩 */
+function openAlbum(){const o=$('photo');o.classList.add('on','album');o.classList.remove('done');$('phT').textContent=`할머니 사진첩 · ${photoN()} / ${MEM_ORDER.length}`;
+  $('pFrm').innerHTML=`<div class="agrid">${MEM_ORDER.map((r,i)=>{const has=photos()[r],n=pieceCount(r);
+    return`<button class="pol${has?'':' empty'}" data-r="${r}" ${has?'':'disabled'}>${has?photoSVG(r):`<span class="q">${n}/3</span>`}<span class="cap">${i+1}장 · ${has?MEM[r].t:ROOM[r].name}</span></button>`}).join('')}</div>`;
+  $('phCap').textContent=photoN()?'사진을 누르면 크게 볼 수 있어요':'방을 치우면 찢어진 사진 조각이 나와요';$('phB').textContent='닫기';$('phB').style.visibility='visible'}
+$('pFrm').addEventListener('click',e=>{const b=e.target.closest('.pol');if(!b||b.disabled)return;const r=b.dataset.r;
+  $('pFrm').innerHTML=`<div class="pin big">${photoSVG(r)}</div>`;$('phT').textContent=MEM[r].t;$('phCap').textContent=MEM[r].c;kal(659,.1)});
+$('albumB').addEventListener('click',()=>{$('home').classList.remove('on');openAlbum()});
+load(idxOf('living',0));if(save.story2)openHome();else playStory(()=>{});requestAnimationFrame(frame);
 }
 </script>
 <script>try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}</script>
