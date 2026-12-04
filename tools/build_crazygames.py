@@ -12,6 +12,9 @@ src = src.replace('<title>모모의 사진첩 프로토타입</title>', "<title>
 src = src.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>', 1)
 assert 'crazygames-sdk-v3' in src
 
+# 저장: CrazyGames 데이터 기능(Data Module) 사용, 없으면 브라우저 저장
+gs=src.index('<script>\n{\n');ge=src.index('\n}\n</script>',gs)
+src=src[:gs]+src[gs:ge].replace('localStorage.','window.__STORE.')+src[ge:]
 # 게임 본체를 함수로 감싸서 SDK 준비 뒤에 시작
 start = src.index('<script>\n{\n')
 src = src[:start] + '<script>\nwindow.__boot=function(){\n' + src[start + len('<script>\n{\n'):]
@@ -20,20 +23,20 @@ src = src[:end] + '\n};\n</script>' + src[end + len('\n}\n</script>'):]
 
 boot = r'''<script>
 (function(){
-  var started=false;
+  var started=false;window.__STORE=localStorage;
   function go(){if(started)return;started=true;window.__boot();watch()}
   /* 홈·이야기·결과·사진 화면이 떠 있으면 '멈춤', 아니면 '플레이 중' 신호 */
   function watch(){var sdk=window.__CG;if(!sdk)return;var last=null;
     function check(){var paused=!!document.querySelector('#home.on,#story.on,#ov.on,#photo.on,#myroom.on');
       if(paused!==last){last=paused;try{paused?sdk.game.gameplayStop():sdk.game.gameplayStart()}catch(e){}}}
     new MutationObserver(check).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});check()}
-  function pickLang(loc){try{var sv=JSON.parse(localStorage.getItem('tidy-save')||'{}');if(sv.lang)return}catch(e){}
+  function pickLang(loc){try{var sv=JSON.parse(window.__STORE.getItem('tidy-save')||'{}');if(sv.lang)return}catch(e){}
     window.__LANG=/^ko/i.test(loc||'')?'ko':'en'}
   try{
     var sdk=window.CrazyGames&&window.CrazyGames.SDK;
     if(!sdk){pickLang('');go();return}
     var t=setTimeout(function(){pickLang('');go()},4000);
-    sdk.init().then(function(){clearTimeout(t);window.__CG=sdk;var info={};try{info=sdk.user.systemInfo||{}}catch(e){}
+    sdk.init().then(function(){clearTimeout(t);window.__CG=sdk;try{if(sdk.data&&sdk.data.getItem)window.__STORE=sdk.data}catch(e){}var info={};try{info=sdk.user.systemInfo||{}}catch(e){}
       pickLang(info.locale||info.language||'');try{sdk.game.loadingStop&&sdk.game.loadingStop()}catch(e){}go()})
       .catch(function(){clearTimeout(t);pickLang('');go()});
     try{sdk.game&&sdk.game.loadingStart&&sdk.game.loadingStart()}catch(e){}
