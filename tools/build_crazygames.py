@@ -26,9 +26,11 @@ boot = r'''<script>
   var started=false;window.__STORE=localStorage;
   function go(){if(started)return;started=true;window.__boot();watch()}
   /* 홈·이야기·결과·사진 화면이 떠 있으면 '멈춤', 아니면 '플레이 중' 신호 */
-  function watch(){var sdk=window.__CG;if(!sdk)return;var last=null;
+  /* 첫 신호는 반드시 gameplayStart: 실제로 정리 화면에 들어간 순간 보냄. 그 뒤로만 멈춤/재개 */
+  function watch(){var sdk=window.__CG;if(!sdk)return;var playing=false;
     function check(){var paused=!!document.querySelector('#home.on,#story.on,#ov.on,#photo.on,#myroom.on');
-      if(paused!==last){last=paused;try{paused?sdk.game.gameplayStop():sdk.game.gameplayStart()}catch(e){}}}
+      if(!paused&&!playing){playing=true;try{sdk.game.gameplayStart()}catch(e){}}
+      else if(paused&&playing){playing=false;try{sdk.game.gameplayStop()}catch(e){}}}
     new MutationObserver(check).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});check()}
   function pickLang(loc){try{var sv=JSON.parse(window.__STORE.getItem('tidy-save')||'{}');if(sv.lang)return}catch(e){}
     window.__LANG=/^ko/i.test(loc||'')?'ko':'en'}
