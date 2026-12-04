@@ -254,7 +254,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .item.under{filter:brightness(.7) saturate(.55);pointer-events:none}
 @media (max-width:520px){header h1{display:none}}
 .item{transition:transform .16s ease-out,filter .25s}
-#meSeg,#chB,#roomB{display:none!important}
+#meSeg,#chB,#roomB,#silB,#monoB,#mode{display:none!important}
 .hmomo{width:110px;height:120px;margin:0 auto -6px}.hmomo svg{width:100%;height:100%}
 .home .hstory{margin:4px 0 6px;font-size:14px}
 .tool.lite2{font-size:16px;min-height:32px;margin-bottom:6px}
@@ -262,9 +262,9 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .room.rlock{opacity:.55}.tag.lk{background:#cfc4d8}
 .story{position:absolute;inset:0;z-index:3300;display:none;place-items:center;background:linear-gradient(160deg,#fde6e3,#efe6fb 55%,#dcf3ee);padding:16px}
 .story.on{display:grid}
-.story .sc{width:min(560px,100%);text-align:center}
+.story{container-type:size}.story .sc{width:min(560px,100cqw,calc((100cqh - 150px) * 1.36));text-align:center}
 .story .sv{border-radius:24px;overflow:hidden;box-shadow:0 10px 30px #b9a5e640;background:#fff}.story .sv svg{display:block;width:100%;height:auto}
-.story p{font:700 clamp(30px,7vw,40px)/1.05 var(--fd);color:var(--ink);margin:18px 6px 16px;min-height:2.1em}
+.story p{font:700 clamp(24px,min(7cqw,6.5cqh),40px)/1.05 var(--fd);color:var(--ink);margin:min(18px,2.5cqh) 6px min(16px,2.5cqh);min-height:2.1em}
 .story .btns button{font:700 28px/1 var(--fd);padding:10px 22px;border-radius:16px;border:0;background:var(--acc);color:#fff;cursor:pointer}
 .story .btns button.sec{background:#f1e8f6;color:var(--ink)}
 .npc .pf{background:#fbe7e9}
@@ -273,8 +273,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .hbtns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .scrap{position:absolute;width:90px;height:66px;z-index:0;padding:3px;background:#fffaf6;box-shadow:0 3px 8px #6b4a8a33;pointer-events:none}.scrap svg{width:100%;height:100%;display:block}
 .fp{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:8px;color:var(--head);font:700 24px/1 var(--fd)}.fp svg{width:84px;height:62px;background:#fffaf6;padding:2px;box-shadow:0 3px 8px #6b4a8a33;transform:rotate(-6deg);animation:mrpop .6s}
-.photo{position:absolute;inset:0;z-index:3250;display:none;place-items:start center;overflow:auto;background:linear-gradient(160deg,#fdeee6,#efe6fb 60%,#e6f2fb);padding:16px 12px}
-.photo.on{display:grid}.photo .pc{width:min(440px,100%);text-align:center}
+.photo{container-type:size;position:absolute;inset:0;z-index:3250;display:none;place-items:start center;overflow:auto;background:linear-gradient(160deg,#fdeee6,#efe6fb 60%,#e6f2fb);padding:16px 12px}
+.photo.on{display:grid}.photo .pc{width:min(600px,100%,calc((100cqh - 120px) * 1.1));text-align:center}
 .photo h3{font:700 34px/1.05 var(--fd);color:var(--head);margin:4px 0 12px}
 .pfrm{background:#fffaf6;padding:12px 12px 34px;border-radius:6px;box-shadow:0 10px 26px #b9a5e655;margin:0 auto}
 .photo.album .pfrm{background:none;box-shadow:none;padding:0}
@@ -283,7 +283,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .pin.big{background:none}.pin svg{display:block;width:100%;height:100%}
 .ppc{position:absolute;inset:0;pointer-events:none;transition:transform .12s;filter:drop-shadow(0 6px 8px #6b4a8a44)}.ppc.drag{transition:none}.ppc svg{pointer-events:none}
 .ppc.ok{filter:none}.photo.done .pin{animation:mrpop .6s}.photo.done .ppc polygon{opacity:.35}
-.photo p{font:400 16px/1.5 var(--fb);color:var(--ink);margin:14px 8px}
+.photo p{font:400 clamp(16px,2.4cqh,22px)/1.5 var(--fb);color:var(--ink);margin:14px 8px}
 .photo #phB{font:700 28px/1 var(--fd);padding:10px 24px;border-radius:16px;border:0;background:var(--acc);color:#fff;cursor:pointer}
 .agrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .pol{background:#fffaf6;border:0;padding:8px 8px 6px;border-radius:4px;box-shadow:0 6px 14px #b9a5e644;cursor:pointer;display:grid;gap:4px;font:inherit;color:var(--ink)}
@@ -341,6 +341,13 @@ body{background:radial-gradient(circle at 12% 18%,#ffffffa0 0 70px,transparent 7
 .story .mv-rays{animation:rays 3.5s ease-in-out infinite alternate}@keyframes rays{from{opacity:.45}to{opacity:.9}}
 .story .mv-dust{animation:dust 6s linear infinite}@keyframes dust{0%{transform:translate(0,0);opacity:0}20%{opacity:.9}100%{transform:translate(18px,-30px);opacity:0}}
 .story .mv-bok{animation:bok 7s ease-in-out infinite alternate}@keyframes bok{from{transform:translate(0,6px)}to{transform:translate(0,-8px)}}
+/* 낮은 가로 화면(웹 게임 사이트 16:9 작은 창): 머리줄 한 줄로, 오프닝 버튼 가로로 */
+.story .btns{flex-wrap:nowrap}
+@media (max-height:560px) and (min-aspect-ratio:4/3){
+ header{flex-direction:row;align-items:center;gap:10px}header h1{display:none}.top{flex:1 1 0;min-width:0;overflow:hidden}.top #lvName{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}.hud .num{font-size:15px}.bar{width:60px}
+ .hud{flex:none}.tool{font-size:15px;min-height:30px;padding:4px 10px}
+ .story .sc{width:min(560px,100cqw,calc((100cqh - 112px) * 1.36))}.story p{margin:6px 4px 8px;min-height:0}.story .btns button{font-size:24px;padding:6px 18px}
+}
 </style>
 </head>
 <body>
@@ -348,12 +355,12 @@ body{background:radial-gradient(circle at 12% 18%,#ffffffa0 0 70px,transparent 7
 <div class="app">
 <header>
   <div class="top">
-    <h1>모모의 사진첩</h1>
-    <button class="tool" id="homeB">레벨 선택</button>
+    <h1 data-en="Momo&#39;s Photo Album">모모의 사진첩</h1>
+    <button class="tool" id="homeB" data-en="Levels">레벨 선택</button>
     <span class="num" id="lvName"></span>
   </div>
   <div class="hud">
-    <div class="bar" aria-label="진행도"><i id="prog"></i></div>
+    <div class="bar" aria-label="진행도" data-en-label="Progress"><i id="prog"></i></div>
     <span class="num" id="cnt">0/0</span>
     <span class="num" id="time">0:00</span>
     <span class="num tro" id="tro"></span>
@@ -361,22 +368,22 @@ body{background:radial-gradient(circle at 12% 18%,#ffffffa0 0 70px,transparent 7
     <button class="tool" id="mvB" hidden>움직임 켬</button>
     <button class="tool" id="silB">자리: 실루엣</button>
     <button class="tool" id="monoB">물건: 컬러</button>
-    <button class="tool" id="snd" aria-pressed="true">소리 켬</button>
-    <button class="tool" id="again">다시</button>
+    <button class="tool" id="snd" aria-pressed="true" data-en="Sound on">소리 켬</button>
+    <button class="tool" id="again" data-en="Retry">다시</button>
     <span class="mode" id="mode"></span>
   </div>
 </header>
 <div class="box" id="box">
   <div id="stage"></div>
   <div class="npc" id="npc"><div class="pf" id="npcPf"></div><div class="bub" id="npcT"></div></div>
-  <div class="ov" id="ov"><div class="card"><div class="who" id="ovWho"></div><h2 id="ovT">정리 완료!</h2><div class="trw" id="ovTro"></div><p id="ovP"></p><div class="btns"><button id="ovH" class="sec">레벨 선택</button><button id="ovB">다음 정리</button></div></div></div>
+  <div class="ov" id="ov"><div class="card"><div class="who" id="ovWho"></div><h2 id="ovT" data-en="All tidy!">정리 완료!</h2><div class="trw" id="ovTro"></div><p id="ovP"></p><div class="btns"><button id="ovH" class="sec" data-en="Levels">레벨 선택</button><button id="ovB" data-en="Next">다음 정리</button></div></div></div>
   <div class="myroom" id="myroom"><div class="mrTop"><b>내 방</b><span class="num tro" id="mrInfo"></span><button class="tool share" id="mrShare">📸 자랑하기</button><button class="tool" id="mrClose">정리하러 가기</button></div>
     <div class="mrView" id="mrView"><div id="mrStage"></div><div class="mrMom" id="mrMom"><div class="pf" id="mrMomPf"></div><div class="bub" id="mrBub"></div></div>
     <div class="mrTools" id="mrTools"><button data-a="flip">↔ 뒤집기</button><button data-a="front">앞으로</button><button data-a="back">뒤로</button><button data-a="del">넣어두기</button></div></div>
     <div class="mrShelf" id="mrShelf"></div></div>
-  <div class="photo" id="photo"><div class="pc"><h3 id="phT"></h3><div class="pfrm" id="pFrm"></div><p id="phCap"></p><button id="phB">사진첩에 붙이기</button></div></div>
-  <div class="story" id="story"><div class="sc"><div class="sv" id="storyArt"></div><p id="storyT"></p><div class="btns"><button id="storySkip" class="sec">건너뛰기</button><button id="storyNext">다음</button></div></div></div>
-  <div class="home" id="home"><div class="hin"><div class="hmomo" id="hMomo"></div><h2>모모의 사진첩</h2><p class="hstory">할머니가 병원에 계신 동안, 집을 치우며 찢어진 사진을 찾아 다시 붙이자.</p><div class="hbtns"><button class="tool lite2" id="albumB">📷 할머니 사진첩</button><button class="tool lite2" id="storyB">이야기 다시 보기</button></div><div class="me" id="meSeg" role="group" aria-label="내 캐릭터"></div><div class="seg" id="modeSeg" role="group" aria-label="난이도"><button data-m="easy" aria-pressed="true">쉬운 모드<small>제자리 꼼지락 · 시간 넉넉</small></button><button data-m="hard" aria-pressed="false">어려운 모드<small>퉁퉁 튕김 · 시간 빠듯</small></button></div><p id="homeSub"></p><button class="roomB" id="roomB">🏠 내 방 꾸미기</button><div class="rooms" id="homeGrid"></div><button class="tool lite" id="resetB">기록 지우기</button></div></div>
+  <div class="photo" id="photo"><div class="pc"><h3 id="phT"></h3><div class="pfrm" id="pFrm"></div><p id="phCap"></p><button id="phB" data-en="Put it in the album">사진첩에 붙이기</button></div></div>
+  <div class="story" id="story"><div class="sc"><div class="sv" id="storyArt"></div><p id="storyT"></p><div class="btns"><button id="storySkip" class="sec" data-en="Skip">건너뛰기</button><button id="storyNext" data-en="Next">다음</button></div></div></div>
+  <div class="home" id="home"><div class="hin"><div class="hmomo" id="hMomo"></div><h2 data-en="Momo&#39;s Photo Album">모모의 사진첩</h2><p class="hstory" data-en="While Grandma is in the hospital, tidy the house, find the torn photos and put them back together.">할머니가 병원에 계신 동안, 집을 치우며 찢어진 사진을 찾아 다시 붙이자.</p><div class="hbtns"><button class="tool lite2" id="albumB" data-en="📷 Grandma&#39;s Album">📷 할머니 사진첩</button><button class="tool lite2" id="storyB" data-en="Replay story">이야기 다시 보기</button><button class="tool lite2" id="langB" data-en="한국어">English</button></div><div class="me" id="meSeg" role="group" aria-label="내 캐릭터"></div><div class="seg" id="modeSeg" role="group" aria-label="난이도" data-en-label="Difficulty"><button data-m="easy" aria-pressed="true" data-en="Easy<small>Gentle wiggle · plenty of time</small>">쉬운 모드<small>제자리 꼼지락 · 시간 넉넉</small></button><button data-m="hard" aria-pressed="false" data-en="Hard<small>Bouncing items · tight timer</small>">어려운 모드<small>퉁퉁 튕김 · 시간 빠듯</small></button></div><p id="homeSub"></p><button class="roomB" id="roomB">🏠 내 방 꾸미기</button><div class="rooms" id="homeGrid"></div><button class="tool lite" id="resetB" data-en="Reset progress">기록 지우기</button></div></div>
 </div>
 </div>
 <script>
@@ -447,6 +454,11 @@ pk_jeans:(w,h,c)=>`<rect x="2" y="2" width="${w-4}" height="${h-4}" rx="8" fill=
 pk_pouch:(w,h,c)=>`<rect x="2" y="2" width="${w-4}" height="${h-4}" rx="14" fill="${c}"/><path d="M10 ${h*.3}H${w-10}" stroke="#fff" stroke-width="3" stroke-dasharray="3 3"/><circle cx="${w-14}" cy="${h*.3}" r="4" fill="#fff"/>`
 };
 const svg=(t,w,h,c,cls)=>{const b=S[t](w,h,c);return`<svg viewBox="0 0 ${w} ${h}"><g class="${cls||''}">${b}</g>${cls?'':`<g class="shade">${b}</g>`}</svg>`};
+/* ---------- 언어: 한국어 / English (사용자 언어 따라가고, 없으면 영어) ---------- */
+const LANG=(()=>{try{if(window.__LANG)return window.__LANG;const u=new URLSearchParams(location.search).get('lang');if(u)return u;const sv=JSON.parse(localStorage.getItem('tidy-save')||'{}');if(sv.lang)return sv.lang}catch(e){}return /^ko/i.test(navigator.language||'')?'ko':'en'})();
+const EN=LANG!=='ko';const tr=(k,e)=>EN?e:k;
+document.documentElement.lang=EN?'en':'ko';
+if(EN){document.title=document.title.replace('모모의 사진첩',"Momo's Photo Album");document.querySelectorAll('[data-en]').forEach(el=>el.innerHTML=el.dataset.en);document.querySelectorAll('[data-en-label]').forEach(el=>el.setAttribute('aria-label',el.dataset.enLabel))}
 
 /* ---------- 레벨 데이터 (정리공간은 960×600 기준 좌표 x≈490~940) ---------- */
 const d=(x,y,w,h,st)=>`<div class="dec" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${st}"></div>`;
@@ -553,20 +565,20 @@ const packOrg=(P,hint)=>{const gx=715-P.cols*CELL/2,gy=300-P.rows*CELL/2,W=P.col
   +(hint?P.pieces.map(([k,w,h,c,sx,sy])=>d(gx+sx*CELL+5,gy+sy*CELL+5,w*CELL-10,h*CELL-10,`border:2px dashed ${c};border-radius:10px;background:${c}22`)).join(''):'')};
 /* 구역 이름표 (2단계 규칙 모드에서 그림자 대신 보여줌) */
 const Z=(x,y,t)=>({x,y,t});
-ROOM.fridge.zones=[Z(516,44,'음료'),Z(516,194,'달걀·버터'),Z(516,344,'반찬'),Z(522,476,'과일·채소')];
-ROOM.fridge.ruleSay='이번엔 그림자가 없어! 이름표 보고 칸에 맞게 넣어 줘~';
-ROOM.drawer.zones=[Z(520,70,'연필 (무지개 순)'),Z(686,70,'동전'),Z(686,184,'지우개'),Z(520,276,'건전지'),Z(686,276,'카드'),Z(520,438,'메모·자')];
-ROOM.drawer.ruleSay='그림자 없이 칸 이름표를 보고 넣어 줘~ 연필은 무지개 순서!';
-ROOM.shelf.zones=[Z(516,44,'무지개 순서 → 빨강부터'),Z(516,214,'이어서 → 보라까지'),Z(516,384,'화분·바구니')];
-ROOM.shelf.ruleSay='책을 무지개 순서로 꽂아 줘~ 빨강부터 보라까지!';
-ROOM.closet.zones=[Z(516,74,'셔츠 (무지개 순)'),Z(516,244,'개어 둔 옷'),Z(516,364,'모자·가방'),Z(516,500,'신발')];
-ROOM.closet.ruleSay='셔츠는 무지개 순서로 걸어 줘~ 나머지는 이름표대로!';
-ROOM.office.zones=[Z(516,40,'서류철 (무지개 순) · 영수증'),Z(516,364,'책상 위'),Z(530,474,'서랍')];
-ROOM.office.ruleSay='서류철은 무지개 순서로! 나머지는 제자리 찾아 줘~';
-ROOM.catroom.zones=[Z(538,40,'털실·물고기'),Z(538,196,'쥐돌이·낚싯대'),Z(538,346,'간식·방울·스크래쳐')];
-ROOM.dogroom.zones=[Z(520,40,'공·원반'),Z(520,196,'뼈다귀·로프'),Z(520,460,'방석 위 장난감')];
+ROOM.fridge.zones=[Z(516,44,tr('음료',"Drinks")),Z(516,194,tr('달걀·버터',"Eggs · Butter")),Z(516,344,tr('반찬',"Side dishes")),Z(522,476,tr('과일·채소',"Fruit · Veggies"))];
+ROOM.fridge.ruleSay=tr('이번엔 그림자가 없어! 이름표 보고 칸에 맞게 넣어 줘~',"No shadows this time! Read the labels and put things on the right shelf~");
+ROOM.drawer.zones=[Z(520,70,tr('연필 (무지개 순)',"Pencils (rainbow)")),Z(686,70,tr('동전',"Coins")),Z(686,184,tr('지우개',"Erasers")),Z(520,276,tr('건전지',"Batteries")),Z(686,276,tr('카드',"Cards")),Z(520,438,tr('메모·자',"Notes · Ruler"))];
+ROOM.drawer.ruleSay=tr('그림자 없이 칸 이름표를 보고 넣어 줘~ 연필은 무지개 순서!',"No shadows — follow the labels! Pencils go in rainbow order!");
+ROOM.shelf.zones=[Z(516,44,tr('무지개 순서 → 빨강부터',"Rainbow order → red first")),Z(516,214,tr('이어서 → 보라까지',"Keep going → to purple")),Z(516,384,tr('화분·바구니',"Plant · Basket"))];
+ROOM.shelf.ruleSay=tr('책을 무지개 순서로 꽂아 줘~ 빨강부터 보라까지!',"Shelve the books in rainbow order~ red to purple!");
+ROOM.closet.zones=[Z(516,74,tr('셔츠 (무지개 순)',"Shirts (rainbow)")),Z(516,244,tr('개어 둔 옷',"Folded clothes")),Z(516,364,tr('모자·가방',"Hat · Bag")),Z(516,500,tr('신발',"Shoes"))];
+ROOM.closet.ruleSay=tr('셔츠는 무지개 순서로 걸어 줘~ 나머지는 이름표대로!',"Hang the shirts in rainbow order~ the rest go by label!");
+ROOM.office.zones=[Z(516,40,tr('서류철 (무지개 순) · 영수증',"Binders (rainbow) · Receipts")),Z(516,364,tr('책상 위',"On the desk")),Z(530,474,tr('서랍',"Drawer"))];
+ROOM.office.ruleSay=tr('서류철은 무지개 순서로! 나머지는 제자리 찾아 줘~',"Binders in rainbow order! Find a home for the rest~");
+ROOM.catroom.zones=[Z(538,40,tr('털실·물고기',"Yarn · Fish")),Z(538,196,tr('쥐돌이·낚싯대',"Mouse · Wand")),Z(538,346,tr('간식·방울·스크래쳐',"Treats · Bells · Scratcher"))];
+ROOM.dogroom.zones=[Z(520,40,tr('공·원반',"Balls · Frisbee")),Z(520,196,tr('뼈다귀·로프',"Bones · Rope")),Z(520,460,tr('방석 위 장난감',"Toys on the cushion"))];
 /* 1장 거실: 물건이 겹겹이 쌓인 더미 — 위에 있는 것부터 치워야 밑에 깔린 게 나옴 */
-ROOM.living={name:'거실',pile:true,tint:true,
+ROOM.living={name:tr('거실',"Living Room"),pile:true,tint:true,
  bg:'radial-gradient(circle at 18% 24%,#ffffff80 0 6%,transparent 7%),radial-gradient(circle at 80% 76%,#ffffff70 0 5%,transparent 6%),linear-gradient(#fdeaf0,#f6dde8)',
  tray:'background:linear-gradient(#fff3ea,#f8e3d3);border-radius:28px;box-shadow:inset 0 3px 0 #fff,inset 0 -8px 16px #e8a99018',
  org:d(492,22,446,566,'background:linear-gradient(#fffaf6,#fdeef0);border-radius:24px;box-shadow:0 14px 30px #d0708033')
@@ -582,16 +594,16 @@ ROOM.living={name:'거실',pile:true,tint:true,
   ...row('pk_pillow',3,606,118,372,82,62,['#ffd1dc','#fff0b8','#cdeafb']),
   ...row('remote',2,590,28,470,18,54,'#8a829e'),...row('note',3,684,56,470,46,46,['#ffe066','#ffb3c1','#a5e3b6']),...row('churu',4,800,22,470,16,58,['#ff9a8a','#ffd27a','#9fd3a8','#b9a5e6']),
   ...row('mousetoy',3,536,56,584,48,28,['#c9c2cf','#ffc2cc','#c8e6ff']),...row('bellball',3,706,36,584,28,28,['#ffb3c6','#b9e0ff','#ffe27a']),...row('fishtoy',1,862,0,584,72,32,'#8fd3c0')],n)};
-ROOM.living.zones=[Z(510,26,'책 (무지개 순) · 화분'),Z(510,160,'컵 · 털실'),Z(560,304,'쿠션'),Z(600,428,'탁자 위'),Z(510,488,'장난감')];
-ROOM.living.ruleSay='이번엔 그림자가 없다옹! 이름표 보고, 책은 무지개 순서로~';
+ROOM.living.zones=[Z(510,26,tr('책 (무지개 순) · 화분',"Books (rainbow) · Plant")),Z(510,160,tr('컵 · 털실',"Cups · Yarn")),Z(560,304,tr('쿠션',"Cushions")),Z(600,428,tr('탁자 위',"On the table")),Z(510,488,tr('장난감',"Toys"))];
+ROOM.living.ruleSay=tr('이번엔 그림자가 없다옹! 이름표 보고, 책은 무지개 순서로~',"No shadows this time, meow! Read the labels — books go in rainbow order~");
 /* 이야기 순서(장): 거실 → 모모 놀이방 → 부엌 → 서재 → 집사 책상 → 옷장 → 작업 책상 → 여행 가방 */
-ROOM.catroom.name='모모 놀이방';ROOM.catroom.only=null;ROOM.fridge.name='부엌 냉장고';ROOM.shelf.name='할머니 책장';ROOM.drawer.name='할머니 서랍';ROOM.closet.name='할머니 옷장';ROOM.office.name='손녀 방 책상';ROOM.luggage.name='할머니 가방';
+ROOM.catroom.name=tr('모모 놀이방',"Momo's Playroom");ROOM.catroom.only=null;ROOM.fridge.name=tr('부엌 냉장고',"Kitchen Fridge");ROOM.shelf.name=tr('할머니 책장',"Grandma's Bookshelf");ROOM.drawer.name=tr('할머니 서랍',"Grandma's Drawer");ROOM.closet.name=tr('할머니 옷장',"Grandma's Closet");ROOM.office.name=tr('손녀 방 책상',"Granddaughter's Desk");ROOM.luggage.name=tr('할머니 가방',"Grandma's Bag");
 const ROOMS=[['living',[28,32,36]],['catroom',[8,12,15]],['fridge',[8,13,18]],['shelf',[10,15,20]],['drawer',[10,15,20]],['closet',[10,14,19]],['office',[10,14,19]],['luggage',[6,7,7]]];
 /* 단계마다 규칙이 바뀜: 1단계 그림자 → 2단계 규칙(이름표·순서) → 3단계 방마다 특별 장치 */
 const MECH={living:['ghost','rule','ghost'],closet:['ghost','rule','pair'],drawer:['ghost','rule','nest'],luggage:['pack','pack','pack']};
-const MECH_LABEL={ghost:'그림자',rule:'규칙',pair:'짝 맞추기',nest:'넣고 넣기',pack:'짐 싸기'};
+const MECH_LABEL={ghost:tr('그림자',"Shadows"),rule:tr('규칙',"Rules"),pair:tr('짝 맞추기',"Pairs"),nest:tr('넣고 넣기',"Nesting"),pack:tr('짐 싸기',"Packing")};
 const LV=ROOMS.flatMap(([k,ns])=>ns.map((n,st)=>({...ROOM[k],room:k,stage:st,n,mech:(MECH[k]||['ghost','rule','rule'])[st],slots:ROOM[k].slots(n)})));
-const MODES={easy:{label:'쉬운 모드',mv:'꼼지락'},hard:{label:'어려운 모드',mv:'퉁퉁'}};
+const MODES={easy:{label:tr('쉬운 모드',"Easy"),mv:'꼼지락'},hard:{label:tr('어려운 모드',"Hard"),mv:'퉁퉁'}};
 const HARD_SPEED=[45,62,80];
 let mode='easy';
 const curMove=()=>LV[L]&&LV[L].pile?{type:'none',speed:0}:mode==='hard'?{type:'bounce',speed:HARD_SPEED[LV[L].stage]}:{type:'bob',speed:0};
@@ -642,9 +654,9 @@ const CH={
 kid:{label:'아이',clock:'엄마 도착',start:'엄마 장 보고 올게~ 천천히 정리해 줘!',hints:['정리하고 있니? 천천히 해~','우와, 거의 다 했네!','엄마 곧 도착해~ 서두르지 않아도 돼'],
  arrive:'엄마 왔다~ 괜찮아, 같이 마저 하자',late:'천천히 해도 괜찮아. 엄마가 기다릴게',praise:['정리 참 잘했네!','어쩜 이렇게 깔끔하니!','우리 집 정리왕이네!'],slow:'조금 늦어도 괜찮아. 끝까지 해줘서 고마워',
  praiseFx:'pat',praiseWord:'토닥토닥'},
-cat:{label:'모모',clock:'할머니 도착',start:'할머니 오시기 전에 치우자옹!',hints:['어딘가 사진 조각이 있을 거다옹','서두르자옹!','대문 소리 났다옹!!'],
- arrive:'할머니 오셨다옹… 그래도 마저 치우자',late:'괜찮다옹, 할머니는 기다려 주실 거야',praise:['완벽하다옹!','모모 정리 천재다옹','반짝반짝하다옹~'],slow:'늦었지만 끝까지 해냈다옹!',
- praiseFx:'pat',praiseWord:'톡톡'},
+cat:{label:'모모',clock:tr('할머니 도착',"Grandma in"),start:tr('할머니 오시기 전에 치우자옹!',"Let's tidy up before Grandma comes home, meow!"),hints:[tr('어딘가 사진 조각이 있을 거다옹',"A photo piece must be somewhere, meow"),tr('서두르자옹!',"Hurry, meow!"),tr('대문 소리 났다옹!!',"Was that the gate?! Meow!!")],
+ arrive:tr('할머니 오셨다옹… 그래도 마저 치우자',"Grandma's home… let's still finish up"),late:tr('괜찮다옹, 할머니는 기다려 주실 거야',"It's okay, meow. Grandma will wait"),praise:[tr('완벽하다옹!',"Purrfect!"),tr('모모 정리 천재다옹',"Momo, tidy genius, meow"),tr('반짝반짝하다옹~',"Sparkly clean, meow~")],slow:tr('늦었지만 끝까지 해냈다옹!',"A bit late, but I did it, meow!"),
+ praiseFx:'pat',praiseWord:tr('톡톡',"pat pat")},
 dog:{label:'강아지',clock:'엄마 도착',start:'멍멍아~ 엄마 장 보고 올게. 천천히 치워 줘~',hints:['멍멍이 정리하고 있니?','우와, 잘하고 있네!','엄마 곧 와~ 천천히 해도 돼'],
  arrive:'엄마 왔다~ 멍멍이 수고했어!',late:'괜찮아 멍멍아, 천천히 하자',praise:['우리 댕댕이 잘했어!','멍멍이 최고! 간식 줄게','어머 똑똑해라~'],slow:'끝까지 해줘서 고마워, 착하다~',
  praiseFx:'pat',praiseWord:'톡톡'}};
@@ -738,19 +750,20 @@ function renderHome(){
   const cleared=k=>Object.keys(save.best).some(b=>b.startsWith(k+'-0-'));
   $('homeGrid').innerHTML=ROOMS.map(([k],ci)=>{const r=ROOM[k],op=save.open[k]||0,locked=ci>0&&!cleared(ROOMS[ci-1][0]);
     const st=[0,1,2].map(s=>{const i=idxOf(k,s),open=!locked&&s<=op,b=save.best[bkey(i)];
-      const badge=b?`<span class="sr">${starRow(starsOf(b))}</span>`:(open?'<span class="new">도전</span>':'<span class="lock">잠김</span>');
-      return`<button class="stg${open?'':' locked'}${i===L?' cur':''}" data-i="${i}" ${open?'':'disabled'}><b>${s+1}단계</b><span class="sub">${LV[i].n}개 · ${LV[i].pile?'더미 ':''}${MECH_LABEL[LV[i].mech]}</span><span class="bd">${badge}</span></button>`}).join('');
-    return`<div class="room${locked?' rlock':''}"><div class="rn"><span class="ch">${ci+1}장</span>${r.name}${r.pile?'<span class="tag new2">NEW</span>':''}${locked?'<span class="tag lk">잠김</span>':''}</div><div class="stgs">${st}</div></div>`}).join('');
-  updRoomBtn();const vis=LV.length;$('homeSub').textContent=`${MODES[mode].label} · 별 ${starTotal()} / ${vis*3}`;
+      const badge=b?`<span class="sr">${starRow(starsOf(b))}</span>`:(open?`<span class="new">${tr('도전','Play')}</span>`:`<span class="lock">${tr('잠김','Locked')}</span>`);
+      return`<button class="stg${open?'':' locked'}${i===L?' cur':''}" data-i="${i}" ${open?'':'disabled'}><b>${tr(`${s+1}단계`,`Stage ${s+1}`)}</b><span class="sub">${LV[i].n}${tr('개',' items')} · ${LV[i].pile?tr('더미 ','Pile · '):''}${MECH_LABEL[LV[i].mech]}</span><span class="bd">${badge}</span></button>`}).join('');
+    return`<div class="room${locked?' rlock':''}"><div class="rn"><span class="ch">${tr(`${ci+1}장`,`Ch.${ci+1}`)}</span>${r.name}${r.pile?'<span class="tag new2">NEW</span>':''}${locked?`<span class="tag lk">${tr('잠김','Locked')}</span>`:''}</div><div class="stgs">${st}</div></div>`}).join('');
+  updRoomBtn();const vis=LV.length;$('homeSub').textContent=`${MODES[mode].label} · ${tr('별','Stars')} ${starTotal()} / ${vis*3}`;
 }
 $('modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;save.mode=mode;persist();showTro();renderHome()});
 const openHome=()=>{$('hMomo').innerHTML=MOMO_BODY('happy');renderHome();$('home').classList.add('on');$('ov').classList.remove('on')};
 $('homeGrid').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){$('home').classList.remove('on');load(+b.dataset.i)}});
 $('homeB').addEventListener('click',openHome);
 $('ovH').addEventListener('click',openHome);
+$('langB').addEventListener('click',()=>{save.lang=EN?'ko':'en';persist();location.reload()});
 $('resetB').addEventListener('click',()=>{save={...fresh(),mode};persist();showTro();renderHome()});
 $('again').addEventListener('click',()=>load(L));
-$('snd').addEventListener('click',e=>{sound=!sound;e.currentTarget.textContent=sound?'소리 켬':'소리 끔';e.currentTarget.setAttribute('aria-pressed',sound)});
+$('snd').addEventListener('click',e=>{sound=!sound;e.currentTarget.textContent=sound?tr('소리 켬','Sound on'):tr('소리 끔','Sound off');e.currentTarget.setAttribute('aria-pressed',sound)});
 $('mvB').addEventListener('click',e=>{moving=!moving;e.currentTarget.textContent=moving?'움직임 켬':'움직임 끔';
   if(!moving)items.forEach(o=>{if(!o.placed&&!o.drag){o.ox=o.oy=o.or=0;place(o)}})});
 $('silB').addEventListener('click',e=>{const on=box.classList.toggle('pat');e.currentTarget.textContent=on?'자리: 무늬':'자리: 실루엣'});
@@ -767,7 +780,7 @@ function mkItem(s,ex){
 const PCFRONT=(w,h,c)=>`<svg class="front" viewBox="0 0 ${w} ${h}"><rect x="2" y="${h*.48}" width="${w-4}" height="${h*.52-2}" rx="14" fill="${c}"/><rect x="${w*.2}" y="${h*.64}" width="${w*.6}" height="${h*.1}" rx="4" fill="#fff" fill-opacity=".75"/></svg>`;
 function load(i){
   L=i;const lv=LV[i];
-  $('lvName').textContent=`${lv.name} ${lv.stage+1}단계 · ${mode==='hard'?'어려움':'쉬움'}`;
+  $('lvName').textContent=`${lv.name} · ${tr(`${lv.stage+1}단계`,`Stage ${lv.stage+1}`)} · ${mode==='hard'?tr('어려움','Hard'):tr('쉬움','Easy')}`;
   stage.style.background=lv.bg;stage.className=(lv.tint?'tint ':'')+'m-'+lv.mech;
   const org=lv.pack?packOrg(PACK[lv.stage],lv.stage===0):lv.org+(lv.mech==='rule'&&lv.zones?lv.zones.map(z=>`<div class="zone" style="left:${z.x}px;top:${z.y}px">${z.t}</div>`).join(''):'');
   stage.innerHTML=`<div class="tray" style="${lv.tray}"></div><div class="org">${org}</div><div class="pv"></div><div class="light"></div><div class="vig"></div><div class="grain"></div>`;
@@ -803,18 +816,18 @@ function load(i){
   limit=lv.pack?(mode==='hard'?30+TOTAL*9:45+TOTAL*12):(mode==='hard'?20+TOTAL*6:30+TOTAL*8)+(lv.mech==='rule'||lv.mech==='pair'||lv.mech==='nest'?TOTAL*2:0);
   late=false;hintStep=0;
   $('time').textContent=`${CH[who].clock} ${fmt(limit)}`;showTro();
-  const intro=lv.pile&&lv.mech==='ghost'?(lv.stage===0?'와르르 쌓였다옹! 맨 위에 있는 것부터 치우자':'더 많이 쌓였다옹… 위에서부터 하나씩!'):lv.pack?'짐을 가방에 빈틈없이 넣어 줘~ 톡 누르면 빙글 돌아가!':lv.mech==='rule'?(lv.ruleSay||'이번엔 그림자가 없어! 이름표 보고 넣어 줘~'):lv.mech==='pair'?'신발이 한 짝씩 흩어졌네~ 짝꿍끼리 먼저 붙여 줘!':lv.mech==='nest'?'연필은 필통에 먼저 담고, 필통을 서랍에 넣어 줘~':CH[who].start;
+  const intro=lv.pile&&lv.mech==='ghost'?(lv.stage===0?tr('와르르 쌓였다옹! 맨 위에 있는 것부터 치우자',"What a pile, meow! Start from the top"):tr('더 많이 쌓였다옹… 위에서부터 하나씩!',"An even bigger pile… one at a time from the top!")):lv.pack?tr('짐을 가방에 빈틈없이 넣어 줘~ 톡 누르면 빙글 돌아가!',"Pack everything with no gaps~ tap an item to rotate it!"):lv.mech==='rule'?(lv.ruleSay||tr('이번엔 그림자가 없어! 이름표 보고 넣어 줘~',"No shadows this time! Follow the labels~")):lv.mech==='pair'?tr('신발이 한 짝씩 흩어졌네~ 짝꿍끼리 먼저 붙여 줘!',"The shoes got split up~ match each pair first!"):lv.mech==='nest'?tr('연필은 필통에 먼저 담고, 필통을 서랍에 넣어 줘~',"Pencils go in the case first, then the case goes in the drawer~"):CH[who].start;
   setTimeout(()=>say(intro,0,false,'happy'),400);
 }
 /* 남은 시간이 줄수록 캐릭터 알림이 잦아지고 커짐 (50% → 75% → 10초 전 → 도착) */
 const startClock=()=>{if(t0)return;t0=Date.now();tick=setInterval(()=>{
   const el=(Date.now()-t0)/1000,rem=Math.max(0,Math.ceil(limit-el)),c=CH[who];
-  $('time').textContent=late?`${c.clock} 완료`:`${c.clock} ${fmt(rem)}`;
+  $('time').textContent=late?tr(`${c.clock} 완료`,"Grandma's home"):`${c.clock} ${fmt(rem)}`;
   if(done===TOTAL)return;
   if(hintStep===0&&el>=limit*.5){hintStep=1;say(c.hints[0],1)}
   else if(hintStep===1&&el>=limit*.75){hintStep=2;say(c.hints[1],2)}
   else if(hintStep===2&&rem<=10){hintStep=3;say(c.hints[2],3)}
-  else if(hintStep===3&&rem<=0){hintStep=4;late=true;say(c.arrive,0);fx('comfort','괜찮아~');setTimeout(()=>{if(done<TOTAL)say(c.late,0)},2600)}
+  else if(hintStep===3&&rem<=0){hintStep=4;late=true;say(c.arrive,0);fx('comfort',tr('괜찮아~',"It's okay~"));setTimeout(()=>{if(done<TOTAL)say(c.late,0)},2600)}
 },250)};
 const setWho=w=>{who=w;save.who=w;persist();$('chB').textContent=`나: ${CH[who].label}`;
   [...document.querySelectorAll('#meSeg button')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===who));
@@ -867,17 +880,17 @@ function bind(o){
       o.placed=true;o.attached=true;C.inside.push(o);C.el.insertBefore(o.el,C.front);
       Object.assign(o.el.style,{left:(C.w/2+dx-o.w/2)+'px',top:(C.h-o.h-8)+'px',transform:'none',zIndex:1});o.el.classList.add('placed','pop');
       snapFx({x:C.x,y:C.y,w:40,h:60});
-      if(C.inside.length===C.cap){C.full=true;C.el.classList.add('full');setTimeout(()=>{floatTxt(C.x,C.y-C.h/2,'필통 완성!');kal(784,.12);kal(988,.1,.12)},200)}
+      if(C.inside.length===C.cap){C.full=true;C.el.classList.add('full');setTimeout(()=>{floatTxt(C.x,C.y-C.h/2,tr('필통 완성!',"Case full!"));kal(784,.12);kal(988,.1,.12)},200)}
       progress();return}
-    if(o.container&&!o.full&&inOrg(o)){nope(o);say('연필부터 필통에 다 넣어 줘~',0)}
+    if(o.container&&!o.full&&inOrg(o)){nope(o);say(tr('연필부터 필통에 다 넣어 줘~',"Fill the case with pencils first~"),0)}
     /* 짝 맞추기: 한 짝 + 한 짝 = 한 켤레 */
     else if(o.half){
       const tw=items.find(q=>q!==o&&q.half&&!q.gone&&!q.drag&&Math.hypot(q.x-o.x,q.y-o.y)<70&&q.pairKey===o.pairKey);
       if(tw){const mx=(o.x+tw.x)/2,my=(o.y+tw.y)/2;[o,tw].forEach(q=>{q.gone=true;q.el.remove()});items=items.filter(q=>!q.gone);
         const pr=mkItem(o.src,{});pr.x=mx;pr.y=my;pr.r=0;place(pr);pr.el.classList.add('pop');items.push(pr);
-        snapFx(pr);floatTxt(mx,my-30,'짝꿍!');return}
+        snapFx(pr);floatTxt(mx,my-30,tr('짝꿍!',"Pair!"));return}
       const wrong=items.find(q=>q!==o&&q.half&&!q.gone&&Math.hypot(q.x-o.x,q.y-o.y)<55);
-      if(wrong||inOrg(o)){nope(o);if(inOrg(o))say('짝꿍부터 찾아 줘~',0)}
+      if(wrong||inOrg(o)){nope(o);if(inOrg(o))say(tr('짝꿍부터 찾아 줘~',"Find the pairs first~"),0)}
     }
     else if(inOrg(o))nope(o);
     o.r=Math.round(Math.random()*16-8);o.el.style.zIndex=++z;place(o);if(!o.half&&!inOrg(o))thud();
@@ -932,18 +945,18 @@ function floatTxt(x,y,t){const s=document.createElement('div');s.className='comb
 function finish(){
   clearInterval(tick);const sec=Math.floor((Date.now()-t0)/1000),c0=CH[who],pr=c0.praise[Math.floor(Math.random()*c0.praise.length)];
   const stars=1+(mist===0?1:0)+(late?0:1);
-  setTimeout(()=>{say(stars===3?pr:late?c0.slow:pr,0,false,'proud');fx(late?'comfort':'pat',late?'수고했어':c0.praiseWord)},350);
+  setTimeout(()=>{say(stars===3?pr:late?c0.slow:pr,0,false,'proud');fx(late?'comfort':'pat',late?tr('수고했어',"Well done"):c0.praiseWord)},350);
   setTimeout(()=>{fanfare();const pts=(slots.length?slots:items);for(let i=0;i<9;i++)setTimeout(()=>{const s=pts[Math.floor(Math.random()*pts.length)];burst(s.x,s.y,30+Math.random()*40)},i*160);
     const room=LV[L].room,last=LV[L].stage===2,bk=bkey(L),prev=starsOf(save.best[bk]),ds0=decoStars(),pc0=pieceCount(room);
     save.best[bk]=Math.max(prev,stars);const gift=DECO.filter(d=>d[2]>ds0&&d[2]<=decoStars());save.open[room]=Math.max(save.open[room]||0,Math.min(LV[L].stage+1,2));persist();showTro();
     const pc1=pieceCount(room),found=pc1>pc0;if(pc1===3&&!photos()[room]&&MEM[room])pendingPhoto=room;
     $('ovWho').innerHTML=MOMO_PF('proud');
     $('ovTro').innerHTML=`<div class="bigstars">${[0,1,2].map(i=>`<i class="${i<stars?'on':''}" style="animation-delay:${.25+i*.28}s">★</i>`).join('')}</div>
-      <div class="conds"><span class="on">✓ 정리 완료</span><span class="${mist===0?'on':''}">${mist===0?'✓':'·'} 실수 없이</span><span class="${late?'':'on'}">${late?'·':'✓'} 할머니 오시기 전에</span></div>${found&&MEM[room]?`<div class="fp">${pieceSVG(room,LV[L].stage)}<b>사진 조각 발견! ${pc1}/3</b></div>`:''}`;
+      <div class="conds"><span class="on">✓ ${tr('정리 완료','All tidy')}</span><span class="${mist===0?'on':''}">${mist===0?'✓':'·'} ${tr('실수 없이','No mistakes')}</span><span class="${late?'':'on'}">${late?'·':'✓'} ${tr('할머니 오시기 전에','Before Grandma')}</span></div>${found&&MEM[room]?`<div class="fp">${pieceSVG(room,LV[L].stage)}<b>${tr('사진 조각 발견!','Photo piece found!')} ${pc1}/3</b></div>`:''}`;
     [0,1,2].forEach(i=>{if(i<stars)setTimeout(()=>kal([659,784,988][i],.12),250+i*280)});
     $('ovT').textContent=stars===3?pr:late?CH[who].slow:pr;
-    $('ovP').textContent=`${TOTAL}개 · ${fmt(sec)} · 실수 ${mist}번${last?` · ${LV[L].name} 끝!`:''}${prev>stars?` · 최고 기록 별 ${prev}개`:''}${last?` · 다음 장이 열렸다옹`:''}`;if(pendingPhoto===room)$('ovT').textContent='조각 세 개가 다 모였다옹!';
-    $('ovB').textContent=pendingPhoto===room?'사진 맞추기':last?'다른 방 고르기':'다음 단계';
+    $('ovP').textContent=EN?`${TOTAL} items · ${fmt(sec)} · ${mist} mistake${mist===1?'':'s'}${last?` · ${LV[L].name} done!`:''}${prev>stars?` · best: ${prev} stars`:''}${last?' · next chapter unlocked, meow':''}`:`${TOTAL}개 · ${fmt(sec)} · 실수 ${mist}번${last?` · ${LV[L].name} 끝!`:''}${prev>stars?` · 최고 기록 별 ${prev}개`:''}${last?` · 다음 장이 열렸다옹`:''}`;if(pendingPhoto===room)$('ovT').textContent=tr('조각 세 개가 다 모였다옹!',"All three pieces found, meow!");
+    $('ovB').textContent=pendingPhoto===room?tr('사진 맞추기',"Fix the photo"):last?tr('다른 방 고르기',"Choose a room"):tr('다음 단계',"Next stage");
     $('ov').classList.add('on')},2300);
 }
 
@@ -1141,14 +1154,14 @@ const RAIN=(n,c)=>Array.from({length:n},(_,i)=>`<path d="M${(i*53)%300+8} ${(i*3
 const SNOW=(n)=>Array.from({length:n},(_,i)=>`<circle cx="${(i*47)%280+10}" cy="${(i*29)%150+12}" r="${2+i%3}" fill="#fff"/>`).join('');
 /* 장마다 하나씩, 찢어진 사진 속 추억 (300×220) */
 const MEM={
- living:{t:'첫 만남',c:'비 오던 날, 할머니 우산 아래에서 처음 만났다.',a:`<rect width="300" height="220" fill="#dfe6f2"/>${RAIN(26)}<rect y="186" width="300" height="34" fill="#c9cfdb"/><path d="M40 84 Q150 -6 260 84 Z" fill="#f4a6b6"/><path d="M40 84 Q68 70 95 84 Q122 70 150 84 Q178 70 205 84 Q232 70 260 84" fill="#f4a6b6"/><path d="M150 84 L150 150 q0 14 -12 14" fill="none" stroke="#8a6f7a" stroke-width="5" stroke-linecap="round"/><rect x="98" y="150" width="104" height="56" rx="4" fill="#d9b48a"/><path d="M98 150 l-16 -14 h36 z M202 150 l16 -14 h-36 z" fill="#c99e70"/>${MH(106,96,.46,'panic')}`},
- catroom:{t:'첫 장난감',c:'할머니가 떠 준 털실 공. 아직도 제일 좋아.',a:`<rect width="300" height="220" fill="#fdeee6"/><rect y="180" width="300" height="40" fill="#f1dcc8"/>${GRAN(24,30,1)}<path d="M70 150 L104 120 M86 156 L112 128" stroke="#b49a86" stroke-width="4" stroke-linecap="round"/>${SP('yarn',150,150,40,40,'#ff9fb5')}<path d="M104 124 C130 140 150 150 170 160" fill="none" stroke="#ff9fb5" stroke-width="3"/>${MB(190,72,.36,'happy')}`},
- fridge:{t:'생선 반찬',c:'할머니는 생선 가시를 꼭 발라 주셨다.',a:`<rect width="300" height="220" fill="#fff4e0"/>${GRAN(20,40,1)}<rect y="168" width="300" height="52" fill="#e2bc9b"/><ellipse cx="200" cy="168" rx="56" ry="12" fill="#fff"/>${SP('fishtoy',164,150,72,30,'#9fd3e8')}${MH(150,40,.5,'happy')}`},
- shelf:{t:'무릎 위 낮잠',c:'할머니가 책을 읽으면, 나는 무릎에서 잤다.',a:`<rect width="300" height="220" fill="#efe6fb"/><rect x="60" y="120" width="180" height="90" rx="30" fill="#d6c6f4"/>${GRAN(90,26,1)}<rect x="98" y="118" width="54" height="40" rx="3" fill="#8ec5ff" transform="rotate(-12 125 138)"/>${MH(112,124,.42,'proud')}<text x="222" y="120" font-size="26" fill="#a08cad" font-family="Dongle,sans-serif">Zz</text>`},
- drawer:{t:'매주 쓰던 편지',c:'할머니는 손녀에게 매주 편지를 썼다. 나는 옆에서 지켜봤다.',a:`<rect width="300" height="220" fill="#eaf6ef"/>${GRAN(16,40,1)}<rect y="170" width="300" height="50" fill="#e2bc9b"/><rect x="120" y="128" width="84" height="56" rx="3" fill="#fffaf6" transform="rotate(-6 162 156)"/>${[0,1,2].map(i=>`<path d="M${130} ${142+i*10} h60" stroke="#c9b6f0" stroke-width="3" transform="rotate(-6 162 156)"/>`).join('')}<path d="M214 150 c0 -10 14 -10 14 0 c0 -10 14 -10 14 0 c0 12 -14 18 -14 22 c0 -4 -14 -10 -14 -22z" fill="#f4a6b6"/>${MH(196,56,.42,'base')}`},
- closet:{t:'목도리 이불',c:'추운 날엔 할머니 목도리가 내 이불이었다.',a:`<rect width="300" height="220" fill="#e8f1fb"/><rect x="196" y="20" width="84" height="100" rx="6" fill="#cdeafb" stroke="#fff" stroke-width="8"/>${SNOW(9).replace(/cx="(\d+)"/g,(m,v)=>`cx="${200+(+v%76)}"`).replace(/cy="(\d+)"/g,(m,v)=>`cy="${24+(+v%92)}"`)}${MB(60,40,.5,'proud')}<path d="M80 150 C110 166 150 166 186 150 L186 172 C150 188 110 188 80 172 Z" fill="#f4a6b6"/><path d="M96 158 v20 M116 162 v20 M136 164 v20 M156 162 v20 M176 156 v20" stroke="#fffaf6" stroke-width="5"/><rect x="168" y="168" width="20" height="44" rx="4" fill="#f4a6b6"/>`},
- office:{t:'첫눈 오던 밤',c:'첫눈 오던 밤, 할머니랑 창밖을 오래 봤다.',a:`<rect width="300" height="220" fill="#c9cfe8"/><rect x="20" y="16" width="260" height="140" rx="8" fill="#6f78a8" stroke="#fffaf6" stroke-width="10"/><rect x="146" y="16" width="8" height="140" fill="#fffaf6"/>${SNOW(16).replace(/cy="(\d+)"/g,(m,v)=>`cy="${24+(+v%124)}"`)}<rect y="160" width="300" height="60" fill="#e2bc9b"/>${GRAN(40,70,.9)}${MH(170,110,.46,'happy')}`},
- luggage:{t:'바다',c:'딱 한 번 함께 간 바다. 할머니가 제일 많이 웃던 날.',a:`<rect width="300" height="220" fill="#cdeafb"/><circle cx="246" cy="44" r="24" fill="#fff3b8"/><rect y="110" width="300" height="50" fill="#9fd3e8"/><path d="M0 116 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#fff" stroke-width="4"/><rect y="156" width="300" height="64" fill="#f6e3b8"/>${GRAN(30,52,.92,{hat:1})}<path d="M170 196 h80 l-8 20 h-64z" fill="#d9a372"/>${MH(176,118,.44,'happy')}`}};
+ living:{t:tr('첫 만남',"First Meeting"),c:tr('비 오던 날, 할머니 우산 아래에서 처음 만났다.',"We first met on a rainy day, under Grandma's umbrella."),a:`<rect width="300" height="220" fill="#dfe6f2"/>${RAIN(26)}<rect y="186" width="300" height="34" fill="#c9cfdb"/><path d="M40 84 Q150 -6 260 84 Z" fill="#f4a6b6"/><path d="M40 84 Q68 70 95 84 Q122 70 150 84 Q178 70 205 84 Q232 70 260 84" fill="#f4a6b6"/><path d="M150 84 L150 150 q0 14 -12 14" fill="none" stroke="#8a6f7a" stroke-width="5" stroke-linecap="round"/><rect x="98" y="150" width="104" height="56" rx="4" fill="#d9b48a"/><path d="M98 150 l-16 -14 h36 z M202 150 l16 -14 h-36 z" fill="#c99e70"/>${MH(106,96,.46,'panic')}`},
+ catroom:{t:tr('첫 장난감',"First Toy"),c:tr('할머니가 떠 준 털실 공. 아직도 제일 좋아.',"The yarn ball Grandma knitted. Still my favorite."),a:`<rect width="300" height="220" fill="#fdeee6"/><rect y="180" width="300" height="40" fill="#f1dcc8"/>${GRAN(24,30,1)}<path d="M70 150 L104 120 M86 156 L112 128" stroke="#b49a86" stroke-width="4" stroke-linecap="round"/>${SP('yarn',150,150,40,40,'#ff9fb5')}<path d="M104 124 C130 140 150 150 170 160" fill="none" stroke="#ff9fb5" stroke-width="3"/>${MB(190,72,.36,'happy')}`},
+ fridge:{t:tr('생선 반찬',"Fish for Dinner"),c:tr('할머니는 생선 가시를 꼭 발라 주셨다.',"Grandma always picked the bones out of my fish."),a:`<rect width="300" height="220" fill="#fff4e0"/>${GRAN(20,40,1)}<rect y="168" width="300" height="52" fill="#e2bc9b"/><ellipse cx="200" cy="168" rx="56" ry="12" fill="#fff"/>${SP('fishtoy',164,150,72,30,'#9fd3e8')}${MH(150,40,.5,'happy')}`},
+ shelf:{t:tr('무릎 위 낮잠',"Lap Naps"),c:tr('할머니가 책을 읽으면, 나는 무릎에서 잤다.',"When Grandma read, I napped on her lap."),a:`<rect width="300" height="220" fill="#efe6fb"/><rect x="60" y="120" width="180" height="90" rx="30" fill="#d6c6f4"/>${GRAN(90,26,1)}<rect x="98" y="118" width="54" height="40" rx="3" fill="#8ec5ff" transform="rotate(-12 125 138)"/>${MH(112,124,.42,'proud')}<text x="222" y="120" font-size="26" fill="#a08cad" font-family="Dongle,sans-serif">Zz</text>`},
+ drawer:{t:tr('매주 쓰던 편지',"Weekly Letters"),c:tr('할머니는 손녀에게 매주 편지를 썼다. 나는 옆에서 지켜봤다.',"Every week Grandma wrote to her granddaughter. I watched beside her."),a:`<rect width="300" height="220" fill="#eaf6ef"/>${GRAN(16,40,1)}<rect y="170" width="300" height="50" fill="#e2bc9b"/><rect x="120" y="128" width="84" height="56" rx="3" fill="#fffaf6" transform="rotate(-6 162 156)"/>${[0,1,2].map(i=>`<path d="M${130} ${142+i*10} h60" stroke="#c9b6f0" stroke-width="3" transform="rotate(-6 162 156)"/>`).join('')}<path d="M214 150 c0 -10 14 -10 14 0 c0 -10 14 -10 14 0 c0 12 -14 18 -14 22 c0 -4 -14 -10 -14 -22z" fill="#f4a6b6"/>${MH(196,56,.42,'base')}`},
+ closet:{t:tr('목도리 이불',"Scarf Blanket"),c:tr('추운 날엔 할머니 목도리가 내 이불이었다.',"On cold days, Grandma's scarf was my blanket."),a:`<rect width="300" height="220" fill="#e8f1fb"/><rect x="196" y="20" width="84" height="100" rx="6" fill="#cdeafb" stroke="#fff" stroke-width="8"/>${SNOW(9).replace(/cx="(\d+)"/g,(m,v)=>`cx="${200+(+v%76)}"`).replace(/cy="(\d+)"/g,(m,v)=>`cy="${24+(+v%92)}"`)}${MB(60,40,.5,'proud')}<path d="M80 150 C110 166 150 166 186 150 L186 172 C150 188 110 188 80 172 Z" fill="#f4a6b6"/><path d="M96 158 v20 M116 162 v20 M136 164 v20 M156 162 v20 M176 156 v20" stroke="#fffaf6" stroke-width="5"/><rect x="168" y="168" width="20" height="44" rx="4" fill="#f4a6b6"/>`},
+ office:{t:tr('첫눈 오던 밤',"First Snow"),c:tr('첫눈 오던 밤, 할머니랑 창밖을 오래 봤다.',"On the night of the first snow, we watched it fall for a long time."),a:`<rect width="300" height="220" fill="#c9cfe8"/><rect x="20" y="16" width="260" height="140" rx="8" fill="#6f78a8" stroke="#fffaf6" stroke-width="10"/><rect x="146" y="16" width="8" height="140" fill="#fffaf6"/>${SNOW(16).replace(/cy="(\d+)"/g,(m,v)=>`cy="${24+(+v%124)}"`)}<rect y="160" width="300" height="60" fill="#e2bc9b"/>${GRAN(40,70,.9)}${MH(170,110,.46,'happy')}`},
+ luggage:{t:tr('바다',"The Sea"),c:tr('딱 한 번 함께 간 바다. 할머니가 제일 많이 웃던 날.',"The one time we went to the sea. Grandma laughed the most that day."),a:`<rect width="300" height="220" fill="#cdeafb"/><circle cx="246" cy="44" r="24" fill="#fff3b8"/><rect y="110" width="300" height="50" fill="#9fd3e8"/><path d="M0 116 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#fff" stroke-width="4"/><rect y="156" width="300" height="64" fill="#f6e3b8"/>${GRAN(30,52,.92,{hat:1})}<path d="M170 196 h80 l-8 20 h-64z" fill="#d9a372"/>${MH(176,118,.44,'happy')}`}};
 const MEM_ORDER=['living','catroom','fridge','shelf','drawer','closet','office','luggage'];
 /* 찢어진 조각: 지그재그로 세 조각 */
 const ZZ=(x0,up)=>{const p=[];for(let y=0;y<=220;y+=22)p.push(`${x0+((y/22)%2?8:-8)},${y}`);return up?p.reverse():p};
@@ -1171,7 +1184,7 @@ const VIG=`<rect width="300" height="220" fill="url(#vig)" pointer-events="none"
 const RL=(n,seed,len,w,col,op)=>Array.from({length:n},(_,i)=>`<path d="M${(i*seed)%340-20} ${(i*53+seed)%280-40} l-${len*.35} ${len}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`).join('');
 const BOKEH=(n,blur,op)=>Array.from({length:n},(_,i)=>`<circle cx="${(i*67+20)%300}" cy="${(i*41+30)%200}" r="${4+(i*7)%9}" fill="#fff" opacity="${op}" filter="url(#${blur})" class="mv-bok" style="animation-delay:${-(i*.7)}s"/>`).join('');
 const STORY=[
- {dur:8,t:'비 오던 그날,',t2:'할머니가 나를 데려왔다.',art:`<svg viewBox="0 0 300 220">${DEFS}<g class="mv-cam mv-cam1">
+ {dur:8,t:tr('비 오던 그날,',"That rainy day,"),t2:tr('할머니가 나를 데려왔다.',"Grandma took me home."),art:`<svg viewBox="0 0 300 220">${DEFS}<g class="mv-cam mv-cam1">
   <rect x="-20" y="-20" width="340" height="260" fill="url(#sky)"/>
   ${A('mv-far',`<g filter="url(#b3)" opacity=".75"><rect x="-10" y="40" width="70" height="120" fill="#7c8190"/><rect x="66" y="18" width="54" height="142" fill="#858a99"/><rect x="190" y="30" width="80" height="130" fill="#7a7f8e"/><rect x="272" y="56" width="50" height="104" fill="#868b99"/>${[[10,60],[30,90],[80,40],[96,80],[206,52],[236,84],[214,110]].map(([x,y],i)=>`<rect x="${x}" y="${y}" width="10" height="12" fill="${i%3?'#a7abb7':'#e9dcb8'}"/>`).join('')}</g>
    <rect x="248" y="70" width="5" height="96" fill="#5f6370" filter="url(#b1)"/><circle cx="250" cy="70" r="30" fill="url(#cool)"/><circle cx="250" cy="70" r="5" fill="#fbf6e2"/>`)}
@@ -1187,7 +1200,7 @@ const STORY=[
   ${A('mv-rain mv-rnear',RL(9,97,40,6,'#f4f5f8',.55).replace(/<path /g,'<path filter="url(#b3)" '))}
   ${A('mv-fg',`<g filter="url(#b6)" fill="#4f5a52"><path d="M-30 240 Q0 170 30 200 Q50 150 70 210 L70 240Z"/><path d="M250 240 Q270 160 300 190 Q320 170 330 240Z"/></g>`)}
   </g>${VIG}</svg>`},
- {dur:6.5,t:'그 뒤로 할머니 무릎은',t2:'늘 내 자리였다.',art:`<svg viewBox="0 0 300 220">${DEFS}<g class="mv-cam mv-pan">
+ {dur:6.5,t:tr('그 뒤로 할머니 무릎은',"From then on, Grandma's lap"),t2:tr('늘 내 자리였다.',"was always my spot."),art:`<svg viewBox="0 0 300 220">${DEFS}<g class="mv-cam mv-pan">
   <rect x="-20" y="-20" width="340" height="260" fill="#efe3f6"/>
   ${A('mv-far',`<g filter="url(#b3)"><rect x="196" y="16" width="90" height="100" rx="6" fill="#fff7e6"/><rect x="238" y="16" width="6" height="100" fill="#e7d9ee"/><rect x="20" y="30" width="60" height="90" rx="6" fill="#e6d6f0"/></g>`)}
   ${A('mv-rays',`<polygon points="196,20 286,20 200,220 60,220" fill="url(#beam)"/>`)}
@@ -1197,7 +1210,7 @@ const STORY=[
   ${BOKEH(6,'b3',.35)}
   ${A('mv-fg',`<g filter="url(#b6)"><ellipse cx="10" cy="220" rx="60" ry="40" fill="#c4b0ee"/><ellipse cx="300" cy="10" rx="50" ry="30" fill="#f3c7c0" opacity=".7"/></g>`)}
   </g>${VIG}</svg>`},
- {dur:6.5,t:'어느 날 할머니가 병원에 가셨다.',t2:'집이 너무 조용하다.',art:`<svg viewBox="0 0 300 220">${DEFS}<g class="mv-cam mv-pull">
+ {dur:6.5,t:tr('어느 날 할머니가 병원에 가셨다.',"One day, Grandma went to the hospital."),t2:tr('집이 너무 조용하다.',"The house is so quiet."),art:`<svg viewBox="0 0 300 220">${DEFS}<g class="mv-cam mv-pull">
   <rect x="-20" y="-20" width="340" height="260" fill="#e6e0ea"/><rect x="-20" y="168" width="340" height="70" fill="#d8ccc4"/>
   <g filter="url(#b1)"><rect x="20" y="20" width="70" height="90" rx="4" fill="#f7f3ea"/><rect x="53" y="20" width="4" height="90" fill="#e0d8e4"/></g>
   <polygon points="20,20 90,20 230,220 110,220" fill="url(#beam)" opacity=".7"/>
@@ -1208,7 +1221,7 @@ const STORY=[
   ${A('mv-walkin',MB(214,96,.3,'base'))}
   ${A('mv-dim',`<rect x="-20" y="-20" width="340" height="260" fill="#3a3050"/>`)}
   </g>${VIG}</svg>`},
- {dur:6,t:'할머니 냄새를 찾다가…',t2:'사진첩을 떨어뜨렸다.',art:`<svg viewBox="0 0 300 220">${DEFS}<g class="mv-cam mv-shake">
+ {dur:6,t:tr('할머니 냄새를 찾다가…',"Looking for Grandma's scent…"),t2:tr('사진첩을 떨어뜨렸다.',"I knocked the photo album down."),art:`<svg viewBox="0 0 300 220">${DEFS}<g class="mv-cam mv-shake">
   <rect x="-20" y="-20" width="340" height="260" fill="#fbe7ec"/>
   ${A('mv-far',`<g filter="url(#b3)"><rect x="180" y="20" width="110" height="160" rx="6" fill="#e9c9d6"/><rect x="186" y="60" width="98" height="6" fill="#d9a9bb"/><rect x="186" y="110" width="98" height="6" fill="#d9a9bb"/></g>`)}
   <rect x="20" y="40" width="120" height="10" rx="4" fill="#d9a372"/><rect x="30" y="20" width="16" height="22" fill="#8ec5ff"/><rect x="50" y="16" width="14" height="26" fill="#ffd27a"/>
@@ -1217,7 +1230,7 @@ const STORY=[
   ${[[170,40,-20,1],[220,90,15,1],[150,140,40,1],[240,30,-35,1],[200,160,-10,1],[110,170,25,1],[260,150,30,2.1],[30,20,-30,1.8]].map(([x,y,r,sc],i)=>A('mv-fly',`<g transform="translate(${x} ${y}) rotate(${r}) scale(${sc})" ${sc>1?'filter="url(#b3)"':''}><rect width="34" height="28" fill="#fffaf6"/><rect x="4" y="4" width="26" height="18" fill="#f6c9d0"/></g>`,`--fx:${120-x}px;--fy:${92-y}px;animation-delay:${1+i*.07}s`)).join('')}
   ${A('mv-jump',MH(24,96,.62,'panic'))}
   </g>${VIG}</svg>`},
- {dur:5.5,t:'따르릉 —',t2:'"할머니, 다음 주에 퇴원하셔!"',art:`<svg viewBox="0 0 300 220">${DEFS}<g class="mv-cam mv-push2">
+ {dur:5.5,t:tr('따르릉 —',"Ring ring —"),t2:tr('"할머니, 다음 주에 퇴원하셔!"',"\"Grandma comes home next week!\""),art:`<svg viewBox="0 0 300 220">${DEFS}<g class="mv-cam mv-push2">
   <rect x="-20" y="-20" width="340" height="260" fill="#ebe2f7"/>
   <g filter="url(#b6)" opacity=".8"><rect x="180" y="10" width="120" height="120" rx="10" fill="#fff7e6"/><rect x="-10" y="150" width="320" height="90" fill="#d9cdea"/><circle cx="60" cy="40" r="30" fill="#f6c9d0"/></g>
   <ellipse cx="96" cy="186" rx="64" ry="9" fill="#6b4a8a" opacity=".2" filter="url(#b3)"/>
@@ -1225,7 +1238,7 @@ const STORY=[
   ${A('mv-waves',`<path d="M34 96 l-14 -10 M30 120 h-18 M156 96 l14 -10 M160 120 h18" stroke="#e2788f" stroke-width="4" stroke-linecap="round"/>`)}
   ${A('mv-perk',MH(160,40,.62,'happy'))}
   </g>${VIG}</svg>`},
- {dur:0,t:'할머니가 오시기 전에,',t2:'집을 치우고 사진을 다시 붙이자!',art:`<svg viewBox="0 0 300 220">${DEFS}<g class="mv-cam mv-pull2">
+ {dur:0,t:tr('할머니가 오시기 전에,',"Before Grandma comes home,"),t2:tr('집을 치우고 사진을 다시 붙이자!',"I'll tidy up and fix the photos!"),art:`<svg viewBox="0 0 300 220">${DEFS}<g class="mv-cam mv-pull2">
   <rect x="-20" y="-20" width="340" height="260" fill="#fbe3ea"/>
   ${A('mv-glowp',`<circle cx="150" cy="110" r="120" fill="url(#warm)"/>`)}
   ${BOKEH(9,'b3',.55)}
@@ -1234,16 +1247,16 @@ const STORY=[
   ${BOKEH(4,'b6',.6).replace(/r="(\d+)"/g,(m,v)=>`r="${+v+10}"`)}
   </g>${VIG}</svg>`}];
 const ENDING=[
- {dur:5,t:'할머니가 돌아오셨다.',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fdeef0"/><rect y="186" width="300" height="34" fill="#f1dcc8"/><rect x="20" y="24" width="100" height="164" rx="6" fill="#fff3b8"/>${GRAN(40,30,.9)}${GRAN(150,20,.95,{coat:'#b8d8f2',hair:'#8a6a5a',young:1})}${MB(240,110,.26,'happy')}</svg>`},
- {dur:6,t:'다시 붙인 사진첩을',t2:'한 장 한 장 넘기시던 할머니가…',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fff4e0"/>${GRAN(90,20,1)}<rect x="70" y="120" width="160" height="80" rx="6" fill="#c98f5f"/><rect x="78" y="126" width="70" height="68" fill="#fffaf6"/><rect x="152" y="126" width="70" height="68" fill="#fffaf6"/><g transform="translate(84 134) scale(.19)">${MEM.living.a}</g><g transform="translate(158 134) scale(.19)">${MEM.luggage.a}</g></svg>`},
- {dur:6,t:'"우리 모모,',t2:'혼자서 집 지켰구나."',art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fdeaf0"/>${GRAN(70,30,1.1)}${MH(112,112,.5,'proud')}${[[60,40],[230,60],[250,140],[40,150]].map(([x,y])=>`<path d="M${x} ${y} c0 -9 12 -9 12 0 c0 -9 12 -9 12 0 c0 10 -12 15 -12 19 c0 -4 -12 -9 -12 -19z" fill="#f4a6b6"/>`).join('')}</svg>`},
- {dur:0,t:'다시, 할머니 무릎은',t2:'내 자리.',art:`<svg viewBox="0 0 300 220">${MEM.shelf.a}<text x="150" y="30" text-anchor="middle" font-size="30" fill="#e2788f" font-family="Dongle,sans-serif">끝 · 고마워요</text></svg>`}];
+ {dur:5,t:tr('할머니가 돌아오셨다.',"Grandma came home."),art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fdeef0"/><rect y="186" width="300" height="34" fill="#f1dcc8"/><rect x="20" y="24" width="100" height="164" rx="6" fill="#fff3b8"/>${GRAN(40,30,.9)}${GRAN(150,20,.95,{coat:'#b8d8f2',hair:'#8a6a5a',young:1})}${MB(240,110,.26,'happy')}</svg>`},
+ {dur:6,t:tr('다시 붙인 사진첩을',"Turning the pages"),t2:tr('한 장 한 장 넘기시던 할머니가…',"of the mended album, Grandma…"),art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fff4e0"/>${GRAN(90,20,1)}<rect x="70" y="120" width="160" height="80" rx="6" fill="#c98f5f"/><rect x="78" y="126" width="70" height="68" fill="#fffaf6"/><rect x="152" y="126" width="70" height="68" fill="#fffaf6"/><g transform="translate(84 134) scale(.19)">${MEM.living.a}</g><g transform="translate(158 134) scale(.19)">${MEM.luggage.a}</g></svg>`},
+ {dur:6,t:tr('"우리 모모,',"\"My Momo,"),t2:tr('혼자서 집 지켰구나."',"you kept the house safe all by yourself.\""),art:`<svg viewBox="0 0 300 220"><rect width="300" height="220" fill="#fdeaf0"/>${GRAN(70,30,1.1)}${MH(112,112,.5,'proud')}${[[60,40],[230,60],[250,140],[40,150]].map(([x,y])=>`<path d="M${x} ${y} c0 -9 12 -9 12 0 c0 -9 12 -9 12 0 c0 10 -12 15 -12 19 c0 -4 -12 -9 -12 -19z" fill="#f4a6b6"/>`).join('')}</svg>`},
+ {dur:0,t:tr('다시, 할머니 무릎은',"Once again, Grandma's lap"),t2:tr('내 자리.',"is my spot."),art:`<svg viewBox="0 0 300 220">${MEM.shelf.a}<text x="150" y="30" text-anchor="middle" font-size="30" fill="#e2788f" font-family="Dongle,sans-serif">${tr('끝 · 고마워요',"The End · Thank you")}</text></svg>`}];
 let storyI=0,storyDone=null,storyList=STORY;
 let storyTm=[];
 function showStory(i){storyI=i;storyTm.forEach(clearTimeout);storyTm=[];const p=storyList[i],sv=$('storyArt'),last=i===storyList.length-1;
   sv.classList.remove('in');void sv.offsetWidth;sv.innerHTML=p.art;sv.classList.add('in');
   const T=$('storyT');T.innerHTML=`<span class="l1">${p.t}</span>${p.t2?`<span class="l2">${p.t2}</span>`:''}`;
-  $('storyNext').textContent=last?(storyList===STORY?'정리 시작!':'처음으로'):'다음';$('storyNext').classList.toggle('pulse',last);
+  $('storyNext').textContent=last?(storyList===STORY?tr('정리 시작!',"Start tidying!"):tr('처음으로',"Back to start")):tr('다음',"Next");$('storyNext').classList.toggle('pulse',last);
   if(storyList===STORY&&i===0){for(let k=0;k<5;k++)noise(1.6,'lowpass',900,.025,k*1.5)}
   kal([523,587,659,698,784,880][i]||659,.1,.4);if(storyList===STORY&&i===3)storyTm.push(setTimeout(()=>{thud();meow(1)},1100));if(storyList===STORY&&i===4)[0,.35,.7,1.05].forEach(t=>kal(1318,.05,t));
   if(p.dur&&!last)storyTm.push(setTimeout(()=>{if($('story').classList.contains('on')&&storyI===i)showStory(i+1)},p.dur*1000))}
@@ -1268,7 +1281,7 @@ function posScrap(){if(!scrapEl)return;const[a,b,c,e]=G.area;scrapEl.style.left=
 /* 맞추기 화면 */
 let pzRoom=null,pzDone=0;
 function openPuzzle(room){pzRoom=room;pzDone=0;const o=$('photo');o.classList.add('on');o.classList.remove('album','done');
-  $('phT').textContent=`사진 조각 맞추기 · ${MEM[room].t}`;$('phCap').textContent='찢어진 조각을 제자리에 맞춰 줘';$('phB').style.visibility='hidden';
+  $('phT').textContent=`${tr('사진 조각 맞추기','Fix the photo')} · ${MEM[room].t}`;$('phCap').textContent=tr('찢어진 조각을 제자리에 맞춰 줘',"Drag the torn pieces back into place");$('phB').style.visibility='hidden';
   const f=$('pFrm');f.innerHTML='<div class="pin" id="pIn"></div>';const pin=$('pIn'),W=pin.clientWidth;
   [2,0,1].forEach((k,j)=>{const d=document.createElement('div');d.className='ppc';d.innerHTML=pieceSVG(room,k);
     const p={k,dx:(j-1)*W*.3+(Math.random()-.5)*16,dy:W*.8+j*14,r:Math.round(Math.random()*30-15),ok:false,el:d};
@@ -1281,16 +1294,16 @@ function openPuzzle(room){pzRoom=room;pzDone=0;const o=$('photo');o.classList.ad
       addEventListener('pointermove',mv);addEventListener('pointerup',up)})})}
 let pzZ=5;
 function photoDone(){const o=$('photo');setTimeout(()=>{o.classList.add('done');$('phT').textContent=MEM[pzRoom].t;$('phCap').textContent=MEM[pzRoom].c;
-  $('phB').textContent='사진첩에 붙이기';$('phB').style.visibility='visible';fanfare();meow(1)},350)}
+  $('phB').textContent=tr('사진첩에 붙이기',"Put it in the album");$('phB').style.visibility='visible';fanfare();meow(1)},350)}
 $('phB').addEventListener('click',()=>{const o=$('photo');
   if(o.classList.contains('album')){o.classList.remove('on');openHome();return}
   photos()[pzRoom]=1;persist();o.classList.remove('on');pendingPhoto=null;
   if(photoN()===MEM_ORDER.length&&!save.ended){$('home').classList.remove('on');playStory(()=>openHome(),ENDING)}else openHome()});
 /* 사진첩 */
-function openAlbum(){const o=$('photo');o.classList.add('on','album');o.classList.remove('done');$('phT').textContent=`할머니 사진첩 · ${photoN()} / ${MEM_ORDER.length}`;
+function openAlbum(){const o=$('photo');o.classList.add('on','album');o.classList.remove('done');$('phT').textContent=`${tr('할머니 사진첩',"Grandma's Album")} · ${photoN()} / ${MEM_ORDER.length}`;
   $('pFrm').innerHTML=`<div class="agrid">${MEM_ORDER.map((r,i)=>{const has=photos()[r],n=pieceCount(r);
-    return`<button class="pol${has?'':' empty'}" data-r="${r}" ${has?'':'disabled'}>${has?photoSVG(r):`<span class="q">${n}/3</span>`}<span class="cap">${i+1}장 · ${has?MEM[r].t:ROOM[r].name}</span></button>`}).join('')}</div>`;
-  $('phCap').textContent=photoN()?'사진을 누르면 크게 볼 수 있어요':'방을 치우면 찢어진 사진 조각이 나와요';$('phB').textContent='닫기';$('phB').style.visibility='visible'}
+    return`<button class="pol${has?'':' empty'}" data-r="${r}" ${has?'':'disabled'}>${has?photoSVG(r):`<span class="q">${n}/3</span>`}<span class="cap">${tr(`${i+1}장`,`Ch.${i+1}`)} · ${has?MEM[r].t:ROOM[r].name}</span></button>`}).join('')}</div>`;
+  $('phCap').textContent=photoN()?tr('사진을 누르면 크게 볼 수 있어요',"Tap a photo to see it bigger"):tr('방을 치우면 찢어진 사진 조각이 나와요',"Tidy the rooms to find torn photo pieces");$('phB').textContent=tr('닫기',"Close");$('phB').style.visibility='visible'}
 $('pFrm').addEventListener('click',e=>{const b=e.target.closest('.pol');if(!b||b.disabled)return;const r=b.dataset.r;
   $('pFrm').innerHTML=`<div class="pin big">${photoSVG(r)}</div>`;$('phT').textContent=MEM[r].t;$('phCap').textContent=MEM[r].c;kal(659,.1)});
 $('albumB').addEventListener('click',()=>{$('home').classList.remove('on');openAlbum()});
