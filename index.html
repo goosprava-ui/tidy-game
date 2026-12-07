@@ -348,6 +348,10 @@ body{background:radial-gradient(circle at 12% 18%,#ffffffa0 0 70px,transparent 7
  .hud{flex:none}.tool{font-size:15px;min-height:30px;padding:4px 10px}
  .story .sc{width:min(560px,100cqw,calc((100cqh - 112px) * 1.36))}.story p{margin:6px 4px 8px;min-height:0}.story .btns button{font-size:24px;padding:6px 18px}
 }
+.tut{position:absolute;left:0;top:0;width:64px;height:80px;z-index:9000;pointer-events:none;animation:tutmv 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 8px #6b4a8a55)}
+.tut svg{width:100%;height:100%}.tut.away{opacity:0;transition:opacity .2s}
+@keyframes tutmv{0%{transform:translate(calc(var(--x0) - 18px),calc(var(--y0) + 6px)) scale(1);opacity:0}12%{opacity:1;transform:translate(calc(var(--x0) - 18px),calc(var(--y0) + 6px)) scale(1)}24%{transform:translate(calc(var(--x0) - 18px),calc(var(--y0) + 6px)) scale(.86)}70%{transform:translate(calc(var(--x1) - 18px),calc(var(--y1) + 6px)) scale(.86);opacity:1}82%{transform:translate(calc(var(--x1) - 18px),calc(var(--y1) + 6px)) scale(1);opacity:1}100%{transform:translate(calc(var(--x1) - 18px),calc(var(--y1) + 6px)) scale(1);opacity:0}}
+.item.tutglow{animation:tutglow 1.2s ease-in-out infinite}@keyframes tutglow{50%{filter:drop-shadow(0 0 10px #ffd36b) drop-shadow(0 0 3px #fff)}}
 </style>
 </head>
 <body>
@@ -768,7 +772,7 @@ $('mvB').addEventListener('click',e=>{moving=!moving;e.currentTarget.textContent
   if(!moving)items.forEach(o=>{if(!o.placed&&!o.drag){o.ox=o.oy=o.or=0;place(o)}})});
 $('silB').addEventListener('click',e=>{const on=box.classList.toggle('pat');e.currentTarget.textContent=on?'자리: 무늬':'자리: 실루엣'});
 $('monoB').addEventListener('click',e=>{const on=box.classList.toggle('mono');e.currentTarget.textContent=on?'물건: 회색→색':'물건: 컬러'});
-$('ovB').addEventListener('click',()=>{$('ov').classList.remove('on');if(pendingPhoto){openPuzzle(pendingPhoto);return}const nx=idxOf(LV[L].room,LV[L].stage+1);if(nx>=0)load(nx);else openHome()});
+$('ovB').addEventListener('click',()=>{$('ov').classList.remove('on');if(!save.story2){playStory(()=>$('ovB').click());return}if(pendingPhoto){openPuzzle(pendingPhoto);return}const nx=idxOf(LV[L].room,LV[L].stage+1);if(nx>=0)load(nx);else openHome()});
 
 function mkItem(s,ex){
   const [ax,ay,aw,ah]=G.area,sp=curMove().speed,el=document.createElement('div');el.className='item';
@@ -816,7 +820,7 @@ function load(i){
   limit=lv.pack?(mode==='hard'?30+TOTAL*9:45+TOTAL*12):(mode==='hard'?20+TOTAL*6:30+TOTAL*8)+(lv.mech==='rule'||lv.mech==='pair'||lv.mech==='nest'?TOTAL*2:0);
   late=false;hintStep=0;
   $('time').textContent=`${CH[who].clock} ${fmt(limit)}`;showTro();
-  const intro=lv.pile&&lv.mech==='ghost'?(lv.stage===0?tr('와르르 쌓였다옹! 맨 위에 있는 것부터 치우자',"What a pile, meow! Start from the top"):tr('더 많이 쌓였다옹… 위에서부터 하나씩!',"An even bigger pile… one at a time from the top!")):lv.pack?tr('짐을 가방에 빈틈없이 넣어 줘~ 톡 누르면 빙글 돌아가!',"Pack everything with no gaps~ tap an item to rotate it!"):lv.mech==='rule'?(lv.ruleSay||tr('이번엔 그림자가 없어! 이름표 보고 넣어 줘~',"No shadows this time! Follow the labels~")):lv.mech==='pair'?tr('신발이 한 짝씩 흩어졌네~ 짝꿍끼리 먼저 붙여 줘!',"The shoes got split up~ match each pair first!"):lv.mech==='nest'?tr('연필은 필통에 먼저 담고, 필통을 서랍에 넣어 줘~',"Pencils go in the case first, then the case goes in the drawer~"):CH[who].start;
+  const intro=lv.pile&&lv.mech==='ghost'?(lv.stage===0&&!save.story2?tr('할머니 오시기 전에 거실부터 치우자옹! 맨 위 물건부터 제자리로~',"Grandma's coming home! Tidy up the living room, meow — top of the pile first~"):lv.stage===0?tr('와르르 쌓였다옹! 맨 위에 있는 것부터 치우자',"What a pile, meow! Start from the top"):tr('더 많이 쌓였다옹… 위에서부터 하나씩!',"An even bigger pile… one at a time from the top!")):lv.pack?tr('짐을 가방에 빈틈없이 넣어 줘~ 톡 누르면 빙글 돌아가!',"Pack everything with no gaps~ tap an item to rotate it!"):lv.mech==='rule'?(lv.ruleSay||tr('이번엔 그림자가 없어! 이름표 보고 넣어 줘~',"No shadows this time! Follow the labels~")):lv.mech==='pair'?tr('신발이 한 짝씩 흩어졌네~ 짝꿍끼리 먼저 붙여 줘!',"The shoes got split up~ match each pair first!"):lv.mech==='nest'?tr('연필은 필통에 먼저 담고, 필통을 서랍에 넣어 줘~',"Pencils go in the case first, then the case goes in the drawer~"):CH[who].start;
   setTimeout(()=>say(intro,0,false,'happy'),400);
 }
 /* 남은 시간이 줄수록 캐릭터 알림이 잦아지고 커짐 (50% → 75% → 10초 전 → 도착) */
@@ -956,7 +960,7 @@ function finish(){
     [0,1,2].forEach(i=>{if(i<stars)setTimeout(()=>kal([659,784,988][i],.12),250+i*280)});
     $('ovT').textContent=stars===3?pr:late?CH[who].slow:pr;
     $('ovP').textContent=EN?`${TOTAL} items · ${fmt(sec)} · ${mist} mistake${mist===1?'':'s'}${last?` · ${LV[L].name} done!`:''}${prev>stars?` · best: ${prev} stars`:''}${last?' · next chapter unlocked, meow':''}`:`${TOTAL}개 · ${fmt(sec)} · 실수 ${mist}번${last?` · ${LV[L].name} 끝!`:''}${prev>stars?` · 최고 기록 별 ${prev}개`:''}${last?` · 다음 장이 열렸다옹`:''}`;if(pendingPhoto===room)$('ovT').textContent=tr('조각 세 개가 다 모였다옹!',"All three pieces found, meow!");
-    $('ovB').textContent=pendingPhoto===room?tr('사진 맞추기',"Fix the photo"):last?tr('다른 방 고르기',"Choose a room"):tr('다음 단계',"Next stage");
+    $('ovB').textContent=!save.story2?tr('이 사진은…?','This photo…?'):pendingPhoto===room?tr('사진 맞추기',"Fix the photo"):last?tr('다른 방 고르기',"Choose a room"):tr('다음 단계',"Next stage");
     $('ov').classList.add('on')},2300);
 }
 
@@ -1307,7 +1311,24 @@ function openAlbum(){const o=$('photo');o.classList.add('on','album');o.classLis
 $('pFrm').addEventListener('click',e=>{const b=e.target.closest('.pol');if(!b||b.disabled)return;const r=b.dataset.r;
   $('pFrm').innerHTML=`<div class="pin big">${photoSVG(r)}</div>`;$('phT').textContent=MEM[r].t;$('phCap').textContent=MEM[r].c;kal(659,.1)});
 $('albumB').addEventListener('click',()=>{$('home').classList.remove('on');openAlbum()});
-load(idxOf('living',0));if(save.story2)openHome();else playStory(()=>{});requestAnimationFrame(frame);
+
+/* ---------- 첫 실행: 오프닝 없이 바로 정리 + 손가락 시범 ---------- */
+const TUTHAND=`<svg viewBox="0 0 80 100"><path d="M30 8c0-5 9-5 9 0v34c2-4 10-4 11 1 2-4 10-4 11 2 3-3 10-2 10 4v22c0 16-10 26-24 26H40c-10 0-16-6-21-14L7 58c-3-5 3-10 8-6l15 13V8z" fill="#fffaf6" stroke="#5b4652" stroke-width="5" stroke-linejoin="round"/></svg>`;
+let tutEl=null,tutTm=null;
+function tutTarget(){const fr=items.filter(o=>!o.placed&&!o.el.classList.contains('under'));
+  for(const o of fr.sort((a,b)=>(+b.el.style.zIndex)-(+a.el.style.zIndex))){const sl=slots.find(t=>!t.filled&&t.key===o.key);if(sl)return[o,sl]}return null}
+function tutShow(){tutHide(false);const t=tutTarget();if(!t)return;const[o,sl]=t;
+  tutEl=document.createElement('div');tutEl.className='tut';tutEl.innerHTML=TUTHAND;
+  tutEl.style.cssText=`--x0:${o.x}px;--y0:${o.y}px;--x1:${sl.x}px;--y1:${sl.y}px`;stage.appendChild(tutEl);
+  o.el.classList.add('tutglow');tutEl._o=o}
+function tutHide(done){if(tutEl){tutEl._o&&tutEl._o.el.classList.remove('tutglow');tutEl.remove();tutEl=null}
+  if(done){clearInterval(tutTm);tutTm=null;save.tutDone=1;persist()}}
+function startTutorial(){if(save.tutDone)return;
+  setTimeout(()=>{if(LV[L].room!=='living'||LV[L].stage!==0)return;tutShow();
+    tutTm=setInterval(()=>{if(items.some(o=>o.placed)){tutHide(true);return}
+      if(!tutEl||!tutEl._o||tutEl._o.placed||tutEl._o.el.classList.contains('under'))tutShow()},400)},1600);
+  stage.addEventListener('pointerdown',()=>{if(tutEl)tutEl.classList.add('away')},{passive:true})}
+load(idxOf('living',0));if(save.story2||save.tutDone)openHome();else startTutorial();requestAnimationFrame(frame);
 }
 </script>
 <script>try{if("serviceWorker" in navigator){if(window.Capacitor){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)))}else if(location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{})}}catch(e){}</script>

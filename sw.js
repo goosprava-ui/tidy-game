@@ -1,6 +1,6 @@
 /* 오프라인에서도 열리도록 게임 파일을 기기에 저장.
    게임 화면(index.html)은 항상 새 버전을 먼저 받아 오고, 인터넷이 없을 때만 저장본을 씀 */
-const CACHE='tidy-v21';
+const CACHE='tidy-v22';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{
