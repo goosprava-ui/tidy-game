@@ -358,6 +358,25 @@ body{background:radial-gradient(circle at 12% 18%,#ffffffa0 0 70px,transparent 7
 @media (max-height:560px) and (min-aspect-ratio:4/3){.tool.ic{width:32px;height:32px;min-height:32px}.tool.ic svg{width:17px;height:17px}}
 .top .tbtn{margin-left:auto;display:flex;gap:6px;flex:none}
 .top{display:flex;align-items:center;gap:8px;min-width:0}.top #lvName{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header h1{flex:none}
+/* 콤보·피버·아이템 */
+.combo.big{color:#ffd36b;text-shadow:0 0 12px #ff9fb5,0 2px 0 #e2788f,0 0 2px #fff;font-weight:700}
+.fev{position:relative;width:74px;height:14px;border-radius:8px;background:#ffffffb0;overflow:hidden;flex:none;box-shadow:inset 0 0 0 1.5px #f3c7d0}
+.fev i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#ffb3c6,#ffd36b);transition:width .25s}
+.fev b{position:absolute;inset:0;font:700 11px/14px var(--fb);color:#b06a80;text-align:center;letter-spacing:.06em}
+.fev.on i{background:linear-gradient(90deg,#ff8fb0,#ffd36b,#a9e3ff,#c9b6f0);background-size:300% 100%;animation:rainbow 1s linear infinite;transition:none}
+@keyframes rainbow{to{background-position:300% 0}}
+.box.fever{box-shadow:0 0 0 4px #fff,0 0 0 9px #ffd36b,0 0 36px 10px #ffb3c6aa;animation:feverglow .6s ease-in-out infinite alternate}
+@keyframes feverglow{to{box-shadow:0 0 0 4px #fff,0 0 0 9px #ff9fb5,0 0 50px 16px #ffd36baa}}
+.item.fly{transition:left .36s cubic-bezier(.3,1.3,.5,1),top .36s cubic-bezier(.3,1.3,.5,1),transform .36s}
+.box.shake{animation:boxshake .45s}@keyframes boxshake{20%{transform:translate(-6px,3px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
+.itembar{flex:none;display:flex;gap:10px;justify-content:center;padding:8px 0 0}.itembar.hide{visibility:hidden}
+.itb{position:relative;width:50px;height:50px;border-radius:50%;border:2.5px solid #fff;background:#fffaf6e8;box-shadow:0 6px 14px #b9a5e655;font-size:24px;cursor:pointer;display:grid;place-items:center;padding:0}
+.itb b{position:absolute;right:-4px;top:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#fff;font:700 13px/20px var(--fb);padding:0 4px}
+.itb:disabled{opacity:.4;cursor:default}.itb:disabled b{background:#c9bcd3}
+.itb.on{border-color:#ffd36b;box-shadow:0 0 0 4px #ffd36b88,0 6px 14px #b9a5e655;animation:pulse 1s ease-in-out infinite}
+.ov .gift{margin-top:8px;color:var(--ink);font:700 22px/1.2 var(--fd)}
+@media (max-height:560px) and (min-aspect-ratio:4/3){.itb{width:36px;height:36px;font-size:17px}.itb b{min-width:16px;height:16px;font-size:11px;line-height:16px}.itembar{padding:4px 0 0}.fev{width:56px}}
+@media (max-width:520px){.hud .bar{display:none}.hud{gap:8px}.hud .num{font-size:19px}.fev{width:64px}}
 </style>
 </head>
 <body>
@@ -371,7 +390,7 @@ body{background:radial-gradient(circle at 12% 18%,#ffffffa0 0 70px,transparent 7
   </div>
   <div class="hud">
     <div class="bar" aria-label="진행도" data-en-label="Progress"><i id="prog"></i></div>
-    <span class="num" id="cnt">0/0</span>
+    <span class="num" id="cnt">0/0</span><div class="fev" id="fev" title="FEVER"><i id="fevI"></i><b>FEVER</b></div>
     <span class="num" id="time">0:00</span>
     <span class="num tro" id="tro"></span>
     <button class="tool" id="chB">나: 아이</button>
@@ -393,6 +412,7 @@ body{background:radial-gradient(circle at 12% 18%,#ffffffa0 0 70px,transparent 7
   <div class="story" id="story"><div class="sc"><div class="sv" id="storyArt"></div><p id="storyT"></p><div class="btns"><button id="storySkip" class="sec" data-en="Skip">건너뛰기</button><button id="storyNext" data-en="Next">다음</button></div></div></div>
   <div class="home" id="home"><div class="hin"><div class="hmomo" id="hMomo"></div><h2 data-en="Momo&#39;s Photo Album">모모의 사진첩</h2><p class="hstory" data-en="While Grandma is in the hospital, tidy the house, find the torn photos and put them back together.">할머니가 병원에 계신 동안, 집을 치우며 찢어진 사진을 찾아 다시 붙이자.</p><div class="hbtns"><button class="tool lite2" id="albumB" data-en="📷 Grandma&#39;s Album">📷 할머니 사진첩</button><button class="tool lite2" id="storyB" data-en="Replay story">이야기 다시 보기</button><button class="tool lite2" id="langB" data-en="한국어">English</button></div><div class="me" id="meSeg" role="group" aria-label="내 캐릭터"></div><div class="seg" id="modeSeg" role="group" aria-label="난이도" data-en-label="Difficulty"><button data-m="easy" aria-pressed="true" data-en="Easy<small>Gentle wiggle · plenty of time</small>">쉬운 모드<small>제자리 꼼지락 · 시간 넉넉</small></button><button data-m="hard" aria-pressed="false" data-en="Hard<small>Bouncing items · tight timer</small>">어려운 모드<small>퉁퉁 튕김 · 시간 빠듯</small></button></div><p id="homeSub"></p><button class="roomB" id="roomB">🏠 내 방 꾸미기</button><div class="rooms" id="homeGrid"></div><button class="tool lite" id="resetB" data-en="Reset progress">기록 지우기</button></div></div>
 </div>
+  <div class="itembar" id="itemBar"></div>
 </div>
 <script>
 {
@@ -787,7 +807,7 @@ function mkItem(s,ex){
   place(o);stage.appendChild(el);bind(o);return o}
 const PCFRONT=(w,h,c)=>`<svg class="front" viewBox="0 0 ${w} ${h}"><rect x="2" y="${h*.48}" width="${w-4}" height="${h*.52-2}" rx="14" fill="${c}"/><rect x="${w*.2}" y="${h*.64}" width="${w*.6}" height="${h*.1}" rx="4" fill="#fff" fill-opacity=".75"/></svg>`;
 function load(i){
-  L=i;const lv=LV[i];
+  L=i;const lv=LV[i];resetPower();
   $('lvName').textContent=`${lv.name} · ${tr(`${lv.stage+1}단계`,`Stage ${lv.stage+1}`)} · ${mode==='hard'?tr('어려움','Hard'):tr('쉬움','Easy')}`;
   stage.style.background=lv.bg;stage.className=(lv.tint?'tint ':'')+'m-'+lv.mech;
   const org=lv.pack?packOrg(PACK[lv.stage],lv.stage===0):lv.org+(lv.mech==='rule'&&lv.zones?lv.zones.map(z=>`<div class="zone" style="left:${z.x}px;top:${z.y}px">${z.t}</div>`).join(''):'');
@@ -858,10 +878,10 @@ document.addEventListener('pointerup',()=>setTimeout(updBlock,40));
 function pt(e){const r=stage.getBoundingClientRect(),k=r.width/G.W;return[(e.clientX-r.left)/k,(e.clientY-r.top)/k]}
 function nearest(o){if(o.half||o.pack||(o.container&&!o.full))return null;let best=null,bd=96;for(const s of slots){if(s.filled||s.key!==o.key)continue;const dd=Math.hypot(s.x-o.x,s.y-o.y);if(dd<bd){bd=dd;best=s}}return best}
 const inOrg=o=>o.x>492+G.dx&&o.x<938+G.dx&&o.y>22+G.dy&&o.y<588+G.dy;
-function nope(o){mist++;o.el.classList.remove('nope');void o.el.offsetWidth;o.el.classList.add('nope');thud()}
+function nope(o){mist++;combo=0;lastSnap=0;o.el.classList.remove('nope');void o.el.offsetWidth;o.el.classList.add('nope');thud()}
 function snapFx(o){const now=Date.now();combo=now-lastSnap<1800?combo+1:0;lastSnap=now;popS(combo);
   try{navigator.vibrate&&navigator.vibrate(12)}catch(err){}
-  burst(o.x,o.y,Math.max(o.w,o.h));if(combo>=1)floatTxt(o.x,o.y-o.h/2,combo>=4?'♪♫':'♪')}
+  burst(o.x,o.y,Math.max(o.w,o.h));if(combo>=1)comboTxt(o.x,o.y-o.h/2,combo+1);addFever(combo)}
 const progress=()=>{done++;hud();if(done===TOTAL)finish()};
 function bind(o){
   let off=null,hot=null;
@@ -869,7 +889,7 @@ function bind(o){
     const n=nearest(o);if(n!==hot){hot&&hot.el.classList.remove('hot');hot=n;hot&&hot.el.classList.add('hot')}
     if(o.t==='pencil'&&nestC&&!nestC.full)nestC.el.classList.toggle('hot',Math.hypot(nestC.x-o.x,nestC.y-o.y)<90)};
   o.el.addEventListener('pointerdown',e=>{
-    if(o.placed||o.gone)return;e.stopPropagation();actx();startClock();o.drag=true;o.ox=o.oy=o.or=0;
+    if(o.placed||o.gone)return;e.stopPropagation();actx();startClock();if(itemTap(o))return;o.drag=true;o.ox=o.oy=o.or=0;
     o.el.setPointerCapture(e.pointerId);const [px,py]=pt(e);
     off=e.pointerType==='mouse'?[px-o.x,py-o.y]:[0,o.h/2+30];
     o.el.classList.add('drag');o.el.classList.remove('snap','nope');o.el.style.zIndex=2000;o.r=0;move(px,py);lift();
@@ -905,6 +925,48 @@ function bind(o){
   };
   o.el.addEventListener('pointerup',up);o.el.addEventListener('pointercancel',up);
 }
+
+/* ---------- 손맛: 콤보 · 피버 타임 · 아이템(자석 츄르 / 냥펀치 / 낮잠 방석) ---------- */
+let fev=0,feverOn=false,feverT=null,pickMode=null,freezeUntil=0;const FEV_MAX=10,FEV_SEC=6;
+function comboTxt(x,y,n){const s=document.createElement('div');s.className='combo big';s.style.fontSize=Math.min(64,34+n*4)+'px';
+  s.textContent=`${n} ${tr('콤보','combo')}!`;Object.assign(s.style,{left:x+'px',top:(y-26)+'px',zIndex:2600});stage.appendChild(s);setTimeout(()=>s.remove(),1350)}
+function updFev(){const f=$('fevI');if(!f)return;if(!feverOn)f.style.width=(fev/FEV_MAX*100)+'%';$('fev').classList.toggle('on',feverOn)}
+function addFever(c){if(feverOn||done>=TOTAL)return;fev=Math.min(FEV_MAX,fev+1+(c>=2?1:0));updFev();if(fev>=FEV_MAX)startFever()}
+function startFever(){feverOn=true;$('box').classList.add('fever');updFev();floatTxt(G.W/2,G.H*.42,tr('피버 타임!','FEVER TIME!'));
+  [523,659,784,1046,1318].forEach((f,i)=>kal(f,.13,i*.07));say(tr('피버 타임! 물건을 톡톡 누르기만 해!','Fever time! Just tap the items!'),0,false,'happy');
+  let left=FEV_SEC;clearInterval(feverT);feverT=setInterval(()=>{left-=.1;$('fevI').style.width=Math.max(0,left/FEV_SEC*100)+'%';
+    if(left<=0||done>=TOTAL){clearInterval(feverT);feverOn=false;fev=0;$('box').classList.remove('fever');updFev()}},100)}
+function slotFor(o){if(o.half||o.pack||o.container||o.attached)return null;let best=null,bd=1e9;
+  for(const t of slots){if(t.filled||t.key!==o.key)continue;const d=Math.hypot(t.x-o.x,t.y-o.y);if(d<bd){bd=d;best=t}}return best}
+/* 물건이 제자리로 날아가 착 */
+function autoPlace(o,delay){const t=slotFor(o);if(!t)return false;t.filled=true;o.placed=true;o.slot=t;o.drag=false;
+  setTimeout(()=>{o.el.classList.remove('under','tutglow','nope');o.el.classList.add('fly');o.el.style.zIndex=2500;o.x=t.x;o.y=t.y;o.r=0;o.ox=o.oy=o.or=0;place(o);
+    setTimeout(()=>{o.el.classList.remove('fly');o.el.classList.add('snap','placed','pop');o.el.style.zIndex=5;place(o);snapFx(o);progress();updBlock()},380)},delay||0);return true}
+const ITEMS=[{k:'magnet',ic:'🧲',n:tr('자석 츄르','Magnet treat'),how:tr('물건 하나를 누르면 같은 종류가 전부 제자리로 쏙!','Tap one item and all of its kind fly home!')},
+ {k:'punch',ic:'🐾',n:tr('냥펀치','Cat punch'),how:tr('냥펀치! 쌓인 물건을 흩뜨렸다옹','Cat punch! The pile is scattered, meow')},
+ {k:'nap',ic:'💤',n:tr('낮잠 방석','Nap cushion'),how:tr('쿨쿨… 할머니가 10초 늦게 오신다옹','Zzz… Grandma comes 10 seconds later, meow')}];
+const inv=()=>save.inv||(save.inv={magnet:2,punch:2,nap:2});
+function renderItems(){const b=$('itemBar');if(!b)return;const iv=inv();b.classList.toggle('hide',!!LV[L].pack);
+  b.innerHTML=ITEMS.map(it=>`<button class="itb${pickMode===it.k?' on':''}" data-k="${it.k}" ${iv[it.k]>0?'':'disabled'} aria-label="${it.n}" title="${it.n}"><span>${it.ic}</span><b>${iv[it.k]||0}</b></button>`).join('')}
+function useItem(k){inv()[k]=Math.max(0,(inv()[k]||0)-1);persist();renderItems()}
+function itemTap(o){
+  if(pickMode==='magnet'){pickMode=null;renderItems();doMagnet(o);return true}
+  if(feverOn&&slotFor(o)){autoPlace(o);return true}
+  return false}
+function doMagnet(o){const list=items.filter(q=>!q.placed&&!q.gone&&q.t===o.t&&slotFor(q));
+  if(!list.length){say(tr('그건 자리가 없다옹','That one has no spot, meow'),0);return}
+  useItem('magnet');floatTxt(o.x,o.y-o.h/2-20,tr('자석!','Magnet!'));
+  list.sort((a,b)=>Math.hypot(a.x-o.x,a.y-o.y)-Math.hypot(b.x-o.x,b.y-o.y)).forEach((q,i)=>{autoPlace(q,i*140);setTimeout(()=>kal(659*Math.pow(1.06,i*2),.08),i*140)})}
+function doPunch(){useItem('punch');fx('pat',tr('냥펀치!','Cat punch!'));meow(1);thud();const bx=$('box');bx.classList.remove('shake');void bx.offsetWidth;bx.classList.add('shake');
+  const[A,B,C,E]=G.area;items.filter(q=>!q.placed&&!q.gone&&!q.attached&&!q.drag).forEach(q=>{q.x=A+q.w/2+Math.random()*Math.max(1,C-q.w);q.y=B+q.h/2+Math.random()*Math.max(1,E-q.h);q.r=Math.round(Math.random()*40-20);q.vx*=.3;q.vy*=.3;q.el.classList.add('fly');place(q);setTimeout(()=>q.el.classList.remove('fly'),400)});
+  freezeUntil=Date.now()+6000;setTimeout(updBlock,420);say(ITEMS[1].how,0,false,'happy')}
+function doNap(){if(late||done>=TOTAL)return;useItem('nap');limit+=10;floatTxt(G.W/2,G.H*.3,'+10s 💤');say(ITEMS[2].how,0,false,'proud');kal(392,.15);kal(330,.15,.2)}
+function giveItems(stars){const n=stars>=3?2:1,got=[];for(let i=0;i<n;i++){const k=ITEMS[Math.floor(Math.random()*3)].k;inv()[k]=(inv()[k]||0)+1;got.push(k)}persist();return got}
+function resetPower(){clearInterval(feverT);fev=0;feverOn=false;pickMode=null;freezeUntil=0;combo=0;lastSnap=0;$('box').classList.remove('fever');updFev();renderItems()}
+$('itemBar').addEventListener('pointerdown',e=>e.stopPropagation());
+$('itemBar').addEventListener('click',e=>{const b=e.target.closest('.itb');if(!b||b.disabled)return;actx();startClock();const k=b.dataset.k;
+  if(k==='magnet'){pickMode=pickMode==='magnet'?null:'magnet';renderItems();if(pickMode)say(ITEMS[0].how,0,false,'happy');kal(880,.08)}
+  else if(k==='punch')doPunch();else doNap()});
 /* ---------- 여행 가방 짐 싸기 ---------- */
 const PG=()=>({x0:pk.gx0+G.dx,y0:pk.gy0+G.dy});
 function sizePack(o){o.gw=o.rot?o.bh:o.bw;o.gh=o.rot?o.bw:o.bh;o.w=o.gw*CELL-6;o.h=o.gh*CELL-6;
@@ -958,9 +1020,10 @@ function finish(){
     const room=LV[L].room,last=LV[L].stage===2,bk=bkey(L),prev=starsOf(save.best[bk]),ds0=decoStars(),pc0=pieceCount(room);
     save.best[bk]=Math.max(prev,stars);const gift=DECO.filter(d=>d[2]>ds0&&d[2]<=decoStars());save.open[room]=Math.max(save.open[room]||0,Math.min(LV[L].stage+1,2));persist();showTro();
     const pc1=pieceCount(room),found=pc1>pc0;if(pc1===3&&!photos()[room]&&MEM[room])pendingPhoto=room;
+    const gifts=giveItems(stars);
     $('ovWho').innerHTML=MOMO_PF('proud');
     $('ovTro').innerHTML=`<div class="bigstars">${[0,1,2].map(i=>`<i class="${i<stars?'on':''}" style="animation-delay:${.25+i*.28}s">★</i>`).join('')}</div>
-      <div class="conds"><span class="on">✓ ${tr('정리 완료','All tidy')}</span><span class="${mist===0?'on':''}">${mist===0?'✓':'·'} ${tr('실수 없이','No mistakes')}</span><span class="${late?'':'on'}">${late?'·':'✓'} ${tr('할머니 오시기 전에','Before Grandma')}</span></div>${found&&MEM[room]?`<div class="fp">${pieceSVG(room,LV[L].stage)}<b>${tr('사진 조각 발견!','Photo piece found!')} ${pc1}/3</b></div>`:''}`;
+      <div class="conds"><span class="on">✓ ${tr('정리 완료','All tidy')}</span><span class="${mist===0?'on':''}">${mist===0?'✓':'·'} ${tr('실수 없이','No mistakes')}</span><span class="${late?'':'on'}">${late?'·':'✓'} ${tr('할머니 오시기 전에','Before Grandma')}</span></div>${found&&MEM[room]?`<div class="fp">${pieceSVG(room,LV[L].stage)}<b>${tr('사진 조각 발견!','Photo piece found!')} ${pc1}/3</b></div>`:''}${gifts.length?`<div class="gift">🎁 ${gifts.map(k=>`${ITEMS.find(x=>x.k===k).ic} ${ITEMS.find(x=>x.k===k).n} +1`).join(' · ')}</div>`:''}`;
     [0,1,2].forEach(i=>{if(i<stars)setTimeout(()=>kal([659,784,988][i],.12),250+i*280)});
     $('ovT').textContent=stars===3?pr:late?CH[who].slow:pr;
     $('ovP').textContent=EN?`${TOTAL} items · ${fmt(sec)} · ${mist} mistake${mist===1?'':'s'}${last?` · ${LV[L].name} done!`:''}${prev>stars?` · best: ${prev} stars`:''}${last?' · next chapter unlocked, meow':''}`:`${TOTAL}개 · ${fmt(sec)} · 실수 ${mist}번${last?` · ${LV[L].name} 끝!`:''}${prev>stars?` · 최고 기록 별 ${prev}개`:''}${last?` · 다음 장이 열렸다옹`:''}`;if(pendingPhoto===room)$('ovT').textContent=tr('조각 세 개가 다 모였다옹!',"All three pieces found, meow!");
@@ -979,7 +1042,7 @@ function bonk(o,axis){o.el.classList.remove('bonkx','bonky');void o.el.offsetWid
 const rad=o=>Math.min(o.w,o.h)/2+(Math.max(o.w,o.h)-Math.min(o.w,o.h))/5;
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
-  const m=LV[L].pack||LV[L].pile?{type:'none',speed:0}:curMove(),[ax,ay,aw,ah]=G.area;
+  const m=LV[L].pack||LV[L].pile||Date.now()<freezeUntil?{type:'none',speed:0}:curMove(),[ax,ay,aw,ah]=G.area;
   /* 더미 방: 더미는 그대로 두고, 위에 드러난 물건만 제자리에서 통통 (어려움은 더 높고 빠르게) */
   if(LV[L].pile&&moving&&!$('ov').classList.contains('on')){const hard=mode==='hard',sp=hard?HARD_SPEED[LV[L].stage]/45:0;
     for(const o of items){if(o.placed||o.drag)continue;
