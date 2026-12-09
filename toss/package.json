@@ -1,0 +1,20 @@
+{
+  "name": "toss",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && ait build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@apps-in-toss/web-framework": "^3.12.2",
+    "@fontsource/dongle": "^5.3.1",
+    "@fontsource/gowun-dodum": "^5.3.1",
+    "vite": "^8.4.2"
+  },
+  "type": "module"
+}
