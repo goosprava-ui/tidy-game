@@ -51,6 +51,7 @@ async function load() {
 }
 
 function applySafeArea(i) {
+  try { console.log('[momo] safeArea', JSON.stringify(i)); } catch (e) {}
   if (!i) return;
   const r = document.documentElement.style;
   r.setProperty('--sa-t', (i.top || 0) + 'px'); r.setProperty('--sa-b', (i.bottom || 0) + 'px');

@@ -16,7 +16,7 @@ src=src.replace('<script>\n{\n','<script>\nwindow.__boot=function(){\n',1)
 end=src.rindex('\n}\n</script>');src=src[:end]+'\n};\n</script>'+src[end+len('\n}\n</script>'):]
 # Safe Area (SDK 값 우선, 없으면 env)
 css='''<style>
-.app{padding-top:calc(var(--sa-t,env(safe-area-inset-top)) + 8px)!important;padding-bottom:calc(var(--sa-b,env(safe-area-inset-bottom)) + 10px)!important;padding-left:calc(var(--sa-l,env(safe-area-inset-left)) + 10px)!important;padding-right:calc(var(--sa-r,env(safe-area-inset-right)) + 10px)!important}
+.app{padding-top:calc(max(var(--sa-t,0px),env(safe-area-inset-top),44px) + 60px)!important;padding-bottom:calc(max(var(--sa-b,0px),env(safe-area-inset-bottom)) + 10px)!important;padding-left:calc(var(--sa-l,env(safe-area-inset-left)) + 10px)!important;padding-right:calc(var(--sa-r,env(safe-area-inset-right)) + 10px)!important}
 #exitM{position:fixed;inset:0;z-index:99999;background:rgba(60,40,50,.35);display:flex;align-items:center;justify-content:center}
 #exitM .exb{background:#fff;border-radius:22px;padding:22px 22px 16px;width:min(300px,84vw);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.18);font-family:'Gowun Dodum',sans-serif;color:#5b4652}
 #exitM p{margin:4px 0 6px;font-size:18px;font-weight:700}#exitM small{color:#8a6f7c}
