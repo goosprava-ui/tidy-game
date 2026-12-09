@@ -26,13 +26,29 @@ jobs:
           npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/share@6 @capacitor/filesystem@6
           mkdir www
           cp ../index.html ../manifest.webmanifest ../sw.js ../icon-*.png www/
-          npx cap init "모모의 사진첩" com.tidygame.app --web-dir www
+          npx cap init "모모의 사진첩" com.momopuzzle.album --web-dir www
           npx cap add android
           npx cap sync android
           cd android
           chmod +x gradlew
+          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"1.0.${{ github.run_number }}\"/" app/build.gradle
+          grep -E "applicationId|versionCode|versionName" app/build.gradle
           ./gradlew assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk ../../tidy-game.apk
+          if [ -n "$KEYSTORE_B64" ]; then
+            ./gradlew assembleRelease
+            BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+            echo "$KEYSTORE_B64" | base64 -d > ks.p12
+            "$BT/zipalign" -p -f 4 app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+            "$BT/apksigner" sign --ks ks.p12 --ks-pass env:KEYSTORE_PASS --key-pass env:KEYSTORE_PASS --ks-key-alias momo --out ../../momo-photo-album-release.apk aligned.apk
+            "$BT/apksigner" verify --print-certs ../../momo-photo-album-release.apk | head -3
+            rm -f ks.p12
+          else
+            echo "KEYSTORE_B64 secret not set: skipping store APK"
+          fi
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: latest-apk
@@ -40,4 +56,13 @@ jobs:
           body: 안드로이드 폰에서 tidy-game.apk를 받아 설치하세요. (출처를 알 수 없는 앱 설치를 한 번 허용해야 합니다)
           files: tidy-game.apk
           make_latest: true
+          overwrite_files: true
+      - uses: softprops/action-gh-release@v2
+        if: ${{ hashFiles('momo-photo-album-release.apk') != '' }}
+        with:
+          tag_name: store-apk
+          name: 스토어 제출용 APK (정식 서명)
+          body: 원스토어 등 스토어에 올리는 정식 서명 APK예요. 테스트 설치용은 latest-apk를 쓰세요.
+          files: momo-photo-album-release.apk
+          make_latest: false
           overwrite_files: true
