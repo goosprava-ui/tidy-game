@@ -36,12 +36,20 @@ jobs:
           ./gradlew assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk ../../tidy-game.apk
           if [ -n "$KEYSTORE_B64" ]; then
-            ./gradlew assembleRelease
+            ./gradlew assembleRelease || { echo "::error::STEP assembleRelease failed"; exit 1; }
+            echo "::notice::STEP assembleRelease ok"
             BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-            echo "$KEYSTORE_B64" | base64 -d > ks.p12
-            "$BT/zipalign" -p -f 4 app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
-            "$BT/apksigner" sign --ks ks.p12 --ks-pass env:KEYSTORE_PASS --key-pass env:KEYSTORE_PASS --ks-key-alias momo --out ../../momo-photo-album-release.apk aligned.apk
+            echo "::notice::build-tools $BT"
+            printf '%s' "$KEYSTORE_B64" | tr -d ' \r\n\t' | base64 -d > ks.p12 || { echo "::error::STEP base64 decode failed (KEYSTORE_B64 값이 잘렸거나 다른 글자가 섞임)"; exit 1; }
+            echo "::notice::keystore bytes $(wc -c < ks.p12)"
+            PASS=$(printf '%s' "$KEYSTORE_PASS" | tr -d ' \r\n\t')
+            export PASS
+            keytool -list -keystore ks.p12 -storetype PKCS12 -storepass "$PASS" > /dev/null || { echo "::error::STEP keystore password check failed (KEYSTORE_PASS 값 확인)"; exit 1; }
+            echo "::notice::STEP keystore ok"
+            "$BT/zipalign" -p -f 4 app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk || { echo "::error::STEP zipalign failed"; exit 1; }
+            "$BT/apksigner" sign --ks ks.p12 --ks-pass env:PASS --key-pass env:PASS --ks-key-alias momo --out ../../momo-photo-album-release.apk aligned.apk || { echo "::error::STEP apksigner failed"; exit 1; }
             "$BT/apksigner" verify --print-certs ../../momo-photo-album-release.apk | head -3
+            echo "::notice::STEP signed apk ok"
             rm -f ks.p12
           else
             echo "KEYSTORE_B64 secret not set: skipping store APK"
