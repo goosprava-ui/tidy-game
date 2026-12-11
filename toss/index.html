@@ -1390,6 +1390,11 @@ function startTutorial(){if(save.tutDone)return;
     tutTm=setInterval(()=>{if(items.some(o=>o.placed)){tutHide(true);return}
       if(!tutEl||!tutEl._o||tutEl._o.placed||tutEl._o.el.classList.contains('under'))tutShow()},400)},1600);
   stage.addEventListener('pointerdown',()=>{if(tutEl)tutEl.classList.add('away')},{passive:true})}
+/* 백그라운드·플랫폼 일시정지 때 소리 멈춤 */
+const pauseAudio=()=>{try{if(ac&&ac.state==='running')ac.suspend()}catch(e){}};
+const resumeAudio=()=>{try{if(ac&&sound&&!document.hidden)ac.resume()}catch(e){}};
+document.addEventListener('visibilitychange',()=>document.hidden?pauseAudio():resumeAudio());
+addEventListener('momo:pause',pauseAudio);addEventListener('momo:resume',resumeAudio);
 load(idxOf('living',0));if(save.story2||save.tutDone)openHome();else startTutorial();requestAnimationFrame(frame);
 document.addEventListener('visibilitychange',()=>{try{if(!ac)return;if(document.hidden)ac.suspend();else ac.resume()}catch(e){}});
 };
